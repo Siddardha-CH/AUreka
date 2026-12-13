@@ -1,0 +1,14 @@
+{
+  "_note": "SYNTHETIC mock data for UI development only. Not real Tonbo/AU Bank figures.",
+  "cases": [
+    {
+      "case_id": "tonbo",
+      "issuer": "Tonbo Imaging Ltd",
+      "issue_type": "Mainboard IPO",
+      "stage": "Post-anchor",
+      "overall_status": "MANUAL_REVIEW",
+      "open_exceptions": 2,
+      "updated_at": "2026-12-13T10:05:00+05:30"
+    }
+  ]
+}

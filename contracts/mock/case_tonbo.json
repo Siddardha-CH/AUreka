@@ -1,0 +1,587 @@
+{
+  "_note": "SYNTHETIC mock data for UI development only. Not real Tonbo/AU Bank figures.",
+  "case_id": "tonbo",
+  "issuer": "Tonbo Imaging Ltd",
+  "issue_type": "Mainboard IPO",
+  "stage": "Post-anchor",
+  "overall_status": "MANUAL_REVIEW",
+  "open_exceptions": 2,
+  "updated_at": "2026-12-13T10:05:00+05:30",
+  "documents": [
+    {
+      "doc_id": "rhp",
+      "name": "Tonbo Imaging RHP",
+      "doc_type": "RHP",
+      "source_rank": 1,
+      "classification": "PUBLIC",
+      "pages": 554,
+      "ocr": false,
+      "version": "v1"
+    },
+    {
+      "doc_id": "nse_issue",
+      "name": "NSE Issue Information",
+      "doc_type": "EXCHANGE_FILING",
+      "source_rank": 2,
+      "classification": "PUBLIC",
+      "pages": 3,
+      "ocr": false,
+      "version": "v1"
+    },
+    {
+      "doc_id": "nse_post_anchor",
+      "name": "NSE Post-Anchor Parameters",
+      "doc_type": "EXCHANGE_FILING",
+      "source_rank": 2,
+      "classification": "PUBLIC",
+      "pages": 2,
+      "ocr": false,
+      "version": "v2"
+    },
+    {
+      "doc_id": "anchor",
+      "name": "Anchor Intimation Letter",
+      "doc_type": "ANCHOR_FILING",
+      "source_rank": 3,
+      "classification": "PUBLIC",
+      "pages": 6,
+      "ocr": false,
+      "version": "v1"
+    },
+    {
+      "doc_id": "ad_fe",
+      "name": "Price Band Ad - Financial Express (scan)",
+      "doc_type": "PUBLIC_SNAPSHOT",
+      "source_rank": 5,
+      "classification": "PUBLIC",
+      "pages": 1,
+      "ocr": true,
+      "version": "v1"
+    },
+    {
+      "doc_id": "policy",
+      "name": "Investment Policy Extract (redacted, scan)",
+      "doc_type": "POLICY",
+      "source_rank": 4,
+      "classification": "RESTRICTED",
+      "pages": 13,
+      "ocr": true,
+      "version": "v1"
+    },
+    {
+      "doc_id": "cme",
+      "name": "CME Summary as on 30-Sep-2026",
+      "doc_type": "CME",
+      "source_rank": 4,
+      "classification": "RESTRICTED",
+      "pages": 2,
+      "ocr": false,
+      "version": "v1"
+    }
+  ],
+  "fields": [
+    {
+      "field_id": "f_price_band_upper",
+      "label": "Price band (upper)",
+      "section": "Offer",
+      "value": "500",
+      "unit": "INR",
+      "confidence": 0.99,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 1,
+          "snippet": "Price Band: ₹475 to ₹500 per Equity Share"
+        },
+        {
+          "doc_id": "ad_fe",
+          "page": 1,
+          "snippet": "PRICE BAND ₹475-₹500"
+        }
+      ],
+      "conflict": false,
+      "review": "ACCEPTED"
+    },
+    {
+      "field_id": "f_price_band_lower",
+      "label": "Price band (lower)",
+      "section": "Offer",
+      "value": "475",
+      "unit": "INR",
+      "confidence": 0.99,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 1,
+          "snippet": "Price Band: ₹475 to ₹500 per Equity Share"
+        }
+      ],
+      "conflict": false,
+      "review": "ACCEPTED"
+    },
+    {
+      "field_id": "f_issue_size",
+      "label": "Total issue size",
+      "section": "Offer",
+      "value": "1200.00",
+      "unit": "INR_CR",
+      "confidence": 0.97,
+      "citations": [
+        {
+          "doc_id": "nse_issue",
+          "page": 1,
+          "snippet": "Issue Size: ₹1,200.00 Cr"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_fresh_issue",
+      "label": "Fresh issue",
+      "section": "Offer",
+      "value": "400.00",
+      "unit": "INR_CR",
+      "confidence": 0.96,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 14,
+          "snippet": "Fresh Issue of up to ₹400.00 crore"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_ofs",
+      "label": "Offer for sale",
+      "section": "Offer",
+      "value": "800.00",
+      "unit": "INR_CR",
+      "confidence": 0.95,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 14,
+          "snippet": "Offer for Sale of up to ₹800.00 crore"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_pre_issue_shares",
+      "label": "Pre-issue shares outstanding",
+      "section": "Capital",
+      "value": "95000000",
+      "unit": "COUNT",
+      "confidence": 0.93,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 88,
+          "snippet": "95,000,000 Equity Shares"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_anchor_amount",
+      "label": "Anchor allocation",
+      "section": "Anchor",
+      "value": "360.00",
+      "unit": "INR_CR",
+      "confidence": 0.94,
+      "citations": [
+        {
+          "doc_id": "anchor",
+          "page": 2,
+          "snippet": "aggregating to ₹360.00 crore"
+        },
+        {
+          "doc_id": "nse_post_anchor",
+          "page": 1,
+          "snippet": "Anchor portion: ₹358.50 Cr"
+        }
+      ],
+      "conflict": true,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_pat_fy24",
+      "label": "PAT FY24",
+      "section": "Financials",
+      "value": "42.10",
+      "unit": "INR_CR",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 312,
+          "snippet": "Restated profit for the year 42.10"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_pat_fy25",
+      "label": "PAT FY25",
+      "section": "Financials",
+      "value": "58.70",
+      "unit": "INR_CR",
+      "confidence": 0.92,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 312,
+          "snippet": "Restated profit for the year 58.70"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_pat_fy26",
+      "label": "PAT FY26",
+      "section": "Financials",
+      "value": "71.35",
+      "unit": "INR_CR",
+      "confidence": 0.91,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 312,
+          "snippet": "Restated profit for the year 71.35"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_rating",
+      "label": "Credit rating",
+      "section": "Credit",
+      "value": "Not rated",
+      "unit": "TEXT",
+      "confidence": 0.7,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 402,
+          "snippet": "The Company has not obtained a credit rating"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_promoter_post",
+      "label": "Promoter holding post-issue",
+      "section": "Capital",
+      "value": "61.40",
+      "unit": "PCT",
+      "confidence": 0.88,
+      "citations": [
+        {
+          "doc_id": "rhp",
+          "page": 90,
+          "snippet": "post-Offer shareholding 61.40%"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_bank_holding",
+      "label": "AU Bank existing holding",
+      "section": "Exposure",
+      "value": "0.00",
+      "unit": "PCT",
+      "confidence": 1.0,
+      "citations": [
+        {
+          "doc_id": "cme",
+          "page": 1,
+          "snippet": "No existing holding"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    },
+    {
+      "field_id": "f_group_exposure",
+      "label": "Existing industry/group exposure",
+      "section": "Exposure",
+      "value": "31.50",
+      "unit": "INR_CR",
+      "confidence": 1.0,
+      "citations": [
+        {
+          "doc_id": "cme",
+          "page": 2,
+          "snippet": "Defence & aerospace: ₹31.50 Cr"
+        }
+      ],
+      "conflict": false,
+      "review": "PENDING"
+    }
+  ],
+  "metrics": [
+    {
+      "metric_id": "m_post_shares",
+      "label": "Post-issue shares",
+      "value": "103000000",
+      "unit": "COUNT",
+      "formula": "pre-issue shares + fresh issue / upper band",
+      "inputs": [
+        "f_pre_issue_shares",
+        "f_fresh_issue",
+        "f_price_band_upper"
+      ]
+    },
+    {
+      "metric_id": "m_mcap",
+      "label": "Post-issue market cap (upper band)",
+      "value": "5150.00",
+      "unit": "INR_CR",
+      "formula": "post-issue shares × upper band / 1e7",
+      "inputs": [
+        "m_post_shares",
+        "f_price_band_upper"
+      ]
+    },
+    {
+      "metric_id": "m_free_float",
+      "label": "Free float",
+      "value": "38.60",
+      "unit": "PCT",
+      "formula": "100 − promoter holding post-issue",
+      "inputs": [
+        "f_promoter_post"
+      ]
+    },
+    {
+      "metric_id": "m_proposed_bid",
+      "label": "Proposed bid amount",
+      "value": "15.00",
+      "unit": "INR_CR",
+      "formula": "reviewer input",
+      "inputs": []
+    },
+    {
+      "metric_id": "m_group_after",
+      "label": "Industry/group exposure after bid",
+      "value": "46.50",
+      "unit": "INR_CR",
+      "formula": "existing exposure + proposed bid",
+      "inputs": [
+        "f_group_exposure",
+        "m_proposed_bid"
+      ]
+    },
+    {
+      "metric_id": "m_holding_after",
+      "label": "Bank holding after bid",
+      "value": "0.29",
+      "unit": "PCT",
+      "formula": "proposed bid / market cap × 100",
+      "inputs": [
+        "m_proposed_bid",
+        "m_mcap"
+      ]
+    }
+  ],
+  "compliance": [
+    {
+      "test_id": "t_rating",
+      "rule": "Minimum credit rating",
+      "policy_ref": "Cl. 3.1, p.3",
+      "threshold": "BBB- (Stable) or better",
+      "actual": "Not rated",
+      "status": "MANUAL_REVIEW",
+      "explanation": "Issuer has no rating; policy needs a reviewer decision.",
+      "inputs": [
+        "f_rating"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "test_id": "t_mcap",
+      "rule": "Post-issue market cap",
+      "policy_ref": "Cl. 3.2, p.4",
+      "threshold": "≥ ₹2,000 Cr",
+      "actual": "₹5,150.00 Cr",
+      "status": "PASS",
+      "explanation": "Above minimum.",
+      "inputs": [
+        "m_mcap"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "test_id": "t_profit",
+      "rule": "3-year profitability",
+      "policy_ref": "Cl. 3.3, p.4",
+      "threshold": "PAT > 0 for last 3 FY",
+      "actual": "42.10 / 58.70 / 71.35",
+      "status": "PASS",
+      "explanation": "Profitable in all three years.",
+      "inputs": [
+        "f_pat_fy24",
+        "f_pat_fy25",
+        "f_pat_fy26"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "test_id": "t_free_float",
+      "rule": "Free float",
+      "policy_ref": "Cl. 3.4, p.5",
+      "threshold": "≥ 10%",
+      "actual": "38.60%",
+      "status": "PASS",
+      "explanation": "Above minimum.",
+      "inputs": [
+        "m_free_float"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "test_id": "t_holding",
+      "rule": "Bank holding cap",
+      "policy_ref": "Cl. 4.1, p.7",
+      "threshold": "< 1% of post-issue capital",
+      "actual": "0.29%",
+      "status": "PASS",
+      "explanation": "Below cap.",
+      "inputs": [
+        "m_holding_after"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "test_id": "t_group",
+      "rule": "Industry/group concentration",
+      "policy_ref": "Cl. 4.3, p.8",
+      "threshold": "≤ ₹50 Cr",
+      "actual": "₹46.50 Cr",
+      "status": "CONDITIONAL",
+      "explanation": "Within limit with ₹3.50 Cr headroom; any upsize breaches.",
+      "inputs": [
+        "m_group_after"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "test_id": "t_stop_loss",
+      "rule": "Stop-loss",
+      "policy_ref": "Cl. 5.1, p.10",
+      "threshold": "5% below cost",
+      "actual": "Set at ₹475.00",
+      "status": "PASS",
+      "explanation": "Stop-loss defined at entry.",
+      "inputs": [
+        "f_price_band_upper"
+      ],
+      "review": "PENDING"
+    }
+  ],
+  "exceptions": [
+    {
+      "exception_id": "x1",
+      "severity": "HIGH",
+      "kind": "SOURCE_CONFLICT",
+      "message": "Anchor amount differs: anchor letter ₹360.00 Cr vs NSE post-anchor ₹358.50 Cr. Higher-rank source used; reviewer must confirm.",
+      "related": [
+        "f_anchor_amount"
+      ],
+      "resolved": false
+    },
+    {
+      "exception_id": "x2",
+      "severity": "MEDIUM",
+      "kind": "LOW_CONFIDENCE",
+      "message": "Credit rating field extracted with 0.70 confidence.",
+      "related": [
+        "f_rating"
+      ],
+      "resolved": false
+    }
+  ],
+  "ic_note": [
+    {
+      "section_id": "s1",
+      "title": "Issue Snapshot",
+      "order": 1,
+      "body": "Tonbo Imaging is raising **₹1,200.00 Cr** (fresh ₹400.00 Cr + OFS ₹800.00 Cr) at a price band of **₹475–₹500**.",
+      "sources": [
+        "f_issue_size",
+        "f_fresh_issue",
+        "f_ofs",
+        "f_price_band_lower",
+        "f_price_band_upper"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "section_id": "s2",
+      "title": "Financial Performance",
+      "order": 2,
+      "body": "PAT grew from ₹42.10 Cr (FY24) to ₹71.35 Cr (FY26).",
+      "sources": [
+        "f_pat_fy24",
+        "f_pat_fy26"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "section_id": "s3",
+      "title": "Policy Compliance",
+      "order": 3,
+      "body": "5 of 7 checks pass; rating needs manual review; group concentration is conditional.",
+      "sources": [
+        "t_rating",
+        "t_group"
+      ],
+      "review": "PENDING"
+    },
+    {
+      "section_id": "s4",
+      "title": "Recommendation",
+      "order": 4,
+      "body": "_Drafted for reviewer. Final recommendation is a human decision._",
+      "sources": [],
+      "review": "PENDING"
+    }
+  ],
+  "audit": [
+    {
+      "event_id": "a1",
+      "ts": "2026-12-13T10:00:00+05:30",
+      "actor": "system",
+      "action": "INGEST",
+      "target": "rhp",
+      "note": "554 pages parsed"
+    },
+    {
+      "event_id": "a2",
+      "ts": "2026-12-13T10:02:10+05:30",
+      "actor": "system",
+      "action": "EXTRACT",
+      "target": "f_price_band_upper",
+      "after": "500"
+    },
+    {
+      "event_id": "a3",
+      "ts": "2026-12-13T10:05:00+05:30",
+      "actor": "reviewer_01",
+      "action": "ACCEPT",
+      "target": "f_price_band_upper",
+      "after": "500",
+      "note": "Matches ad"
+    }
+  ]
+}
