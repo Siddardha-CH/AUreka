@@ -52,3 +52,29 @@ def test_missing_policy_evidence_blocks_pass():
     assert res["t_mcap"]["status"] == "MANUAL_REVIEW"                      # would PASS, but blocked
     assert "would be PASS" in res["t_mcap"]["explanation"]
     assert res["t_rating"]["evidence"]["status"] == "LOCATED"
+
+
+SYN_LIMITS = {"limits": {  # synthetic figures, not the bank's
+    "direct_cme": {"limit_cr": "1000", "current_cr": "100", "pct": "20", "base": "paidup_reserves", "base_cr": "5000", "weak_source": False},
+    "single_scrip": {"limit_cr": "800", "current_cr": "0", "pct": "10", "base": "net_worth", "base_cr": "8000", "weak_source": True},
+    "mainboard_total": {"limit_cr": "1200", "current_cr": "700", "pct": "15", "base": "net_worth", "base_cr": "8000", "weak_source": False},
+}}
+
+
+def _limits(app):
+    c = compute(dict(TONBO))
+    apply_proposal(c, D(app), D(25))
+    return {t["test_id"]: t for t in evaluate(c, SYN_LIMITS)}
+
+
+def test_limit_pass_conditional_and_fail():
+    r = _limits(400)
+    assert r["t_cme_limit"]["status"] == "PASS"               # 400 <= 900 available, confirmed source
+    assert r["t_single_scrip"]["status"] == "CONDITIONAL"     # passes, but inputs from a prior note
+    assert "Treasury" in r["t_single_scrip"]["explanation"]
+    assert r["t_mainboard_total"]["status"] == "PASS"         # 400 <= 500
+    assert _limits(600)["t_mainboard_total"]["status"] == "FAIL"   # 600 > 500 available
+
+
+def test_thin_headroom_is_conditional():
+    assert _limits(495)["t_mainboard_total"]["status"] == "CONDITIONAL"   # 5 Cr left < 2% of 1,200

@@ -117,6 +117,13 @@ def build_case(data_root: Path, application_cr: Decimal | None = None, oversubsc
     apply_proposal(calc, application_cr, oversubscription)
     compliance = evaluate(calc, internal, policy_index)
     exceptions = _exceptions(results, calc, docs)
+    for t in compliance:
+        li = t.get("limit_inputs") or {}
+        if li.get("weak_source"):
+            exceptions.append({"exception_id": f"x{len(exceptions) + 1}", "severity": "MEDIUM", "kind": "STALE_SOURCE",
+                               "message": f"{t['rule']}: limit base and current exposure come from a prior IC note "
+                                          "(source rank 6), because the CME slide in the package is redacted. "
+                                          "Treasury must confirm current figures.", "related": [t["test_id"]], "resolved": False})
     if policy_index:
         for t in compliance:
             ev = t.get("evidence") or {}

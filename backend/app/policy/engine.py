@@ -107,9 +107,21 @@ def _evaluate(calc: Calc, internal: dict | None) -> list[dict]:
             limit_amt, current = Decimal(lim["limit_cr"]), Decimal(lim["current_cr"])
             avail = limit_amt - current
             status = "PASS" if app <= avail else "FAIL"
+            notes = []
             if status == "PASS" and avail - app < limit_amt * Decimal("0.02"):
                 status = "CONDITIONAL"
-            out.append(_rec(r, f"Application ₹{fmt(app)} Cr vs available ₹{fmt(avail)} Cr", status,
-                            f"Limit ₹{fmt(limit_amt)} Cr, current ₹{fmt(current)} Cr, headroom after ₹{fmt(avail - app)} Cr.",
-                            ["proposed_application_cr"]))
+                notes.append("headroom after this bid is under 2% of the limit")
+            if status == "PASS" and lim.get("weak_source"):
+                status = "CONDITIONAL"
+                notes.append("limit base / current exposure taken from a prior note: Treasury to confirm as of today")
+            base = {"net_worth": "net worth", "paidup_reserves": "paid-up capital & reserves"}.get(lim.get("base"), lim.get("base") or "base")
+            expl = (f"Limit {lim.get('pct')}% of {base} (₹{fmt(Decimal(lim['base_cr']))} Cr) = ₹{fmt(limit_amt)} Cr; "
+                    f"current ₹{fmt(current)} Cr; available ₹{fmt(avail)} Cr; headroom after bid ₹{fmt(avail - app)} Cr."
+                    if lim.get("base_cr") else
+                    f"Limit ₹{fmt(limit_amt)} Cr, current ₹{fmt(current)} Cr, headroom after ₹{fmt(avail - app)} Cr.")
+            if notes:
+                expl += " Conditional: " + "; ".join(notes) + "."
+            rec = _rec(r, f"Bid ₹{fmt(app)} Cr vs available ₹{fmt(avail)} Cr", status, expl, ["proposed_application_cr"])
+            rec["limit_inputs"] = {k: lim.get(k) for k in ("limit_cr", "current_cr", "pct", "base", "base_cr", "sources", "weak_source")}
+            out.append(rec)
     return out
