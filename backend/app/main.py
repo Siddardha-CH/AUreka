@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -146,6 +146,31 @@ def list_cases():
 @app.get("/api/cases/{case_id}")
 def get_case(case_id: str):
     return _case(case_id)
+
+
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+
+def _export(case_id: str, kind: str, build, media: str, suffix: str) -> Response:
+    case = _case(case_id)
+    case["audit"].append({"event_id": f"a{len(case['audit']) + 1}", "ts": datetime.now(timezone.utc).isoformat(),
+                          "actor": "system", "action": "EXPORT", "target": kind,
+                          "note": f"overall {case['overall_status']}, {case['open_exceptions']} open exceptions"})
+    name = f"{case['issuer'].replace(' ', '_')}_{suffix}"
+    return Response(build(case), media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+
+@app.get("/api/cases/{case_id}/export/working.xlsx")
+def export_working(case_id: str):
+    from .export.excel import build_working
+    return _export(case_id, "ipo_working", build_working, XLSX, "IPO_Working.xlsx")
+
+
+@app.get("/api/cases/{case_id}/export/ic-note.docx")
+def export_ic_note(case_id: str):
+    from .export.word import build_ic_note
+    return _export(case_id, "ic_note", build_ic_note, DOCX, "IC_Note_DRAFT.docx")
 
 
 @app.get("/api/cases/{case_id}/{section}")

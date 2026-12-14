@@ -25,6 +25,12 @@ def test_key_values_match_expected_output(case):
     assert v["ofs_shares"] == "12174046" and v["anchor_shares"] == "3648013"
     assert v["price_band_upper"] == "700" and v["lot_size"] == "21"
     assert v["pat_fy26"] == "50.88" and v["diluted_eps_fy26"] == "8.88"
+    assert v["revenue_fy26"] == "362.648"   # unrounded: 3,626.48 mn ÷ 10
+
+
+def test_anchor_cited_from_anchor_filing(case):
+    f = next(f for f in case["fields"] if f["field_id"] == "anchor_shares")
+    assert f["citations"][0]["doc_id"].startswith("anchor_intimation")
 
 
 def test_only_public_documents_used(case):

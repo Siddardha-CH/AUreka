@@ -49,6 +49,9 @@ class FieldSpec:
     sources: list[Source]
     period: str | None = None
     critical: bool = True
+    # Field-level authority overriding the general hierarchy, e.g. the anchor filing is the
+    # primary source for anchor data (data document, source hierarchy table).
+    prefer: tuple[str, ...] = ()
 
 
 @dataclass
@@ -118,7 +121,8 @@ def extract_field(spec: FieldSpec, docs: dict[str, Document]) -> FieldResult:
                 cands.append(c)
     if not cands:
         return FieldResult(spec, None, None, [])
-    cands.sort(key=lambda c: c.rank)
+    pref = {t: i for i, t in enumerate(spec.prefer)}
+    cands.sort(key=lambda c: (pref.get(c.doc_type, len(pref)), c.rank))
     chosen = cands[0]
     conflict = any(not same_value(c.value, chosen.value) for c in cands[1:])
     return FieldResult(spec, chosen.value, chosen, cands, conflict)
@@ -192,7 +196,7 @@ ISSUE_FIELDS: list[FieldSpec] = [
     FieldSpec("anchor_shares", "Anchor allocation (shares)", "Anchor", "COUNT", [
         Source("ANCHOR_FILING", r"allocation of\s+([\d,]+)\s+Equity Shares in aggregate", convert=as_int),
         Source("EXCHANGE_FILING", r"Anchor\s+reservation portion of\s+([\d,]+)", convert=as_int),
-    ]),
+    ], prefer=("ANCHOR_FILING",)),
     FieldSpec("issue_open", "Issue open date", "Offer", "DATE", [
         Source("EXCHANGE_FILING", r"Issue Period\s+(\d{2}-\w{3}-\d{4})\s+to\s+(\d{2}-\w{3}-\d{4})", 1),
     ]),
@@ -240,10 +244,9 @@ def run_extraction(docs: dict[str, Document], specs: list[FieldSpec] = ALL_FIELD
 
 def to_record(r: FieldResult, docs: dict[str, Document], with_bbox: bool = False) -> dict:
     """Shape matches contracts/api.md ExtractedField."""
-    from .numbers import fmt
     v = r.value
-    value = fmt(v) if isinstance(v, Decimal) and r.spec.unit in ("INR_CR", "PCT") else (
-        str(v) if v is not None else None)
+    # Full precision: rounding is a display concern only (package rule: calculate on unrounded values).
+    value = (format(v.normalize(), "f") if isinstance(v, Decimal) else str(v)) if v is not None else None
     cites = []
     for c in r.candidates:
         cite = {"doc_id": c.doc_id, "page": c.page, "snippet": c.snippet, "raw": c.raw}

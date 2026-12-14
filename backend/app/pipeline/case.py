@@ -37,8 +37,8 @@ def apply_proposal(calc: Calc, application_cr: Decimal | None, oversubscription:
 
 
 def _metric_record(m) -> dict:
-    places = 4 if m.unit == "X" else 2
-    v = None if m.value is None else (str(int(m.value)) if m.unit == "COUNT" else fmt(m.value, places))
+    # 6 dp keeps exports exact enough for parity checks; the UI rounds for display.
+    v = None if m.value is None else (str(int(m.value)) if m.unit == "COUNT" else fmt(m.value, 6))
     return {"metric_id": m.metric_id, "label": m.label, "value": v, "unit": m.unit, "formula": m.formula,
             "inputs": m.inputs, "period": m.period, "exception": m.exception}
 
@@ -131,6 +131,9 @@ def build_case(data_root: Path, application_cr: Decimal | None = None, oversubsc
         "case_id": "tonbo", "issuer": str(fval.get("issuer_name") or "Unknown issuer").title(),
         "issue_type": "Mainboard IPO (Offer for Sale)", "stage": "Post-anchor",
         "overall_status": overall, "open_exceptions": len(exceptions), "updated_at": _now(),
+        "proposal": {"application_cr": None if application_cr is None else str(application_cr),
+                     "oversubscription": None if oversubscription is None else str(oversubscription),
+                     "note": "Reviewer inputs"},
         "documents": [d.meta() for d in docs.values()],
         "fields": fields,
         "metrics": [_metric_record(m) for m in calc.metrics.values()],

@@ -101,7 +101,7 @@ def compute(fields: dict[str, Decimal | str | None]) -> Calc:
           ["price_band_upper"], lambda p: p * Decimal("0.05"))
 
     # Financial ratios per fiscal year
-    for y in FY:
+    for y in ["q1"] + FY:
         c.add(f"ebitda_{y}", f"EBITDA {y.upper()}", "INR_CR",
               "PBT before exceptional + finance costs + D&A − other income",
               [f"pbt_pre_exceptional_{y}", f"finance_costs_{y}", f"dep_amort_{y}", f"other_income_{y}"],

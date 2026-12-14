@@ -19,7 +19,7 @@ def load_rules() -> dict:
 def _show(v: Decimal | None, unit: str) -> str:
     if v is None:
         return "—"
-    return {"INR_CR": f"₹{fmt(v)} Cr", "PCT": f"{fmt(v)}%", "COUNT": f"{int(v)}"}.get(unit, fmt(v))
+    return {"INR_CR": f"₹{v.quantize(Decimal('0.01')):,} Cr", "PCT": f"{fmt(v)}%", "COUNT": f"{int(v)}"}.get(unit, fmt(v))
 
 
 def _rec(rule, actual, status, explanation, inputs):

@@ -66,3 +66,15 @@ def test_rating_parse_and_fail():
     f = dict(TONBO, credit_rating="Crisil BB/Stable")
     res = {t["test_id"]: t for t in evaluate(compute(f), None)}
     assert res["t_rating"]["status"] == "FAIL"
+
+
+def test_indian_grouping():
+    from app.export.word import indian
+    assert indian(12174046) == "1,21,74,046"
+    assert indian(57282100) == "5,72,82,100"
+    assert indian(999) == "999"
+
+
+def test_name_case():
+    from app.export.word import name_case
+    assert name_case("ANKIT KUMAR AND CECILIA D’SOUZA") == "Ankit Kumar and Cecilia D’Souza"

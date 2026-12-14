@@ -34,3 +34,21 @@ def test_edit_without_comment_rejected():
     r = client.post("/api/cases/tonbo/fields/anchor_shares/review",
                     json={"action": "EDIT", "reviewer": "r1", "value": "1"})
     assert r.status_code == 422
+
+
+def test_exports_open_and_are_audited():
+    from io import BytesIO
+    import docx
+    import openpyxl
+    n = len(client.get("/api/cases/tonbo/audit").json())
+    x = client.get("/api/cases/tonbo/export/working.xlsx")
+    assert x.status_code == 200 and "attachment" in x.headers["content-disposition"]
+    wb = openpyxl.load_workbook(BytesIO(x.content))
+    assert {"Inputs", "IPO Working", "Financials", "Compliance", "Exceptions", "Audit Trail", "Sources"} <= set(wb.sheetnames)
+    assert str(wb["IPO Working"]["C6"].value).startswith("=")          # live formula, not a pasted number
+    w = client.get("/api/cases/tonbo/export/ic-note.docx")
+    assert w.status_code == 200
+    text = "\n".join(p.text for p in docx.Document(BytesIO(w.content)).paragraphs)
+    assert "DECISION SUPPORT ONLY" in text and "does not generate an investment recommendation" in text
+    audit = client.get("/api/cases/tonbo/audit").json()
+    assert [a["action"] for a in audit[n:]] == ["EXPORT", "EXPORT"]

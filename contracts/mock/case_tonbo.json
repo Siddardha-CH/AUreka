@@ -6,7 +6,12 @@
   "stage": "Post-anchor",
   "overall_status": "MANUAL_REVIEW",
   "open_exceptions": 3,
-  "updated_at": "2026-12-14T18:37:00.146320+00:00",
+  "updated_at": "2026-12-14T19:04:03.597843+00:00",
+  "proposal": {
+    "application_cr": "595",
+    "oversubscription": "25",
+    "note": "Reviewer inputs"
+  },
   "documents": [
     {
       "doc_id": "anchor_intimation_letter",
@@ -18,7 +23,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "ff254e0d59e395055f6c7452934770ed99361447e5c5dad5409d63554f7e2142",
-      "ingested_at": "2026-12-14T18:36:54.918465+00:00",
+      "ingested_at": "2026-12-14T19:04:02.166499+00:00",
       "version": "v1"
     },
     {
@@ -31,7 +36,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "5c694c5458856c8be5fbee515f3884ada683a6ebfd198d8ca4ab6bb9079d5140",
-      "ingested_at": "2026-12-14T18:36:55.008252+00:00",
+      "ingested_at": "2026-12-14T19:04:02.192464+00:00",
       "version": "v1"
     },
     {
@@ -44,7 +49,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "57ce4638d8d3215b914e927f715c849280063d582df6fdff5040150c85af1c87",
-      "ingested_at": "2026-12-14T18:36:55.067718+00:00",
+      "ingested_at": "2026-12-14T19:04:02.205523+00:00",
       "version": "v1"
     },
     {
@@ -57,7 +62,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "03092f7020b23b55b243e20cb0fb9aa3f4808f470fb242f29493f36f52b6c60a",
-      "ingested_at": "2026-12-14T18:36:55.111665+00:00",
+      "ingested_at": "2026-12-14T19:04:02.214191+00:00",
       "version": "v1"
     },
     {
@@ -70,7 +75,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "0e7e08568f714329e307ed00a66b6937444ab4d27a01d65b14dc7d19e9a63d71",
-      "ingested_at": "2026-12-14T18:36:55.208513+00:00",
+      "ingested_at": "2026-12-14T19:04:02.234419+00:00",
       "version": "v1"
     },
     {
@@ -90,7 +95,7 @@
         6
       ],
       "sha256": "87d5604293af255836da543dd16e5547f350af99fbbaa07301f58689488e3486",
-      "ingested_at": "2026-12-14T18:36:55.247966+00:00",
+      "ingested_at": "2026-12-14T19:04:02.246426+00:00",
       "version": "v1"
     },
     {
@@ -107,7 +112,7 @@
         448
       ],
       "sha256": "85e1fde8bb467bb48ef2ef63f771bee0992ab0f916e91a63c911a036ec6533bf",
-      "ingested_at": "2026-12-14T18:36:55.295321+00:00",
+      "ingested_at": "2026-12-14T19:04:02.262023+00:00",
       "version": "v1"
     }
   ],
@@ -437,18 +442,18 @@
       "period": null,
       "value": "3648013",
       "unit": "COUNT",
-      "confidence": 0.94,
+      "confidence": 0.84,
       "citations": [
-        {
-          "doc_id": "postanchor_parameters_tonbo",
-          "page": 1,
-          "snippet": "Anchor reservation portion of 36,48,013",
-          "raw": "36,48,013"
-        },
         {
           "doc_id": "anchor_intimation_letter",
           "page": 1,
           "snippet": "allocation of 36,48,013 Equity Shares in aggregate",
+          "raw": "36,48,013"
+        },
+        {
+          "doc_id": "postanchor_parameters_tonbo",
+          "page": 1,
+          "snippet": "Anchor reservation portion of 36,48,013",
           "raw": "36,48,013"
         }
       ],
@@ -625,7 +630,7 @@
       "label": "Revenue from operations Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "36.01",
+      "value": "36.008",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -645,7 +650,7 @@
       "label": "Revenue from operations FY26",
       "section": "Financials",
       "period": "FY26",
-      "value": "362.65",
+      "value": "362.648",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -685,7 +690,7 @@
       "label": "Revenue from operations FY24",
       "section": "Financials",
       "period": "FY24",
-      "value": "428.19",
+      "value": "428.189",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -705,7 +710,7 @@
       "label": "Other income Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "1.32",
+      "value": "1.316",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -725,7 +730,7 @@
       "label": "Other income FY26",
       "section": "Financials",
       "period": "FY26",
-      "value": "7.29",
+      "value": "7.291",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -765,7 +770,7 @@
       "label": "Other income FY24",
       "section": "Financials",
       "period": "FY24",
-      "value": "3.71",
+      "value": "3.707",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -785,7 +790,7 @@
       "label": "Total income Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "37.32",
+      "value": "37.324",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -805,7 +810,7 @@
       "label": "Total income FY26",
       "section": "Financials",
       "period": "FY26",
-      "value": "369.94",
+      "value": "369.939",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -845,7 +850,7 @@
       "label": "Total income FY24",
       "section": "Financials",
       "period": "FY24",
-      "value": "431.90",
+      "value": "431.896",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -865,7 +870,7 @@
       "label": "Finance costs Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "3.64",
+      "value": "3.636",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -885,7 +890,7 @@
       "label": "Finance costs FY26",
       "section": "Financials",
       "period": "FY26",
-      "value": "10.62",
+      "value": "10.616",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -905,7 +910,7 @@
       "label": "Finance costs FY25",
       "section": "Financials",
       "period": "FY25",
-      "value": "17.74",
+      "value": "17.742",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -925,7 +930,7 @@
       "label": "Finance costs FY24",
       "section": "Financials",
       "period": "FY24",
-      "value": "7.68",
+      "value": "7.681",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -945,7 +950,7 @@
       "label": "Depreciation and amortisation Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "8.39",
+      "value": "8.391",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -965,7 +970,7 @@
       "label": "Depreciation and amortisation FY26",
       "section": "Financials",
       "period": "FY26",
-      "value": "31.34",
+      "value": "31.335",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -985,7 +990,7 @@
       "label": "Depreciation and amortisation FY25",
       "section": "Financials",
       "period": "FY25",
-      "value": "26.59",
+      "value": "26.591",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1005,7 +1010,7 @@
       "label": "Depreciation and amortisation FY24",
       "section": "Financials",
       "period": "FY24",
-      "value": "13.40",
+      "value": "13.395",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1025,7 +1030,7 @@
       "label": "Profit before exceptional items and tax Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "-23.75",
+      "value": "-23.748",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1045,7 +1050,7 @@
       "label": "Profit before exceptional items and tax FY26",
       "section": "Financials",
       "period": "FY26",
-      "value": "69.96",
+      "value": "69.959",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1065,7 +1070,7 @@
       "label": "Profit before exceptional items and tax FY25",
       "section": "Financials",
       "period": "FY25",
-      "value": "100.04",
+      "value": "100.041",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1085,7 +1090,7 @@
       "label": "Profit before exceptional items and tax FY24",
       "section": "Financials",
       "period": "FY24",
-      "value": "94.96",
+      "value": "94.955",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1105,7 +1110,7 @@
       "label": "PAT (restated profit for the year) Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "-17.74",
+      "value": "-17.737",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1145,7 +1150,7 @@
       "label": "PAT (restated profit for the year) FY25",
       "section": "Financials",
       "period": "FY25",
-      "value": "72.76",
+      "value": "72.757",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1165,7 +1170,7 @@
       "label": "PAT (restated profit for the year) FY24",
       "section": "Financials",
       "period": "FY24",
-      "value": "68.54",
+      "value": "68.543",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1185,7 +1190,7 @@
       "label": "Diluted EPS Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "-3.20",
+      "value": "-3.2",
       "unit": "INR",
       "confidence": 0.9,
       "citations": [
@@ -1225,7 +1230,7 @@
       "label": "Diluted EPS FY25",
       "section": "Financials",
       "period": "FY25",
-      "value": "12.70",
+      "value": "12.7",
       "unit": "INR",
       "confidence": 0.9,
       "citations": [
@@ -1265,7 +1270,7 @@
       "label": "Total equity (net worth) Q1 FY27 (Jun-26)",
       "section": "Financials",
       "period": "Q1 FY27 (Jun-26)",
-      "value": "538.54",
+      "value": "538.537",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1285,7 +1290,7 @@
       "label": "Total equity (net worth) FY26",
       "section": "Financials",
       "period": "FY26",
-      "value": "553.16",
+      "value": "553.159",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1305,7 +1310,7 @@
       "label": "Total equity (net worth) FY25",
       "section": "Financials",
       "period": "FY25",
-      "value": "490.14",
+      "value": "490.138",
       "unit": "INR_CR",
       "confidence": 0.9,
       "citations": [
@@ -1371,7 +1376,7 @@
     {
       "metric_id": "issue_size_upper",
       "label": "Issue size @ upper band",
-      "value": "852.18",
+      "value": "852.183220",
       "unit": "INR_CR",
       "formula": "offer shares × upper price ÷ 1,00,00,000",
       "inputs": [
@@ -1384,7 +1389,7 @@
     {
       "metric_id": "mcap_upper",
       "label": "Post-issue market cap @ upper band",
-      "value": "4009.75",
+      "value": "4009.747000",
       "unit": "INR_CR",
       "formula": "post-issue shares × upper price ÷ 1,00,00,000",
       "inputs": [
@@ -1397,7 +1402,7 @@
     {
       "metric_id": "pe_upper",
       "label": "P/E @ upper band (FY26 diluted EPS)",
-      "value": "78.8288",
+      "value": "78.828829",
       "unit": "X",
       "formula": "upper price ÷ FY26 diluted EPS",
       "inputs": [
@@ -1410,7 +1415,7 @@
     {
       "metric_id": "issue_size_lower",
       "label": "Issue size @ lower band",
-      "value": "809.57",
+      "value": "809.574059",
       "unit": "INR_CR",
       "formula": "offer shares × lower price ÷ 1,00,00,000",
       "inputs": [
@@ -1423,7 +1428,7 @@
     {
       "metric_id": "mcap_lower",
       "label": "Post-issue market cap @ lower band",
-      "value": "3809.26",
+      "value": "3809.259650",
       "unit": "INR_CR",
       "formula": "post-issue shares × lower price ÷ 1,00,00,000",
       "inputs": [
@@ -1436,7 +1441,7 @@
     {
       "metric_id": "pe_lower",
       "label": "P/E @ lower band (FY26 diluted EPS)",
-      "value": "74.8874",
+      "value": "74.887387",
       "unit": "X",
       "formula": "lower price ÷ FY26 diluted EPS",
       "inputs": [
@@ -1449,7 +1454,7 @@
     {
       "metric_id": "employee_discount_cr",
       "label": "Employee discount cost",
-      "value": "0.09",
+      "value": "0.091000",
       "unit": "INR_CR",
       "formula": "employee reservation shares × discount ÷ 1,00,00,000",
       "inputs": [
@@ -1462,7 +1467,7 @@
     {
       "metric_id": "issue_size_net",
       "label": "Issue size @ upper band net of employee discount",
-      "value": "852.09",
+      "value": "852.092220",
       "unit": "INR_CR",
       "formula": "issue size @ upper − employee discount cost",
       "inputs": [
@@ -1475,7 +1480,7 @@
     {
       "metric_id": "anchor_value",
       "label": "Anchor book value",
-      "value": "255.36",
+      "value": "255.360910",
       "unit": "INR_CR",
       "formula": "anchor shares × upper price ÷ 1,00,00,000",
       "inputs": [
@@ -1488,7 +1493,7 @@
     {
       "metric_id": "anchor_pct_offer",
       "label": "Anchor share of offer",
-      "value": "29.97",
+      "value": "29.965494",
       "unit": "PCT",
       "formula": "anchor shares ÷ offer shares × 100",
       "inputs": [
@@ -1501,7 +1506,7 @@
     {
       "metric_id": "free_float_offer",
       "label": "Shares offered as % of post-issue capital",
-      "value": "21.25",
+      "value": "21.252793",
       "unit": "PCT",
       "formula": "offer shares ÷ post-issue shares × 100",
       "inputs": [
@@ -1514,7 +1519,7 @@
     {
       "metric_id": "mcap_to_sales",
       "label": "Market cap / FY26 revenue",
-      "value": "11.0569",
+      "value": "11.056857",
       "unit": "X",
       "formula": "market cap @ upper ÷ FY26 revenue",
       "inputs": [
@@ -1527,7 +1532,7 @@
     {
       "metric_id": "stop_loss_per_share",
       "label": "Stop-loss per share (5% of issue price)",
-      "value": "35.00",
+      "value": "35.000000",
       "unit": "INR",
       "formula": "upper price × 5%",
       "inputs": [
@@ -1537,9 +1542,63 @@
       "exception": null
     },
     {
+      "metric_id": "ebitda_q1",
+      "label": "EBITDA Q1",
+      "value": "-13.037000",
+      "unit": "INR_CR",
+      "formula": "PBT before exceptional + finance costs + D&A − other income",
+      "inputs": [
+        "pbt_pre_exceptional_q1",
+        "finance_costs_q1",
+        "dep_amort_q1",
+        "other_income_q1"
+      ],
+      "period": "Q1",
+      "exception": null
+    },
+    {
+      "metric_id": "ebitda_margin_q1",
+      "label": "EBITDA margin Q1",
+      "value": "-36.205843",
+      "unit": "PCT",
+      "formula": "EBITDA ÷ revenue × 100",
+      "inputs": [
+        "ebitda_q1",
+        "revenue_q1"
+      ],
+      "period": "Q1",
+      "exception": null
+    },
+    {
+      "metric_id": "pat_margin_q1",
+      "label": "PAT margin Q1 (RHP basis: on total income)",
+      "value": "-47.521702",
+      "unit": "PCT",
+      "formula": "PAT ÷ total income × 100",
+      "inputs": [
+        "pat_q1",
+        "total_income_q1"
+      ],
+      "period": "Q1",
+      "exception": null
+    },
+    {
+      "metric_id": "pat_margin_rev_q1",
+      "label": "PAT margin Q1 (data-doc basis: on revenue)",
+      "value": "-49.258498",
+      "unit": "PCT",
+      "formula": "PAT ÷ revenue × 100",
+      "inputs": [
+        "pat_q1",
+        "revenue_q1"
+      ],
+      "period": "Q1",
+      "exception": null
+    },
+    {
       "metric_id": "ebitda_fy26",
       "label": "EBITDA FY26",
-      "value": "104.62",
+      "value": "104.619000",
       "unit": "INR_CR",
       "formula": "PBT before exceptional + finance costs + D&A − other income",
       "inputs": [
@@ -1554,7 +1613,7 @@
     {
       "metric_id": "ebitda_margin_fy26",
       "label": "EBITDA margin FY26",
-      "value": "28.85",
+      "value": "28.848636",
       "unit": "PCT",
       "formula": "EBITDA ÷ revenue × 100",
       "inputs": [
@@ -1567,7 +1626,7 @@
     {
       "metric_id": "pat_margin_fy26",
       "label": "PAT margin FY26 (RHP basis: on total income)",
-      "value": "13.75",
+      "value": "13.753619",
       "unit": "PCT",
       "formula": "PAT ÷ total income × 100",
       "inputs": [
@@ -1580,7 +1639,7 @@
     {
       "metric_id": "pat_margin_rev_fy26",
       "label": "PAT margin FY26 (data-doc basis: on revenue)",
-      "value": "14.03",
+      "value": "14.030134",
       "unit": "PCT",
       "formula": "PAT ÷ revenue × 100",
       "inputs": [
@@ -1593,7 +1652,7 @@
     {
       "metric_id": "ebitda_fy25",
       "label": "EBITDA FY25",
-      "value": "139.06",
+      "value": "139.064000",
       "unit": "INR_CR",
       "formula": "PBT before exceptional + finance costs + D&A − other income",
       "inputs": [
@@ -1608,7 +1667,7 @@
     {
       "metric_id": "ebitda_margin_fy25",
       "label": "EBITDA margin FY25",
-      "value": "29.65",
+      "value": "29.646116",
       "unit": "PCT",
       "formula": "EBITDA ÷ revenue × 100",
       "inputs": [
@@ -1621,7 +1680,7 @@
     {
       "metric_id": "pat_margin_fy25",
       "label": "PAT margin FY25 (RHP basis: on total income)",
-      "value": "15.34",
+      "value": "15.336959",
       "unit": "PCT",
       "formula": "PAT ÷ total income × 100",
       "inputs": [
@@ -1634,7 +1693,7 @@
     {
       "metric_id": "pat_margin_rev_fy25",
       "label": "PAT margin FY25 (data-doc basis: on revenue)",
-      "value": "15.51",
+      "value": "15.510574",
       "unit": "PCT",
       "formula": "PAT ÷ revenue × 100",
       "inputs": [
@@ -1647,7 +1706,7 @@
     {
       "metric_id": "ebitda_fy24",
       "label": "EBITDA FY24",
-      "value": "112.32",
+      "value": "112.324000",
       "unit": "INR_CR",
       "formula": "PBT before exceptional + finance costs + D&A − other income",
       "inputs": [
@@ -1662,7 +1721,7 @@
     {
       "metric_id": "ebitda_margin_fy24",
       "label": "EBITDA margin FY24",
-      "value": "26.23",
+      "value": "26.232341",
       "unit": "PCT",
       "formula": "EBITDA ÷ revenue × 100",
       "inputs": [
@@ -1675,7 +1734,7 @@
     {
       "metric_id": "pat_margin_fy24",
       "label": "PAT margin FY24 (RHP basis: on total income)",
-      "value": "15.87",
+      "value": "15.870256",
       "unit": "PCT",
       "formula": "PAT ÷ total income × 100",
       "inputs": [
@@ -1688,7 +1747,7 @@
     {
       "metric_id": "pat_margin_rev_fy24",
       "label": "PAT margin FY24 (data-doc basis: on revenue)",
-      "value": "16.01",
+      "value": "16.007651",
       "unit": "PCT",
       "formula": "PAT ÷ revenue × 100",
       "inputs": [
@@ -1701,7 +1760,7 @@
     {
       "metric_id": "roe_fy26",
       "label": "ROE FY26 (average equity)",
-      "value": "9.75",
+      "value": "9.753694",
       "unit": "PCT",
       "formula": "PAT ÷ ((equity this year + equity last year) ÷ 2) × 100",
       "inputs": [
@@ -1715,7 +1774,7 @@
     {
       "metric_id": "roe_fy25",
       "label": "ROE FY25 (average equity)",
-      "value": "20.20",
+      "value": "20.202758",
       "unit": "PCT",
       "formula": "PAT ÷ ((equity this year + equity last year) ÷ 2) × 100",
       "inputs": [
@@ -1729,7 +1788,7 @@
     {
       "metric_id": "revenue_cagr_fy24_26",
       "label": "Revenue CAGR FY24–FY26",
-      "value": "-7.97",
+      "value": "-7.970960",
       "unit": "PCT",
       "formula": "(FY26 ÷ FY24)^(1/2) − 1",
       "inputs": [
@@ -1756,7 +1815,7 @@
     {
       "metric_id": "expected_allotment_cr",
       "label": "Expected allotment",
-      "value": "23.80",
+      "value": "23.800000",
       "unit": "INR_CR",
       "formula": "application ÷ expected QIB oversubscription",
       "inputs": [
@@ -1783,7 +1842,7 @@
     {
       "metric_id": "expected_holding_pct",
       "label": "Expected holding of post-issue capital",
-      "value": "0.59",
+      "value": "0.593536",
       "unit": "PCT",
       "formula": "allotted shares ÷ post-issue shares × 100",
       "inputs": [
@@ -1813,9 +1872,9 @@
       "rule": "Post-issue market capitalisation",
       "policy_ref": "Investment Policy – eligibility (verify clause/page)",
       "threshold": "≥ ₹2,000 Cr",
-      "actual": "₹4009.75 Cr",
+      "actual": "₹4,009.75 Cr",
       "status": "PASS",
-      "explanation": "Headroom ₹2009.75 Cr.",
+      "explanation": "Headroom ₹2,009.75 Cr.",
       "inputs": [
         "mcap_upper"
       ],
@@ -2031,7 +2090,7 @@
   "audit": [
     {
       "event_id": "a1",
-      "ts": "2026-12-14T18:36:54.913944+00:00",
+      "ts": "2026-12-14T19:04:02.165498+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "anchor_intimation_letter",
@@ -2039,7 +2098,7 @@
     },
     {
       "event_id": "a2",
-      "ts": "2026-12-14T18:36:54.913944+00:00",
+      "ts": "2026-12-14T19:04:02.165498+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "issue_information_nse_india",
@@ -2047,7 +2106,7 @@
     },
     {
       "event_id": "a3",
-      "ts": "2026-12-14T18:36:54.913944+00:00",
+      "ts": "2026-12-14T19:04:02.165498+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "postanchor_parameters_tonbo",
@@ -2055,7 +2114,7 @@
     },
     {
       "event_id": "a4",
-      "ts": "2026-12-14T18:36:54.913944+00:00",
+      "ts": "2026-12-14T19:04:02.165498+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "rating_rationale",
@@ -2063,7 +2122,7 @@
     },
     {
       "event_id": "a5",
-      "ts": "2026-12-14T18:36:54.913944+00:00",
+      "ts": "2026-12-14T19:04:02.165498+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_fe_12_10_2026",
@@ -2071,7 +2130,7 @@
     },
     {
       "event_id": "a6",
-      "ts": "2026-12-14T18:36:54.913944+00:00",
+      "ts": "2026-12-14T19:04:02.165498+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_jansatta_12_10_2026",
@@ -2079,7 +2138,7 @@
     },
     {
       "event_id": "a7",
-      "ts": "2026-12-14T18:36:54.913944+00:00",
+      "ts": "2026-12-14T19:04:02.165498+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tonbo_imaging_india_limited_rhp",
@@ -2087,7 +2146,7 @@
     },
     {
       "event_id": "a8",
-      "ts": "2026-12-14T18:37:00.146320+00:00",
+      "ts": "2026-12-14T19:04:03.597843+00:00",
       "actor": "system",
       "action": "EXTRACT",
       "target": "case",
