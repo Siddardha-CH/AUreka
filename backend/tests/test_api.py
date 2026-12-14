@@ -52,3 +52,18 @@ def test_exports_open_and_are_audited():
     assert "DECISION SUPPORT ONLY" in text and "does not generate an investment recommendation" in text
     audit = client.get("/api/cases/tonbo/audit").json()
     assert [a["action"] for a in audit[n:]] == ["EXPORT", "EXPORT"]
+
+
+def test_ic_pack_has_manifest_with_hashes():
+    import hashlib, io, json, zipfile
+    r = client.get("/api/cases/tonbo/export/ic-pack.zip")
+    assert r.status_code == 200
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    m = json.loads(z.read("manifest.json"))
+    for name, digest in m["files"].items():
+        assert hashlib.sha256(z.read(name)).hexdigest() == digest
+
+
+def test_evaluation_endpoint_serves_public_summary():
+    r = client.get("/api/evaluation")
+    assert r.status_code == 200 and r.json()["robustness"]["total"] == 12

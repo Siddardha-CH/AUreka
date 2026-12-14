@@ -5,6 +5,13 @@ Auditable IPO Note & Policy Compliance Workbench for AU Bank DCM
 
 **AI reads, Python calculates, a human decides.**
 
+## Docs
+
+- [Technical Note](docs/TECHNICAL_NOTE.md): architecture, controls, declared models/libraries, how to run
+- [Evaluation Report](docs/EVALUATION.md): results against each judging criterion, robustness lab, latency
+- [Design choices](docs/DESIGN.md): ideas considered, scored against the judging weights
+- [API contract](contracts/api.md)
+
 ## Repo layout
 
 | Folder | Owner | What |

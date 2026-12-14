@@ -176,6 +176,77 @@ def export_ic_note(case_id: str):
     return _export(case_id, "ic_note", build_ic_note, DOCX, "IC_Note_DRAFT.docx")
 
 
+@app.get("/api/cases/{case_id}/export/ic-pack.zip")
+def export_pack(case_id: str):
+    """Everything an IC submission needs, with a SHA-256 manifest so the pack can be verified later."""
+    import csv
+    import hashlib
+    import io
+    import zipfile
+    from .export.excel import build_working
+    from .export.word import build_ic_note
+    case = _case(case_id)
+
+    def table(rows, cols):
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            row = {}
+            for k in cols:
+                v = r.get(k)
+                row[k] = ", ".join(map(str, v)) if isinstance(v, list) else v
+            w.writerow(row)
+        return buf.getvalue().encode("utf-8-sig")
+
+    files = {
+        "IPO_Working.xlsx": build_working(case),
+        "IC_Note_DRAFT.docx": build_ic_note(case),
+        "exception_report.csv": table(case["exceptions"], ["exception_id", "severity", "kind", "message", "related", "resolved"]),
+        "compliance_tests.csv": table(case["compliance"], ["test_id", "rule", "threshold", "actual", "status", "explanation", "policy_ref", "review"]),
+        "audit_trail.csv": table(case["audit"], ["event_id", "ts", "actor", "action", "target", "before", "after", "note"]),
+        "extracted_fields.csv": table([{**f, "source": f"{f['citations'][0]['doc_id']} p.{f['citations'][0]['page']}" if f["citations"] else ""}
+                                       for f in case["fields"]], ["field_id", "label", "period", "value", "unit", "source", "confidence", "conflict", "review"]),
+    }
+    if case.get("reconciliation"):
+        files["reconciliation.csv"] = table(case["reconciliation"]["items"], ["source", "item", "ours", "theirs", "verdict", "explanation"])
+    ev = ROOT / "outputs" / "Evaluation_Report.md"
+    if ev.exists():
+        files["Evaluation_Report.md"] = ev.read_bytes()
+    manifest = {"case_id": case_id, "issuer": case["issuer"], "overall_status": case["overall_status"],
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "sources": [{"name": d["name"], "sha256": d.get("sha256")} for d in case["documents"]],
+                "files": {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}}
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, b in files.items():
+            z.writestr(n, b)
+        z.writestr("manifest.json", json.dumps(manifest, indent=1, ensure_ascii=False))
+    case["audit"].append({"event_id": f"a{len(case['audit']) + 1}", "ts": datetime.now(timezone.utc).isoformat(),
+                          "actor": "system", "action": "EXPORT", "target": "ic_pack", "note": f"{len(files)} files + manifest"})
+    name = f"{case['issuer'].replace(' ', '_')}_IC_Pack.zip"
+    return Response(buf.getvalue(), media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+
+@app.post("/api/lab/run")
+def run_robustness_lab():
+    if not USE_PIPELINE:
+        raise HTTPException(409, "the robustness lab needs the local data package")
+    from .lab.robustness import run_lab
+    return run_lab(DATA_DIR)
+
+
+@app.get("/api/evaluation")
+def get_evaluation():
+    path = ROOT / "outputs" / "evaluation.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    pub = ROOT / "contracts" / "mock" / "evaluation.json"
+    if pub.exists():
+        return json.loads(pub.read_text(encoding="utf-8"))
+    raise HTTPException(404, "no evaluation yet: run python -m scripts.evaluate")
+
+
 _DOCS: dict = {}
 
 

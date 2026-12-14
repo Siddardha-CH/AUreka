@@ -1,0 +1,124 @@
+{
+ "extraction": {
+  "fields_found": 56,
+  "fields_total": 56,
+  "found_rate": 100.0,
+  "fields_checked_against_reference": 24,
+  "correct_vs_reference": 23,
+  "accuracy_vs_reference": 95.8,
+  "method_differences": 0,
+  "disagreements": [
+   "Net worth used for price-to-book"
+  ],
+  "fields_with_2plus_sources": 15,
+  "cross_source_agreement": 100.0
+ },
+ "numerical": {
+  "metrics_checked_against_reference": 20,
+  "correct_vs_reference": 18,
+  "accuracy_vs_reference": 90.0,
+  "reference_truncations_found": 10,
+  "method_differences": [
+   "P/E at upper band",
+   "P/E at lower band"
+  ],
+  "disagreements": [],
+  "excel_parity": "21/21 formulas match the Decimal engine after Excel recalculation; 0 error cells"
+ },
+ "traceability": {
+  "fields_with_page_citation": 100.0,
+  "metrics_with_formula_and_resolvable_inputs": 100.0,
+  "policy_checks_with_located_evidence": "4/10",
+  "policy_evidence": {
+   "LOCATED": 4,
+   "AMBIGUOUS": 3,
+   "NOT_FOUND": 3
+  }
+ },
+ "policy": {
+  "checks": 10,
+  "concluded": 7,
+  "blocked_for_review": 3,
+  "by_status": {
+   "PASS": 4,
+   "FAIL": 0,
+   "CONDITIONAL": 3,
+   "MANUAL_REVIEW": 3
+  }
+ },
+ "completeness": {
+  "note_sections": "10/10",
+  "rate": 100.0,
+  "executive_summary_mode": "extractive"
+ },
+ "productivity": {
+  "timings_s": {
+   "ingest (8 PDFs, 609 pages)": 1.1,
+   "extract + calculate + policy + reconcile + summary": 0.41,
+   "generate Excel + Word": 0.21
+  },
+  "end_to_end_s": 1.72,
+  "manual_baseline_assumption": "4–6 analyst hours per IPO note (assumption; to be confirmed with DCM)",
+  "time_reduction_vs_4h": ">99.9%"
+ },
+ "robustness": {
+  "passed": 12,
+  "total": 12,
+  "scenarios": [
+   {
+    "id": "conflict_price_band",
+    "passed": true
+   },
+   {
+    "id": "amended_anchor_price",
+    "passed": true
+   },
+   {
+    "id": "ofs_conflict",
+    "passed": true
+   },
+   {
+    "id": "missing_pl_page",
+    "passed": true
+   },
+   {
+    "id": "scanned_pl_page",
+    "passed": true
+   },
+   {
+    "id": "unit_trap",
+    "passed": true
+   },
+   {
+    "id": "rating_downgrade",
+    "passed": true
+   },
+   {
+    "id": "negative_outlook",
+    "passed": true
+   },
+   {
+    "id": "loss_year",
+    "passed": true
+   },
+   {
+    "id": "zero_eps",
+    "passed": true
+   },
+   {
+    "id": "oversized_bid",
+    "passed": true
+   },
+   {
+    "id": "anchor_letter_missing",
+    "passed": true
+   }
+  ]
+ },
+ "ocr": {
+  "char_similarity": "0.950–0.974",
+  "numbers": "104/104"
+ },
+ "exceptions_raised": 13,
+ "reference_defects_found": 4
+}
