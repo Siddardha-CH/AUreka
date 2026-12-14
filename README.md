@@ -26,8 +26,24 @@ uvicorn app.main:app --reload --port 8000
 
 API docs: http://localhost:8000/docs
 
-Right now every endpoint returns the mock data in `contracts/mock/`, so the front-end
-can be built against the real URLs before the pipeline is finished.
+If the UC2 package is unzipped into `data/uc2/` (local only), the API runs the real pipeline:
+ingest PDFs → cited extraction (regex over ranked sources, no AI for numbers) → Decimal calculations →
+JSON policy rules → case JSON. Without it, the API serves `contracts/mock/` (same shape, real public values).
+
+Tests: `python -m pytest -q` (pipeline tests skip automatically if `data/uc2` is absent).
+
+## Pipeline (backend/app)
+
+| Module | Does |
+|---|---|
+| `pipeline/ingest.py` | PDF → pages, scanned-page detection, SHA-256, classification from folder, source rank |
+| `pipeline/extract.py` | Field specs → candidates with page + snippet; highest rank wins; disagreement = conflict |
+| `pipeline/numbers.py` | Indian number parsing (`36,48,013`, `(177.37)`, `Nil`), ₹ million → ₹ crore |
+| `pipeline/calc.py` | Decimal metrics with formula + inputs; missing input / zero denominator → exception |
+| `policy/rules.json` + `policy/engine.py` | Rules as data; missing inputs block a conclusion (MANUAL_REVIEW) |
+| `pipeline/case.py` | Builds the full case: fields, metrics, compliance, exceptions, IC note sections, audit |
+
+Internal inputs (bank limits, current exposure) go in `data/internal_inputs.json` (git-ignored), never in the repo.
 
 ## Front-end (Isha)
 

@@ -1,5 +1,11 @@
-"""OfferLedger API. Serves the shared mock data until the real pipeline is wired in."""
+"""OfferLedger API.
+
+If the UC2 data package is present in data/uc2 (local only, git-ignored), cases are built by the real
+pipeline. Otherwise the committed mock in contracts/mock is served, so the front-end always works.
+"""
 import json
+import os
+from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
@@ -8,7 +14,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-MOCK_DIR = Path(__file__).resolve().parents[2] / "contracts" / "mock"
+ROOT = Path(__file__).resolve().parents[2]
+MOCK_DIR = ROOT / "contracts" / "mock"
+DATA_DIR = Path(os.environ.get("OFFERLEDGER_DATA", ROOT / "data" / "uc2"))
+INTERNAL_INPUTS = ROOT / "data" / "internal_inputs.json"
+USE_PIPELINE = os.environ.get("OFFERLEDGER_MODE", "auto") != "mock" and DATA_DIR.exists()
 
 app = FastAPI(title="OfferLedger API", version="0.1.0")
 app.add_middleware(
@@ -22,10 +32,22 @@ app.add_middleware(
 CASES: dict[str, dict] = {}
 
 
+PROPOSAL = {"application_cr": Decimal("595"), "oversubscription": Decimal("25")}  # demo reviewer inputs
+
+
+def _build() -> dict:
+    from .pipeline.case import build_case, load_internal
+    return build_case(DATA_DIR, PROPOSAL["application_cr"], PROPOSAL["oversubscription"],
+                      internal=load_internal(INTERNAL_INPUTS))
+
+
 def _load() -> None:
     CASES.clear()
-    case = json.loads((MOCK_DIR / "case_tonbo.json").read_text(encoding="utf-8"))
-    case.pop("_note", None)
+    if USE_PIPELINE:
+        case = _build()
+    else:
+        case = json.loads((MOCK_DIR / "case_tonbo.json").read_text(encoding="utf-8"))
+        case.pop("_note", None)
     CASES[case["case_id"]] = case
 
 
@@ -82,9 +104,38 @@ def _review(case: dict, item: dict, target: str, body: ReviewAction, has_value: 
     return item
 
 
+class Proposal(BaseModel):
+    application_cr: str
+    oversubscription: str
+    reviewer: str
+
+
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "mode": "pipeline" if USE_PIPELINE else "mock"}
+
+
+@app.post("/api/cases/{case_id}/proposal")
+def set_proposal(case_id: str, body: Proposal):
+    """Reviewer changes the bid amount / expected oversubscription; checks are recomputed and audited."""
+    old = _case(case_id)
+    if not USE_PIPELINE:
+        raise HTTPException(409, "proposal recalculation needs the local data package (mock mode)")
+    try:
+        app_cr, over = Decimal(body.application_cr), Decimal(body.oversubscription)
+    except InvalidOperation:
+        raise HTTPException(422, "application_cr and oversubscription must be numbers")
+    if app_cr <= 0 or over <= 0:
+        raise HTTPException(422, "values must be positive")
+    before = f"{PROPOSAL['application_cr']} Cr @ {PROPOSAL['oversubscription']}x"
+    PROPOSAL.update(application_cr=app_cr, oversubscription=over)
+    case = _build()
+    case["audit"] = old["audit"] + [{
+        "event_id": f"a{len(old['audit']) + 1}", "ts": datetime.now(timezone.utc).isoformat(),
+        "actor": body.reviewer, "action": "SET_PROPOSAL", "target": case_id,
+        "before": before, "after": f"{app_cr} Cr @ {over}x"}]
+    CASES[case_id] = case
+    return {k: case[k] for k in ("overall_status", "compliance")}
 
 
 @app.get("/api/cases")

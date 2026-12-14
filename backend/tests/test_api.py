@@ -23,14 +23,14 @@ def test_sections():
 
 def test_edit_field_writes_audit():
     n = len(client.get("/api/cases/tonbo/audit").json())
-    r = client.post("/api/cases/tonbo/fields/f_anchor_amount/review",
-                    json={"action": "EDIT", "reviewer": "r1", "value": "358.50", "comment": "NSE figure confirmed"})
-    assert r.status_code == 200 and r.json()["value"] == "358.50" and r.json()["review"] == "EDITED"
+    r = client.post("/api/cases/tonbo/fields/anchor_shares/review",
+                    json={"action": "EDIT", "reviewer": "r1", "value": "3648000", "comment": "test edit"})
+    assert r.status_code == 200 and r.json()["value"] == "3648000" and r.json()["review"] == "EDITED"
     audit = client.get("/api/cases/tonbo/audit").json()
-    assert len(audit) == n + 1 and audit[-1]["before"] == "360.00"
+    assert len(audit) == n + 1 and audit[-1]["before"] == "3648013"
 
 
 def test_edit_without_comment_rejected():
-    r = client.post("/api/cases/tonbo/fields/f_anchor_amount/review",
+    r = client.post("/api/cases/tonbo/fields/anchor_shares/review",
                     json={"action": "EDIT", "reviewer": "r1", "value": "1"})
     assert r.status_code == 422
