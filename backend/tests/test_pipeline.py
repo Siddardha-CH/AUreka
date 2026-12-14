@@ -39,3 +39,38 @@ def test_only_public_documents_used(case):
 
 def test_no_false_conflicts(case):
     assert not [f["field_id"] for f in case["fields"] if f["conflict"]]
+
+
+def test_every_highlight_lands_on_the_cited_occurrence(case):
+    """Short values ("700", "21") appear many times on a page; the highlight must be the one in the cited phrase."""
+    import pymupdf
+    from app.main import find_value_rects
+    from app.pipeline.ingest import ingest_folder
+    docs = ingest_folder(DATA)
+    for f in case["fields"]:
+        for ct in f["citations"]:
+            with pymupdf.open(docs[ct["doc_id"]].path) as pdf:
+                pg = pdf[ct["page"] - 1]
+                occ = pg.search_for(ct["raw"]) or pg.search_for(ct["raw"].replace(",", ""))
+                got = find_value_rects(pg, ct["raw"], ct["snippet"])
+                assert got and got[0] in occ, (f["field_id"], ct["doc_id"])
+                if len(occ) > 1:
+                    i = ct["snippet"].find(ct["raw"])
+                    lines = pg.search_for(ct["snippet"][max(0, i + len(ct["raw"]) - 28): i + len(ct["raw"])].strip())
+                    assert any(got[0].intersects(l) for l in lines), (f["field_id"], ct["doc_id"], ct["raw"])
+
+
+def test_page_image_route_renders_and_highlights():
+    import os
+    os.environ["OFFERLEDGER_MODE"] = "auto"
+    import importlib
+    import app.main as m
+    importlib.reload(m)
+    from fastapi.testclient import TestClient
+    c = TestClient(m.app)
+    r = c.get("/api/documents/issue_information_nse_india/pages/2.png",
+              params={"q": "21", "ctx": "Bid Lot 21 Equity Shares"})
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png" and r.headers["x-highlights"] == "1"
+    assert c.get("/api/documents/issue_information_nse_india/pages/999.png").status_code == 404
+    os.environ["OFFERLEDGER_MODE"] = "mock"
+    importlib.reload(m)

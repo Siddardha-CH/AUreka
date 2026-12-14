@@ -54,6 +54,13 @@ Auditable IPO Note & Policy Compliance Workbench for AU Bank DCM (AUreka 2026, U
 | Tampering / version doubt | SHA-256 of every source in the case, the Excel Sources sheet, the Word annexure and the IC Pack manifest |
 | Unreviewed changes | Every review action, proposal change and export is an audit event (actor, time, before/after, reason); edits require a comment |
 | Final decision | The system never writes the recommendation; approvals are blank sign-off blocks |
+| Reviewer edits ignored by maths | The case is always *derived* from extraction + reviewer state: an edit recalculates every metric and check; a rejected value is excluded from all calculations (Excel shows `REJECTED`, the note shows —) |
+| Lost work / corrupted state | Reviewer state (edits, rejections, reviews, audit) survives every recalculation; changes run under a lock and are rolled back if recalculation fails; new state is built fully before it is swapped in |
+| Bad input | Proposal must be finite, 0 < bid ≤ ₹1,00,000 Cr, 1–1,000× oversubscription; numeric edits must be finite numbers; reviewer IDs and comments are length- and character-checked |
+| Injection from documents | Text from PDFs is escaped in the UI (no HTML execution), never written as an Excel formula, CSV cells starting with = + - @ are neutralised, XML-illegal characters stripped before Office export |
+| Silent zeros in Excel | Missing or rejected inputs are written as text, so dependent formulas show "input missing" instead of a computed 0; parity reports "blocked" rather than a false match |
+| Wrong highlight | Short values that repeat on a page are located through the cited phrase; verified 74/74 citations land on the cited occurrence (21 of them ambiguous by value alone) |
+| Unreadable file | A corrupt PDF is skipped and reported as an `INGEST_ERROR`; a broken local file at start-up falls back to demo data and `/api/health` says why |
 
 ## 3. External models, APIs, libraries and data (declared per the package Read Me)
 

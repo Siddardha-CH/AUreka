@@ -5,6 +5,7 @@ pipeline. Otherwise the committed mock in contracts/mock is served, so the front
 """
 import json
 import os
+import threading
 from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,6 +14,7 @@ from typing import Literal, Optional
 from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from pydantic import Field as PField
 
 ROOT = Path(__file__).resolve().parents[2]
 MOCK_DIR = ROOT / "contracts" / "mock"
@@ -29,29 +31,102 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# In-memory store, loaded from mock files at startup.
+# ---------------------------------------------------------------- state
+# The case served to clients is always DERIVED from: an extraction base (built once) + reviewer state.
+# Reviewer state survives every recalculation; a failed recalculation rolls the change back.
+LOCK = threading.RLock()
 CASES: dict[str, dict] = {}
+STATE: dict = {}
+DEFAULT_PROPOSAL = {"application_cr": Decimal("595"), "oversubscription": Decimal("25")}   # demo reviewer inputs
+ACTOR = r"^[\w .@'-]{1,64}$"
+MAX_APPLICATION_CR = Decimal("100000")
+MAX_OVERSUBSCRIPTION = Decimal("1000")
 
 
-PROPOSAL = {"application_cr": Decimal("595"), "oversubscription": Decimal("25")}  # demo reviewer inputs
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
-def _build() -> dict:
-    from .pipeline.case import build_case, load_internal
-    from .policy.clauses import load_index
-    return build_case(DATA_DIR, PROPOSAL["application_cr"], PROPOSAL["oversubscription"],
-                      internal=load_internal(INTERNAL_INPUTS), policy_index=load_index(POLICY_INDEX),
-                      reconcile_refs=True)
+def _audit(actor: str, action: str, target: str, before=None, after=None, note=None) -> None:
+    STATE["seq"] += 1
+    STATE["audit"].append({"event_id": f"u{STATE['seq']}", "ts": _now(), "actor": actor, "action": action,
+                           "target": target, "before": before, "after": after, "note": note})
+
+
+def _render() -> dict:
+    from .pipeline.case import derive
+    from .pipeline.numbers import fmt
+    b = STATE["base"]
+    case = derive(b, STATE["proposal"]["application_cr"], STATE["proposal"]["oversubscription"],
+                  STATE["internal"], STATE["policy_index"], STATE["overrides"], STATE["excluded"],
+                  reconcile_refs=STATE["mode"] == "pipeline")
+    for f in case["fields"]:
+        r = STATE["reviews"].get(("field", f["field_id"]))
+        if r:
+            f.update(r)
+        if f["field_id"] in STATE["overrides"]:
+            v = STATE["overrides"][f["field_id"]]
+            f["value"] = format(v.normalize(), "f") if isinstance(v, Decimal) else v
+    for t in case["compliance"]:
+        r = STATE["reviews"].get(("test", t["test_id"]))
+        if r:
+            t.update(r)
+    confirmed = {fid for (kind, fid), r in STATE["reviews"].items() if r["review"] in ("ACCEPTED", "EDITED")}
+    for e in case["exceptions"]:
+        if e["related"] and all(x in confirmed for x in e["related"]):
+            e["resolved"] = True            # a human confirmed every item this exception was about
+    case["open_exceptions"] = sum(not e["resolved"] for e in case["exceptions"])
+    case["audit"] = case["audit"] + STATE["audit"]
+    case["mode"] = STATE["mode"]
+    return case
+
+
+def _commit() -> dict:
+    case = _render()                         # build completely first...
+    CASES[case["case_id"]] = case            # ...then swap in one step
+    return case
+
+
+def _snapshot() -> dict:
+    return {"proposal": dict(STATE["proposal"]), "overrides": dict(STATE["overrides"]), "excluded": set(STATE["excluded"]),
+            "reviews": dict(STATE["reviews"]), "audit": list(STATE["audit"]), "seq": STATE["seq"]}
+
+
+def _mutate(change) -> dict:
+    """Apply a reviewer change and recalculate; on any failure restore the previous state."""
+    with LOCK:
+        snap = _snapshot()
+        try:
+            change()
+            return _commit()
+        except HTTPException:
+            STATE.update(snap)
+            raise
+        except Exception as e:
+            STATE.update(snap)
+            raise HTTPException(500, f"recalculation failed and the change was rolled back: {type(e).__name__}")
 
 
 def _load() -> None:
-    CASES.clear()
-    if USE_PIPELINE:
-        case = _build()
-    else:
-        case = json.loads((MOCK_DIR / "case_tonbo.json").read_text(encoding="utf-8"))
-        case.pop("_note", None)
-    CASES[case["case_id"]] = case
+    from .pipeline.case import base_from_case, extract_base, load_internal
+    from .policy.clauses import load_index
+    with LOCK:
+        STATE.clear()
+        STATE.update(proposal=dict(DEFAULT_PROPOSAL), overrides={}, excluded=set(), reviews={}, audit=[], seq=0,
+                     internal=None, policy_index=None, error=None, mode="mock")
+        if USE_PIPELINE:
+            try:
+                STATE["policy_index"] = load_index(POLICY_INDEX)
+                STATE["internal"] = load_internal(INTERNAL_INPUTS)
+                STATE["base"] = extract_base(DATA_DIR, policy_index=STATE["policy_index"])
+                STATE["mode"] = "pipeline"
+            except Exception as e:   # never fail to start: fall back to the public demo data and say why
+                STATE.update(policy_index=None, internal=None, error=f"pipeline unavailable: {type(e).__name__}: {e}"[:300])
+        if STATE["mode"] == "mock":
+            case = json.loads((MOCK_DIR / "case_tonbo.json").read_text(encoding="utf-8"))
+            case.pop("_note", None)
+            STATE["base"] = base_from_case(case)
+        _commit()
 
 
 _load()
@@ -62,9 +137,15 @@ SECTIONS = {"documents", "fields", "metrics", "compliance", "exceptions", "ic_no
 
 class ReviewAction(BaseModel):
     action: Literal["ACCEPT", "EDIT", "REJECT"]
-    reviewer: str
-    value: Optional[str] = None
-    comment: Optional[str] = None
+    reviewer: str = PField(pattern=ACTOR)
+    value: Optional[str] = PField(default=None, max_length=200)
+    comment: Optional[str] = PField(default=None, max_length=1000)
+
+
+class Proposal(BaseModel):
+    application_cr: str = PField(max_length=32)
+    oversubscription: str = PField(max_length=32)
+    reviewer: str = PField(pattern=ACTOR)
 
 
 def _case(case_id: str) -> dict:
@@ -80,64 +161,38 @@ def _find(items: list[dict], key: str, item_id: str) -> dict:
     raise HTTPException(404, f"{item_id} not found")
 
 
-def _review(case: dict, item: dict, target: str, body: ReviewAction, has_value: bool) -> dict:
-    before = item.get("value") if has_value else item.get("status")
-    if body.action == "EDIT":
-        if not has_value or body.value is None:
-            raise HTTPException(422, "EDIT needs a value and is only allowed on fields")
-        if not body.comment:
-            raise HTTPException(422, "EDIT needs a comment explaining the change")
-        item["value"] = body.value
-        item["review"] = "EDITED"
-    else:
-        item["review"] = "ACCEPTED" if body.action == "ACCEPT" else "REJECTED"
-    item["reviewer"] = body.reviewer
-    if body.comment:
-        item["comment"] = body.comment
-    case["audit"].append({
-        "event_id": f"a{len(case['audit']) + 1}",
-        "ts": datetime.now(timezone.utc).isoformat(),
-        "actor": body.reviewer,
-        "action": body.action,
-        "target": target,
-        "before": before,
-        "after": item.get("value") if has_value else item.get("status"),
-        "note": body.comment,
-    })
-    return item
-
-
-class Proposal(BaseModel):
-    application_cr: str
-    oversubscription: str
-    reviewer: str
+def _finite(raw: str, name: str) -> Decimal:
+    try:
+        v = Decimal(raw.strip().replace(",", ""))
+    except (InvalidOperation, AttributeError):
+        raise HTTPException(422, f"{name} must be a number")
+    if not v.is_finite():
+        raise HTTPException(422, f"{name} must be a finite number")
+    return v
 
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "mode": "pipeline" if USE_PIPELINE else "mock"}
+    return {"ok": True, "mode": STATE["mode"], "error": STATE.get("error")}
 
 
 @app.post("/api/cases/{case_id}/proposal")
 def set_proposal(case_id: str, body: Proposal):
-    """Reviewer changes the bid amount / expected oversubscription; checks are recomputed and audited."""
-    old = _case(case_id)
-    if not USE_PIPELINE:
-        raise HTTPException(409, "proposal recalculation needs the local data package (mock mode)")
-    try:
-        app_cr, over = Decimal(body.application_cr), Decimal(body.oversubscription)
-    except InvalidOperation:
-        raise HTTPException(422, "application_cr and oversubscription must be numbers")
-    if app_cr <= 0 or over <= 0:
-        raise HTTPException(422, "values must be positive")
-    before = f"{PROPOSAL['application_cr']} Cr @ {PROPOSAL['oversubscription']}x"
-    PROPOSAL.update(application_cr=app_cr, oversubscription=over)
-    case = _build()
-    case["audit"] = old["audit"] + [{
-        "event_id": f"a{len(old['audit']) + 1}", "ts": datetime.now(timezone.utc).isoformat(),
-        "actor": body.reviewer, "action": "SET_PROPOSAL", "target": case_id,
-        "before": before, "after": f"{app_cr} Cr @ {over}x"}]
-    CASES[case_id] = case
+    """Reviewer changes the bid amount / expected oversubscription; every check is recomputed and audited."""
+    _case(case_id)
+    app_cr = _finite(body.application_cr, "application_cr")
+    over = _finite(body.oversubscription, "oversubscription")
+    if not (Decimal(0) < app_cr <= MAX_APPLICATION_CR):
+        raise HTTPException(422, f"application_cr must be above 0 and at most {MAX_APPLICATION_CR} (₹ Cr)")
+    if not (Decimal(1) <= over <= MAX_OVERSUBSCRIPTION):
+        raise HTTPException(422, f"oversubscription must be between 1 and {MAX_OVERSUBSCRIPTION} times")
+
+    def change():
+        p = STATE["proposal"]
+        before = f"{p['application_cr']} Cr @ {p['oversubscription']}x"
+        STATE["proposal"] = {"application_cr": app_cr, "oversubscription": over}
+        _audit(body.reviewer, "SET_PROPOSAL", case_id, before, f"{app_cr} Cr @ {over}x")
+    case = _mutate(change)
     return {k: case[k] for k in ("overall_status", "compliance")}
 
 
@@ -157,11 +212,12 @@ DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 def _export(case_id: str, kind: str, build, media: str, suffix: str) -> Response:
     case = _case(case_id)
-    case["audit"].append({"event_id": f"a{len(case['audit']) + 1}", "ts": datetime.now(timezone.utc).isoformat(),
-                          "actor": "system", "action": "EXPORT", "target": kind,
-                          "note": f"overall {case['overall_status']}, {case['open_exceptions']} open exceptions"})
+    data = build(case)
+    with LOCK:
+        _audit("system", "EXPORT", kind, note=f"overall {case['overall_status']}, {case['open_exceptions']} open exceptions")
+        _commit()
     name = f"{case['issuer'].replace(' ', '_')}_{suffix}"
-    return Response(build(case), media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
+    return Response(data, media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
 
 @app.get("/api/cases/{case_id}/export/working.xlsx")
@@ -184,6 +240,7 @@ def export_pack(case_id: str):
     import io
     import zipfile
     from .export.excel import build_working
+    from .export.safe import csv_cell
     from .export.word import build_ic_note
     case = _case(case_id)
 
@@ -195,7 +252,7 @@ def export_pack(case_id: str):
             row = {}
             for k in cols:
                 v = r.get(k)
-                row[k] = ", ".join(map(str, v)) if isinstance(v, list) else v
+                row[k] = csv_cell(", ".join(map(str, v)) if isinstance(v, list) else v)
             w.writerow(row)
         return buf.getvalue().encode("utf-8-sig")
 
@@ -222,15 +279,16 @@ def export_pack(case_id: str):
         for n, b in files.items():
             z.writestr(n, b)
         z.writestr("manifest.json", json.dumps(manifest, indent=1, ensure_ascii=False))
-    case["audit"].append({"event_id": f"a{len(case['audit']) + 1}", "ts": datetime.now(timezone.utc).isoformat(),
-                          "actor": "system", "action": "EXPORT", "target": "ic_pack", "note": f"{len(files)} files + manifest"})
+    with LOCK:
+        _audit("system", "EXPORT", "ic_pack", note=f"{len(files)} files + manifest")
+        _commit()
     name = f"{case['issuer'].replace(' ', '_')}_IC_Pack.zip"
     return Response(buf.getvalue(), media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
 
 @app.post("/api/lab/run")
 def run_robustness_lab():
-    if not USE_PIPELINE:
+    if STATE["mode"] != "pipeline":
         raise HTTPException(409, "the robustness lab needs the local data package")
     from .lab.robustness import run_lab
     return run_lab(DATA_DIR)
@@ -251,14 +309,37 @@ _DOCS: dict = {}
 
 
 def _documents() -> dict:
-    if not _DOCS and USE_PIPELINE:
+    if not _DOCS and STATE["mode"] == "pipeline":
         from .pipeline.ingest import ingest_folder
         _DOCS.update(ingest_folder(DATA_DIR))
     return _DOCS
 
 
+def find_value_rects(pg, q: str | None, ctx: str | None) -> list:
+    """Locate the cited value on the page. Short values ("700", "21") occur many times, so find the phrase that
+    leads up to the value in the citation snippet, then pick the occurrence of the value that lies on that phrase."""
+    q = (q or "").strip()
+    if not q:
+        return []
+    hits = pg.search_for(q[:120]) or (pg.search_for(q.replace(",", "")) if "," in q else [])
+    if len(hits) <= 1 or not ctx:
+        return hits[:1]
+    i = ctx.find(q)
+    if i >= 0:
+        for span in (60, 40, 28, 18, 12):
+            phrase = ctx[max(0, i + len(q) - span): i + len(q)].strip()
+            if len(phrase) <= len(q):
+                continue
+            lines = pg.search_for(phrase)          # one rect per line segment of every match
+            on_phrase = [h for h in hits if any(h.intersects(l) for l in lines)]
+            if on_phrase:
+                return on_phrase[:1]
+    return hits[:1]
+
+
 @app.get("/api/documents/{doc_id}/pages/{page}.png")
-def page_image(doc_id: str, page: int, q: Optional[str] = None, box: Optional[str] = None, dpi: int = 110):
+def page_image(doc_id: str, page: int, q: Optional[str] = None, box: Optional[str] = None, dpi: int = 110,
+               ctx: Optional[str] = None):
     """Render a source page with the cited text highlighted (q = text to find, box = x0,y0,x1,y1 in PDF points).
 
     Pipeline mode only: in mock mode the PDFs are not present, so the UI shows the cited snippet instead.
@@ -272,11 +353,7 @@ def page_image(doc_id: str, page: int, q: Optional[str] = None, box: Optional[st
     dpi = max(60, min(dpi, 200))
     with pymupdf.open(doc.path) as pdf:
         pg = pdf[page - 1]
-        rects = []
-        if q:
-            for needle in {q.strip(), q.strip().replace(",", "")}:
-                if needle:
-                    rects += pg.search_for(needle[:120])
+        rects = find_value_rects(pg, q, (ctx or "")[:400])
         if box:
             try:
                 x0, y0, x1, y1 = (float(v) for v in box.split(","))
@@ -299,14 +376,50 @@ def get_section(case_id: str, section: str):
 
 @app.post("/api/cases/{case_id}/fields/{field_id}/review")
 def review_field(case_id: str, field_id: str, body: ReviewAction):
-    case = _case(case_id)
-    return _review(case, _find(case["fields"], "field_id", field_id), field_id, body, has_value=True)
+    """ACCEPT confirms the shown value; EDIT replaces it (reason required) and recalculates;
+    REJECT removes it from every calculation until a reviewer supplies a value."""
+    f = _find(_case(case_id)["fields"], "field_id", field_id)
+    before = f["value"]
+    if body.action == "EDIT":
+        if body.value is None or not body.value.strip():
+            raise HTTPException(422, "EDIT needs a value")
+        if not body.comment or not body.comment.strip():
+            raise HTTPException(422, "EDIT needs a comment explaining the change")
+        new = body.value.strip() if f["unit"] in ("TEXT", "DATE") else _finite(body.value, "value")
+
+    def change():
+        key = ("field", field_id)
+        if body.action == "EDIT":
+            STATE["overrides"][field_id] = new
+            STATE["excluded"].discard(field_id)
+            STATE["reviews"][key] = {"review": "EDITED", "reviewer": body.reviewer, "comment": body.comment}
+            after = format(new.normalize(), "f") if isinstance(new, Decimal) else new
+        elif body.action == "REJECT":
+            STATE["overrides"].pop(field_id, None)
+            STATE["excluded"].add(field_id)
+            STATE["reviews"][key] = {"review": "REJECTED", "reviewer": body.reviewer, "comment": body.comment}
+            after = "excluded from calculations"
+        else:
+            STATE["excluded"].discard(field_id)
+            STATE["reviews"][key] = {"review": "ACCEPTED", "reviewer": body.reviewer, "comment": body.comment}
+            after = before
+        _audit(body.reviewer, body.action, field_id, before, after, body.comment)
+    case = _mutate(change)
+    return _find(case["fields"], "field_id", field_id)
 
 
 @app.post("/api/cases/{case_id}/compliance/{test_id}/review")
 def review_test(case_id: str, test_id: str, body: ReviewAction):
-    case = _case(case_id)
-    return _review(case, _find(case["compliance"], "test_id", test_id), test_id, body, has_value=False)
+    t = _find(_case(case_id)["compliance"], "test_id", test_id)
+    if body.action == "EDIT":
+        raise HTTPException(422, "a compliance result cannot be edited: change its inputs instead")
+
+    def change():
+        STATE["reviews"][("test", test_id)] = {"review": "ACCEPTED" if body.action == "ACCEPT" else "REJECTED",
+                                               "reviewer": body.reviewer, "comment": body.comment}
+        _audit(body.reviewer, body.action, test_id, t["status"], t["status"], body.comment)
+    case = _mutate(change)
+    return _find(case["compliance"], "test_id", test_id)
 
 
 # Serve the built workbench (frontend/dist) from the same origin in production. Mounted last so /api wins.

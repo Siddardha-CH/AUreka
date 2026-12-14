@@ -116,10 +116,18 @@ def ingest_pdf(path: Path) -> Document:
     return doc
 
 
-def ingest_folder(root: Path) -> dict[str, Document]:
+def ingest_folder(root: Path, errors: list | None = None) -> dict[str, Document]:
+    """Ingest every PDF under root. An unreadable file is skipped and reported, never fatal."""
     docs: dict[str, Document] = {}
     for path in sorted(root.rglob("*.pdf")):
-        d = ingest_pdf(path)
+        try:
+            d = ingest_pdf(path)
+        except Exception as e:  # corrupt, encrypted or truncated PDF
+            if errors is not None:
+                errors.append({"name": path.name, "error": f"{type(e).__name__}: {str(e)[:120]}"})
+            continue
+        if d.doc_id in docs:   # two files that slug to the same id: keep both, distinguishable
+            d.doc_id = f"{d.doc_id}_{d.sha256[:6]}"
         docs[d.doc_id] = d
     return docs
 

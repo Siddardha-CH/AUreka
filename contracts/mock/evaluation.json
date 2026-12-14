@@ -53,11 +53,11 @@
  },
  "productivity": {
   "timings_s": {
-   "ingest (8 PDFs, 609 pages)": 1.28,
-   "extract + calculate + policy + reconcile + summary": 0.56,
-   "generate Excel + Word": 0.21
+   "ingest (8 PDFs, 609 pages)": 1.13,
+   "extract + calculate + policy + reconcile + summary": 0.41,
+   "generate Excel + Word": 0.2
   },
-  "end_to_end_s": 2.05,
+  "end_to_end_s": 1.75,
   "manual_baseline_assumption": "4–6 analyst hours per IPO note (assumption; to be confirmed with DCM)",
   "time_reduction_vs_4h": ">99.9%"
  },

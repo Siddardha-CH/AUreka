@@ -1,6 +1,6 @@
 # OfferLedger: Evaluation Report (Tonbo Imaging development case)
 
-_Generated 2026-12-14 19:51 UTC by `scripts/evaluate.py`. Counts and rates only; no confidential values._
+_Generated 2026-12-14 20:26 UTC by `scripts/evaluate.py`. Counts and rates only; no confidential values._
 
 | Criterion (weight) | Result | Target |
 |---|---|---|
@@ -9,7 +9,7 @@ _Generated 2026-12-14 19:51 UTC by `scripts/evaluate.py`. Counts and rates only;
 | Source traceability (15%) | 100.0% of values cite document + page; 100.0% of metrics expose formula + inputs; policy evidence: 4 located, 3 ambiguous, 3 not in extract | 100% |
 | Policy compliance (15%) | 7/10 checks concluded, 3 blocked for reviewer by design; {'PASS': 4, 'FAIL': 0, 'CONDITIONAL': 3, 'MANUAL_REVIEW': 3} | rule-correct |
 | Output completeness (10%) | IC note sections 10/10 (100.0%); summary mode: extractive | ≥90% |
-| Productivity (10%) | machine time end to end 2.05 s vs 4–6 analyst hours per IPO note (assumption; to be confirmed with DCM) → >99.9% time reduction (reviewer validation time not included) | ≥60% |
+| Productivity (10%) | machine time end to end 1.75 s vs 4–6 analyst hours per IPO note (assumption; to be confirmed with DCM) → >99.9% time reduction (reviewer validation time not included) | ≥60% |
 | Usability & auditability (10%) | evidence viewer, lineage, what-if, audit trail of every action, SHA-256 per source | — |
 
 ## Robustness lab: 12/12 adversarial scenarios handled
@@ -37,9 +37,9 @@ Character similarity 0.950–0.974, numbers recovered 104/104.
 
 | Stage | s |
 |---|---|
-| ingest (8 PDFs, 609 pages) | 1.28 |
-| extract + calculate + policy + reconcile + summary | 0.56 |
-| generate Excel + Word | 0.21 |
+| ingest (8 PDFs, 609 pages) | 1.13 |
+| extract + calculate + policy + reconcile + summary | 0.41 |
+| generate Excel + Word | 0.2 |
 
 ## Known limitations
 

@@ -137,7 +137,8 @@ def reconcile_note(path: Path, values: dict) -> tuple[list[dict], list[dict]]:
     if len(pes) > 1:
         defects.append({"file": path.name, "kind": "INTERNAL_INCONSISTENCY", "severity": "MEDIUM",
                         "detail": f"P/E at the upper band is stated as {' and '.join(pes)} in different parts of the note. "
-                                  f"Engine: {Decimal(values.get('pe_upper', '0')).quantize(Decimal('0.01'))} (RHP diluted EPS)."})
+                                  + (f"Engine: {Decimal(str(values['pe_upper'])).quantize(Decimal('0.01'))} (RHP diluted EPS)."
+                                     if values.get("pe_upper") is not None else "Engine P/E unavailable (input missing).")})
     return items, defects
 
 

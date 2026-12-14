@@ -4,14 +4,6 @@
   "issuer": "Tonbo Imaging India Limited",
   "issue_type": "Mainboard IPO (Offer for Sale)",
   "stage": "Post-anchor",
-  "overall_status": "MANUAL_REVIEW",
-  "open_exceptions": 3,
-  "updated_at": "2026-12-14T19:47:47.913162+00:00",
-  "proposal": {
-    "application_cr": "595",
-    "oversubscription": "25",
-    "note": "Reviewer inputs"
-  },
   "documents": [
     {
       "doc_id": "anchor_intimation_letter",
@@ -23,7 +15,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "ff254e0d59e395055f6c7452934770ed99361447e5c5dad5409d63554f7e2142",
-      "ingested_at": "2026-12-14T19:47:46.501721+00:00",
+      "ingested_at": "2026-12-14T20:25:45.494672+00:00",
       "version": "v1"
     },
     {
@@ -36,7 +28,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "5c694c5458856c8be5fbee515f3884ada683a6ebfd198d8ca4ab6bb9079d5140",
-      "ingested_at": "2026-12-14T19:47:46.525520+00:00",
+      "ingested_at": "2026-12-14T20:25:45.527940+00:00",
       "version": "v1"
     },
     {
@@ -49,7 +41,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "57ce4638d8d3215b914e927f715c849280063d582df6fdff5040150c85af1c87",
-      "ingested_at": "2026-12-14T19:47:46.538222+00:00",
+      "ingested_at": "2026-12-14T20:25:45.543471+00:00",
       "version": "v1"
     },
     {
@@ -62,7 +54,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "03092f7020b23b55b243e20cb0fb9aa3f4808f470fb242f29493f36f52b6c60a",
-      "ingested_at": "2026-12-14T19:47:46.545328+00:00",
+      "ingested_at": "2026-12-14T20:25:45.552111+00:00",
       "version": "v1"
     },
     {
@@ -75,7 +67,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "0e7e08568f714329e307ed00a66b6937444ab4d27a01d65b14dc7d19e9a63d71",
-      "ingested_at": "2026-12-14T19:47:46.567312+00:00",
+      "ingested_at": "2026-12-14T20:25:45.574284+00:00",
       "version": "v1"
     },
     {
@@ -95,7 +87,7 @@
         6
       ],
       "sha256": "87d5604293af255836da543dd16e5547f350af99fbbaa07301f58689488e3486",
-      "ingested_at": "2026-12-14T19:47:46.577440+00:00",
+      "ingested_at": "2026-12-14T20:25:45.585408+00:00",
       "version": "v1"
     },
     {
@@ -112,10 +104,18 @@
         448
       ],
       "sha256": "85e1fde8bb467bb48ef2ef63f771bee0992ab0f916e91a63c911a036ec6533bf",
-      "ingested_at": "2026-12-14T19:47:46.592519+00:00",
+      "ingested_at": "2026-12-14T20:25:45.600858+00:00",
       "version": "v1"
     }
   ],
+  "overall_status": "MANUAL_REVIEW",
+  "open_exceptions": 3,
+  "updated_at": "2026-12-14T20:25:46.955872+00:00",
+  "proposal": {
+    "application_cr": "595",
+    "oversubscription": "25",
+    "note": "Reviewer inputs"
+  },
   "fields": [
     {
       "field_id": "issuer_name",
@@ -2040,7 +2040,7 @@
       "section_id": "s2",
       "title": "Financial Performance",
       "order": 2,
-      "body": "Revenue from operations ₹362.65 Cr (FY26) vs ₹469.08 Cr (FY25) and ₹428.19 Cr (FY24). PAT ₹50.88 Cr (FY26), ₹72.76 Cr (FY25), ₹68.54 Cr (FY24). Q1 FY27 PAT ₹-17.74 Cr (unannualised).",
+      "body": "Revenue from operations ₹362.65 Cr (FY26) vs ₹469.08 Cr (FY25) and ₹428.19 Cr (FY24). PAT ₹50.88 Cr (FY26), ₹72.76 Cr (FY25), ₹68.54 Cr (FY24). Q1 FY27 PAT (₹17.74 Cr) (unannualised).",
       "sources": [
         "revenue_fy26",
         "revenue_fy25",
@@ -2099,64 +2099,64 @@
   ],
   "audit": [
     {
-      "event_id": "a1",
-      "ts": "2026-12-14T19:47:46.500686+00:00",
+      "event_id": "s1",
+      "ts": "2026-12-14T20:25:45.493152+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "anchor_intimation_letter",
       "note": "7 pages, sha256 ff254e0d59e3…"
     },
     {
-      "event_id": "a2",
-      "ts": "2026-12-14T19:47:46.500686+00:00",
+      "event_id": "s2",
+      "ts": "2026-12-14T20:25:45.493152+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "issue_information_nse_india",
       "note": "6 pages, sha256 5c694c545885…"
     },
     {
-      "event_id": "a3",
-      "ts": "2026-12-14T19:47:46.500686+00:00",
+      "event_id": "s3",
+      "ts": "2026-12-14T20:25:45.493152+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "postanchor_parameters_tonbo",
       "note": "3 pages, sha256 57ce4638d8d3…"
     },
     {
-      "event_id": "a4",
-      "ts": "2026-12-14T19:47:46.500686+00:00",
+      "event_id": "s4",
+      "ts": "2026-12-14T20:25:45.493152+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "rating_rationale",
       "note": "8 pages, sha256 03092f7020b2…"
     },
     {
-      "event_id": "a5",
-      "ts": "2026-12-14T19:47:46.500686+00:00",
+      "event_id": "s5",
+      "ts": "2026-12-14T20:25:45.493152+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_fe_12_10_2026",
       "note": "6 pages, sha256 0e7e08568f71…"
     },
     {
-      "event_id": "a6",
-      "ts": "2026-12-14T19:47:46.500686+00:00",
+      "event_id": "s6",
+      "ts": "2026-12-14T20:25:45.493152+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_jansatta_12_10_2026",
       "note": "6 pages, sha256 87d5604293af…"
     },
     {
-      "event_id": "a7",
-      "ts": "2026-12-14T19:47:46.500686+00:00",
+      "event_id": "s7",
+      "ts": "2026-12-14T20:25:45.493152+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tonbo_imaging_india_limited_rhp",
       "note": "554 pages, sha256 85e1fde8bb46…"
     },
     {
-      "event_id": "a8",
-      "ts": "2026-12-14T19:47:47.882633+00:00",
+      "event_id": "s8",
+      "ts": "2026-12-14T20:25:46.916127+00:00",
       "actor": "system",
       "action": "EXTRACT",
       "target": "case",

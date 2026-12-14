@@ -23,7 +23,12 @@ STATUS_HEX = {"PASS": "D1FAE5", "FAIL": "FEE2E2", "CONDITIONAL": "FEF3C7", "MANU
 
 def indian(n) -> str:
     """12174046 -> 1,21,74,046 (Indian digit grouping, as used in the bank's notes)."""
-    s = str(int(Decimal(str(n))))
+    if n is None or n == "":
+        return "—"
+    try:
+        s = str(int(Decimal(str(n))))
+    except Exception:
+        return str(n)
     neg = s.startswith("-")
     s = s.lstrip("-")
     if len(s) > 3:
@@ -108,10 +113,20 @@ def _note(doc, text):
 
 
 def build_ic_note(case: dict, note_date: date | None = None) -> bytes:
+    from .safe import clean
+    case = clean(case)
     F = {f["field_id"]: f for f in case["fields"]}
     M = {m["metric_id"]: m for m in case["metrics"]}
     D = {d["doc_id"]: d for d in case["documents"]}
-    v = lambda k: (F.get(k) or M.get(k) or {}).get("value")
+    def v(k):
+        f = F.get(k)
+        if f is not None:
+            return None if f.get("review") == "REJECTED" else f.get("value")   # rejected values never reach the note
+        return (M.get(k) or {}).get("value")
+
+    def t(k):
+        x = v(k)
+        return "—" if x is None or x == "" else x
 
     def src(*keys):
         out = []
@@ -149,21 +164,21 @@ def build_ic_note(case: dict, note_date: date | None = None) -> bytes:
     _h(doc, "Issue details")
     offer = v("offer_shares")
     issue_rows = [
-        ("Issuer", f"{case['issuer']} ({v('symbol')})", src("issuer_name", "symbol")),
-        ("Promoters", name_case(str(v("promoters"))), src("promoters")),
+        ("Issuer", f"{case['issuer']} ({t('symbol')})", src("issuer_name", "symbol")),
+        ("Promoters", name_case(t("promoters")), src("promoters")),
         ("Present issue",
          f"Fresh issue: {'NIL' if Decimal(str(v('fresh_issue_shares') or 0)) == 0 else indian(v('fresh_issue_shares'))}. "
-         f"OFS of up to {indian(v('ofs_shares'))} equity shares of face value ₹{v('face_value')} each. "
+         f"OFS of up to {indian(v('ofs_shares'))} equity shares of face value ₹{t('face_value')} each. "
          f"Total issue size ₹{d2(v('issue_size_upper'))} Cr at the upper band "
          f"(₹{d2(v('issue_size_net'))} Cr net of employee discount).",
          src("fresh_issue_shares", "ofs_shares", "face_value")),
-        ("Price band / lot", f"₹{v('price_band_lower')} – ₹{v('price_band_upper')} per share; bid lot {v('lot_size')} shares",
+        ("Price band / lot", f"₹{t('price_band_lower')} – ₹{t('price_band_upper')} per share; bid lot {t('lot_size')} shares",
          src("price_band_lower", "lot_size")),
-        ("Employee reservation", f"{indian(v('employee_reservation_shares'))} shares at ₹{v('employee_discount')} discount",
+        ("Employee reservation", f"{indian(v('employee_reservation_shares'))} shares at ₹{t('employee_discount')} discount",
          src("employee_reservation_shares")),
-        ("EPS & P/E", f"FY26 diluted EPS ₹{v('diluted_eps_fy26')}; P/E {d2(v('pe_upper'))}x (upper) / {d2(v('pe_lower'))}x (lower)",
+        ("EPS & P/E", f"FY26 diluted EPS ₹{t('diluted_eps_fy26')}; P/E {d2(v('pe_upper'))}x (upper) / {d2(v('pe_lower'))}x (lower)",
          src("diluted_eps_fy26")),
-        ("Issue open / close", f"{v('issue_open')} – {v('issue_close')}", src("issue_open")),
+        ("Issue open / close", f"{t('issue_open')} – {t('issue_close')}", src("issue_open")),
         ("Book running lead managers", v("brlms"), src("brlms")),
         ("Registrar", v("registrar"), src("registrar")),
         ("Credit rating", v("credit_rating"), src("credit_rating")),

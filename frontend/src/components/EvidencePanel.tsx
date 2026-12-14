@@ -5,21 +5,22 @@ import { fmt } from "../format";
 import type { Case, Field } from "../types";
 import { Badge, Btn } from "./ui";
 
-export function PageImage({ docId, page, q, box, live }: { docId: string; page: number; q?: string; box?: number[] | null; live: boolean }) {
+export function PageImage({ docId, page, q, ctx, box, live }: { docId: string; page: number; q?: string; ctx?: string; box?: number[] | null; live: boolean }) {
   const [err, setErr] = useState(false);
   const [zoom, setZoom] = useState(false);
   useEffect(() => setErr(false), [docId, page, q]);
   if (!live || err) return null;
-  const url = api.pageUrl(docId, page, { q, box });
+  const url = api.pageUrl(docId, page, { q, ctx, box });
   return (
     <>
-      <button onClick={() => setZoom(true)} className="group relative block w-full overflow-hidden rounded-lg border border-line bg-white">
+      <button onClick={() => setZoom(true)} aria-label="Zoom source page" className="group relative block w-full overflow-hidden rounded-lg border border-line bg-white">
         <img src={url} onError={() => setErr(true)} alt={`${docId} page ${page}`} className="w-full" loading="lazy" />
         <span className="absolute right-2 top-2 rounded-md bg-ink/80 p-1 text-white opacity-0 transition group-hover:opacity-100"><ZoomIn size={14} /></span>
       </button>
       {zoom && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-6" onClick={() => setZoom(false)}>
-          <img src={api.pageUrl(docId, page, { q, box }) + "&dpi=170"} className="max-h-full max-w-full rounded-lg shadow-2xl" />
+        <div role="dialog" aria-label="Source page" tabIndex={-1} ref={(el) => el?.focus()} onKeyDown={(e) => e.key === "Escape" && setZoom(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-6" onClick={() => setZoom(false)}>
+          <img src={api.pageUrl(docId, page, { q, ctx, box }) + "&dpi=170"} className="max-h-full max-w-full rounded-lg shadow-2xl" />
         </div>
       )}
     </>
@@ -52,7 +53,8 @@ export function EvidencePanel({ field, c, live, reviewer, onChanged, onClose }:
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">{field.section}{field.period ? ` · ${field.period}` : ""}</div>
           <div className="text-base font-bold text-ink">{field.label}</div>
-          <div className="num mt-1 text-2xl font-bold text-ink">{fmt(field.value, field.unit)}</div>
+          <div className={`num mt-1 text-2xl font-bold ${field.review === "REJECTED" ? "text-muted line-through" : "text-ink"}`}>{fmt(field.value, field.unit)}</div>
+          {field.review === "REJECTED" && <div className="text-xs font-semibold text-coral">Excluded from every calculation until a reviewer supplies a value.</div>}
           <div className="mt-1 flex flex-wrap gap-1.5">
             <Badge tone={field.confidence >= 0.9 ? "teal" : field.confidence >= 0.7 ? "saffron" : "coral"}>confidence {Math.round(field.confidence * 100)}%</Badge>
             {field.conflict && <Badge tone="coral">sources disagree</Badge>}
@@ -60,7 +62,7 @@ export function EvidencePanel({ field, c, live, reviewer, onChanged, onClose }:
             {field.citations.length > 1 && <Badge tone="blue">{field.citations.length} sources</Badge>}
           </div>
         </div>
-        <button onClick={onClose} className="rounded-md p-1 text-muted hover:bg-gray-100"><X size={18} /></button>
+        <button onClick={onClose} aria-label="Close evidence panel" className="rounded-md p-1 text-muted hover:bg-gray-100"><X size={18} /></button>
       </div>
 
       <div className="scroll-thin flex-1 space-y-3 overflow-y-auto p-4">
@@ -88,7 +90,7 @@ export function EvidencePanel({ field, c, live, reviewer, onChanged, onClose }:
               {i === 0 && field.citations.length > 1 && <Badge tone="teal">chosen: highest authority</Badge>}
             </div>
             <blockquote className="rounded-lg border-l-4 border-saffron bg-saffron/5 p-3 font-mono text-xs leading-relaxed text-ink">{cite.snippet}</blockquote>
-            <PageImage docId={cite.doc_id} page={cite.page} q={cite.raw} live={live} />
+            <PageImage docId={cite.doc_id} page={cite.page} q={cite.raw} ctx={cite.snippet} live={live} />
             {!live && <div className="text-xs text-muted">Page images appear when the API runs with the local data package.</div>}
           </>
         ) : <div className="text-sm text-coral">Not found in any source. See exceptions.</div>}

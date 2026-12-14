@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, BookOpenCheck, Calculator, ClipboardCheck, Download, FileSearch, FlaskConical, Gauge, GitCompareArrows, History, LayoutDashboard, ShieldCheck } from "lucide-react";
 import { api } from "./api";
 import type { Case, Evaluation, Field } from "./types";
@@ -32,17 +32,28 @@ export default function App() {
   const [c, setC] = useState<Case | null>(null);
   const [ev, setEv] = useState<Evaluation | null>(null);
   const [mode, setMode] = useState<"pipeline" | "mock" | null>(null);
+  const [warn, setWarn] = useState<string | null>(null);
+  const seq = useRef(0);
   const [err, setErr] = useState("");
   const [view, setView] = useState("cockpit");
   const [focus, setFocus] = useState("pe_upper");
   const [field, setField] = useState<Field | null>(null);
-  const [reviewer, setReviewer] = useState(() => localStorage.getItem("ol_reviewer") || "reviewer_01");
-  useEffect(() => localStorage.setItem("ol_reviewer", reviewer), [reviewer]);
+  const [reviewerRaw, setReviewerRaw] = useState(() => localStorage.getItem("ol_reviewer") || "reviewer_01");
+  const reviewerOk = /^[\w .@'-]{1,64}$/u.test(reviewerRaw.trim());
+  const reviewer = reviewerOk ? reviewerRaw.trim() : "reviewer_01";
+  useEffect(() => { if (reviewerOk) localStorage.setItem("ol_reviewer", reviewerRaw.trim()); }, [reviewerRaw, reviewerOk]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setField(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const load = useCallback(async () => {
+    const mine = ++seq.current;                       // ignore responses that arrive after a newer request
     try {
       const [h, cs] = await Promise.all([api.health(), api.case("tonbo")]);
-      setMode(h.mode); setC(cs); setErr("");
+      if (mine !== seq.current) return;
+      setMode(h.mode); setWarn(h.error ?? null); setC(cs); setErr("");
       setField((f) => (f ? cs.fields.find((x) => x.field_id === f.field_id) ?? null : null));
     } catch (e) { setErr((e as Error).message); }
     api.evaluation().then(setEv).catch(() => setEv(null));
@@ -108,14 +119,16 @@ export default function App() {
             {live ? "● live pipeline" : "○ demo data"}
           </span>
           <div className="ml-auto flex items-center gap-2">
-            <label className="flex items-center gap-1.5 text-xs text-muted"><ClipboardCheck size={14} />
-              <input value={reviewer} onChange={(e) => setReviewer(e.target.value || "reviewer_01")} className="w-28 rounded-md border border-line px-2 py-1 text-xs text-ink" /></label>
+            <label className="flex items-center gap-1.5 text-xs text-muted" title="Reviewer ID recorded on every action"><ClipboardCheck size={14} />
+              <input aria-label="Reviewer ID" value={reviewerRaw} maxLength={64} onChange={(e) => setReviewerRaw(e.target.value)}
+                className={`w-28 rounded-md border px-2 py-1 text-xs text-ink ${reviewerOk ? "border-line" : "border-coral bg-coral/5"}`} /></label>
             <Btn small tone="ghost" href={api.exportUrl(c.case_id, "working.xlsx")}><Download size={13} />Working</Btn>
             <Btn small tone="ghost" href={api.exportUrl(c.case_id, "ic-note.docx")}><Download size={13} />IC note</Btn>
             <Btn small tone="saffron" href={api.exportUrl(c.case_id, "ic-pack.zip")}><Download size={13} />IC pack</Btn>
           </div>
         </header>
 
+        {warn && <div className="border-b border-saffron/40 bg-saffron/10 px-6 py-1.5 text-xs text-amber-800">Serving demo data: {warn}</div>}
         <div className="flex min-h-0 flex-1">
           <main className="scroll-thin min-w-0 flex-1 overflow-y-auto p-6">
             {view === "cockpit" && <Cockpit c={c} ev={ev} go={go} />}

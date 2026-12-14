@@ -41,7 +41,7 @@ export function Evidence({ c, onOpen, selected }: { c: Case; onOpen: (f: Field) 
                   <tr key={f.field_id} onClick={() => onOpen(f)}
                     className={`cursor-pointer border-t border-line transition hover:bg-saffron/5 ${selected === f.field_id ? "bg-saffron/10" : ""}`}>
                     <td className="w-[38%] px-4 py-2">{f.label}{f.critical && <span className="ml-1 text-coral" title="critical field">•</span>}</td>
-                    <td className="num px-2 py-2 text-right font-semibold">{fmt(f.value, f.unit)}</td>
+                    <td className={`num px-2 py-2 text-right font-semibold ${f.review === "REJECTED" ? "text-muted line-through" : ""}`}>{fmt(f.value, f.unit)}</td>
                     <td className="px-4 py-2 text-xs text-muted">{ct ? `${d?.doc_type === "RHP" ? "RHP" : d?.name.replace(/\.pdf$/i, "").slice(0, 26)} · p.${ct.page}` : "—"}</td>
                     <td className="px-2 py-2 text-right">
                       <div className="flex justify-end gap-1">

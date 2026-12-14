@@ -51,7 +51,12 @@ def _widths(ws, widths):
         ws.column_dimensions[get_column_letter(i)].width = w
 
 
+DATA_SHEETS = ("Inputs", "Compliance", "Exceptions", "Audit Trail", "Sources")   # no intended formulas here
+
+
 def build_working(case: dict) -> bytes:
+    from .safe import clean
+    case = clean(case)
     wb = Workbook()
     fields = {f["field_id"]: f for f in case["fields"]}
     metrics = {m["metric_id"]: m for m in case["metrics"]}
@@ -67,6 +72,10 @@ def build_working(case: dict) -> bytes:
     for f in case["fields"]:
         c0 = f["citations"][0] if f["citations"] else {}
         val = _num(f["value"]) if f["unit"] not in ("TEXT", "DATE") else f["value"]
+        if f.get("review") == "REJECTED":
+            val = "REJECTED"   # reviewer rejected it: the engine excludes it, so must every formula
+        elif val is None:
+            val = "MISSING"   # never blank: Excel would read a blank as 0 and every dependent formula would look valid
         row = [f["field_id"], f["label"], f["period"], val, f["unit"], docs.get(c0.get("doc_id"), {}).get("name", ""),
                c0.get("page"), c0.get("snippet", "")[:180], f["confidence"], "YES" if f["conflict"] else "", f["review"]]
         for i, v in enumerate(row, 1):
@@ -132,15 +141,16 @@ def build_working(case: dict) -> bytes:
         label, formula_txt, xl, mid, unit = item
         w.cell(row=r, column=1, value=label)
         w.cell(row=r, column=2, value=formula_txt).font = Font(color="6B7280")
-        w.cell(row=r, column=3, value=xl).number_format = FMT.get(unit, "General")
+        w.cell(row=r, column=3, value=f'=IFERROR({xl[1:]},"input missing")').number_format = FMT.get(unit, "General")
         eng = metrics.get(mid, {}).get("value") if mid else None
         w.cell(row=r, column=4, value=_num(eng)).number_format = FMT.get(unit, "General")
         w.cell(row=r, column=5, value=unit)
-        if eng is not None:
-            # Engine values carry 6 dp, so the check is tight (not a display-level tolerance).
-            w.cell(row=r, column=6, value=f'=IF(ABS(C{r}-D{r})<={TOL},"✓ match","✗ check")')
-        else:
+        if mid is None:
             w.cell(row=r, column=6, value="input")
+        else:
+            # Engine values carry 6 dp, so the check is tight. Both sides blocked on a missing input also agrees.
+            w.cell(row=r, column=6, value=f'=IF(ISNUMBER(C{r}),IF(ISNUMBER(D{r}),IF(ABS(C{r}-D{r})<={TOL},"✓ match","✗ check"),"✗ check"),'
+                                          f'IF(ISNUMBER(D{r}),"✗ check","✓ blocked: input missing"))')
         r += 1
     assert w["A6"].value == "Total offer shares" and w["A21"].value == "Proposed application" and w["A25"].value.startswith("Expected holding"), "row map drifted"
 
@@ -152,10 +162,10 @@ def build_working(case: dict) -> bytes:
     for times in (10, 25, 50, 75, 100):
         r += 1
         w.cell(row=r, column=1, value=times)
-        w.cell(row=r, column=2, value=f"=$C$21/A{r}").number_format = FMT["INR_CR"]
-        w.cell(row=r, column=3, value=f"=ROUNDDOWN(B{r}*10^7/{R('price_band_upper')}/{R('lot_size')},0)*{R('lot_size')}").number_format = FMT["COUNT"]
-        w.cell(row=r, column=4, value=f"=C{r}/{R('post_issue_shares')}*100").number_format = FMT["PCT"]
-        w.cell(row=r, column=5, value=f'=IF(B{r}<=50,"Yes","No — breach")')
+        w.cell(row=r, column=2, value=f'=IFERROR($C$21/A{r},"input missing")').number_format = FMT["INR_CR"]
+        w.cell(row=r, column=3, value=f'=IFERROR(ROUNDDOWN(B{r}*10^7/{R("price_band_upper")}/{R("lot_size")},0)*{R("lot_size")},"input missing")').number_format = FMT["COUNT"]
+        w.cell(row=r, column=4, value=f'=IFERROR(C{r}/{R("post_issue_shares")}*100,"input missing")').number_format = FMT["PCT"]
+        w.cell(row=r, column=5, value=f'=IF(ISNUMBER(B{r}),IF(B{r}<=50,"Yes","No — breach"),"input missing")')
     w.conditional_formatting.add(f"F5:F{r}", CellIsRule(operator="equal", formula=['"✗ check"'], fill=PatternFill("solid", fgColor=STATUS_FILL["FAIL"])))
     w.freeze_panes = "A5"
     _widths(w, [42, 44, 18, 18, 9, 12])
@@ -177,7 +187,7 @@ def build_working(case: dict) -> bytes:
             fid = f"{key}_{p}"
             if fid in ref:
                 fs.cell(row=r, column=j, value=f"={ref[fid]}").number_format = FMT["INR"]
-        c0 = (fields.get(f"{key}_fy26") or {}).get("citations", [{}])[0]
+        c0 = ((fields.get(f"{key}_fy26") or {}).get("citations") or [{}])[0]
         fs.cell(row=r, column=6, value=f"RHP p.{c0.get('page', '?')}").font = Font(color="6B7280")
         row_of[key] = r
         r += 1
@@ -186,7 +196,7 @@ def build_working(case: dict) -> bytes:
     r += 1
     L = get_column_letter
     calc_rows = [
-        ("EBITDA", lambda c: f"={c}{row_of['pbt_pre_exceptional']}+{c}{row_of['finance_costs']}+{c}{row_of['dep_amort']}-{c}{row_of['other_income']}", "INR", "ebitda"),
+        ("EBITDA", lambda c: f"=IFERROR({c}{row_of['pbt_pre_exceptional']}+{c}{row_of['finance_costs']}+{c}{row_of['dep_amort']}-{c}{row_of['other_income']},\"n/a\")", "INR", "ebitda"),
         ("EBITDA margin", lambda c: f"=IFERROR({c}{{ebitda}}/{c}{row_of['revenue']}*100,\"n/a\")", "PCT", "ebitda_margin"),
         ("PAT margin (on total income, RHP basis)", lambda c: f"=IFERROR({c}{row_of['pat']}/{c}{row_of['total_income']}*100,\"n/a\")", "PCT", "pat_margin"),
         ("PAT margin (on revenue, data-doc basis)", lambda c: f"=IFERROR({c}{row_of['pat']}/{c}{row_of['revenue']}*100,\"n/a\")", "PCT", "pat_margin_rev"),
@@ -201,7 +211,7 @@ def build_working(case: dict) -> bytes:
     fs.cell(row=r, column=1, value="ROE (on average equity)")
     for j, (p, _) in enumerate(periods[1:3], 3):   # FY26, FY25 have a prior year
         cur, prev = L(j), L(j + 1)
-        fs.cell(row=r, column=j, value=f"={cur}{row_of['pat']}/(({cur}{row_of['total_equity']}+{prev}{row_of['total_equity']})/2)*100").number_format = FMT["PCT"]
+        fs.cell(row=r, column=j, value=f'=IFERROR({cur}{row_of["pat"]}/(({cur}{row_of["total_equity"]}+{prev}{row_of["total_equity"]})/2)*100,"n/a")').number_format = FMT["PCT"]
     r += 2
     fs.cell(row=r, column=1, value="Engine parity (FY26)").font = Font(bold=True, color=INK)
     for k, (label, rr, mid) in enumerate([("EBITDA", ebitda_row, "ebitda_fy26"), ("EBITDA margin", ebitda_row + 1, "ebitda_margin_fy26"),
@@ -210,7 +220,8 @@ def build_working(case: dict) -> bytes:
         fs.cell(row=rr2, column=1, value=label)
         fs.cell(row=rr2, column=2, value=f"=C{rr}").number_format = FMT["INR"]
         fs.cell(row=rr2, column=3, value=_num(metrics.get(mid, {}).get("value"))).number_format = FMT["INR"]
-        fs.cell(row=rr2, column=4, value=f'=IF(ABS(B{rr2}-C{rr2})<={TOL},"✓ match","✗ check")')
+        fs.cell(row=rr2, column=4, value=f'=IF(AND(ISNUMBER(B{rr2}),ISNUMBER(C{rr2})),IF(ABS(B{rr2}-C{rr2})<={TOL},"✓ match","✗ check"),'
+                                            f'IF(OR(ISNUMBER(B{rr2}),ISNUMBER(C{rr2})),"✗ check","✓ blocked: input missing"))')
     fs.freeze_panes = "B5"
     _widths(fs, [40, 18, 14, 14, 14, 12])
 
@@ -256,6 +267,11 @@ def build_working(case: dict) -> bytes:
 
     for sheet in wb.worksheets:
         sheet.sheet_view.showGridLines = False
+        if sheet.title in DATA_SHEETS:   # text from PDFs/reviewers must never become a live formula
+            for row in sheet.iter_rows():
+                for cell in row:
+                    if cell.data_type == "f":
+                        cell.data_type = "s"
     buf = BytesIO()
     wb.save(buf)
     return buf.getvalue()

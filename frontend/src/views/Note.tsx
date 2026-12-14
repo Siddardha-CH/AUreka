@@ -3,6 +3,10 @@ import { api } from "../api";
 import type { Case } from "../types";
 import { Badge, Btn, Card } from "../components/ui";
 
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+// Text comes from PDFs: escape first, then allow only **bold** and _italic_.
+const md = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\s)_(.+?)_(?=\s|$|[.,;])/g, "$1<i>$2</i>");
+
 export function Note({ c }: { c: Case }) {
   const es = c.executive_summary;
   return (
@@ -27,7 +31,7 @@ export function Note({ c }: { c: Case }) {
         {c.ic_note.map((s) => (
           <div key={s.section_id}>
             <h2 className="border-b border-line pb-1 text-sm font-bold uppercase tracking-wider">{s.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink/85" dangerouslySetInnerHTML={{ __html: s.body.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_(.+?)_/g, "<i>$1</i>") }} />
+            <p className="mt-2 text-sm leading-relaxed text-ink/85" dangerouslySetInnerHTML={{ __html: md(s.body) }} />
           </div>
         ))}
       </div>

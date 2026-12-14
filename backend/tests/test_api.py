@@ -67,3 +67,8 @@ def test_ic_pack_has_manifest_with_hashes():
 def test_evaluation_endpoint_serves_public_summary():
     r = client.get("/api/evaluation")
     assert r.status_code == 200 and r.json()["robustness"]["total"] == 12
+
+
+def test_page_route_exists_in_mock_mode():
+    # 404 (no PDFs in demo mode), never 422: a 422 means the route signature is wrong
+    assert client.get("/api/documents/any_doc/pages/1.png", params={"q": "x"}).status_code == 404

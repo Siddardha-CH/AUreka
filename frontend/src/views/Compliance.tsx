@@ -31,7 +31,12 @@ export function Compliance({ c, live, reviewer, refresh }: { c: Case; live: bool
 
 function TestCard({ t, c, live, reviewer, refresh, open, toggle }: { t: Test; c: Case; live: boolean; reviewer: string; refresh: () => void; open: boolean; toggle: () => void }) {
   const ev = t.evidence;
-  const act = async (action: "ACCEPT" | "REJECT") => { await api.review(c.case_id, "compliance", t.test_id, { action, reviewer }); refresh(); };
+  const [err, setErr] = useState("");
+  const act = async (action: "ACCEPT" | "REJECT") => {
+    setErr("");
+    try { await api.review(c.case_id, "compliance", t.test_id, { action, reviewer }); refresh(); }
+    catch (e) { setErr((e as Error).message); }
+  };
   const border = { PASS: "border-l-teal", FAIL: "border-l-coral", CONDITIONAL: "border-l-saffron", MANUAL_REVIEW: "border-l-blue" }[t.status];
   return (
     <div className={`overflow-hidden rounded-xl border border-l-4 border-line bg-white ${border}`}>
@@ -55,6 +60,7 @@ function TestCard({ t, c, live, reviewer, refresh, open, toggle }: { t: Test; c:
             </div>
           )}
           {ev?.page && ev.doc_id && <div className="max-w-md"><PageImage docId={ev.doc_id} page={ev.page} box={ev.bbox} live={live} /></div>}
+          {err && <div className="text-xs text-coral">{err}</div>}
           <div className="flex gap-2">
             <Btn small tone="teal" onClick={() => act("ACCEPT")}><Check size={14} />Confirm</Btn>
             <Btn small tone="ghost" onClick={() => act("REJECT")}><X size={14} />Dispute</Btn>
@@ -95,7 +101,7 @@ function WhatIf({ c, live, reviewer, refresh }: { c: Case; live: boolean; review
       </div>
       <p className="mt-2 text-[11px] text-muted">Preview uses the same formulas as the engine. Apply to recompute every check on the server and log it in the audit trail.</p>
       {err && <div className="mt-1 text-xs text-coral">{err}</div>}
-      <div className="mt-3"><Btn tone="ink" onClick={apply} disabled={busy || !live} title={live ? "" : "needs the local data package"}>Apply & recompute checks</Btn></div>
+      <div className="mt-3"><Btn tone="ink" onClick={apply} disabled={busy}>{busy ? "Recomputing…" : "Apply & recompute checks"}</Btn></div>
     </Card>
   );
 }
