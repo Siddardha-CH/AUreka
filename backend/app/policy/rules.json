@@ -2,15 +2,180 @@
   "_note": "Thresholds as published in the UC2 problem statement. Clause references must be confirmed against the local (scanned) policy extract; internal limit amounts are loaded at runtime from data/internal_inputs.json, never committed.",
   "policy_version": "UC2 problem statement, Oct 2026",
   "rules": [
-    {"rule_id": "rating", "rule": "Issuer long-term rating", "threshold": "BBB- or better, Stable outlook", "kind": "rating_min", "min_rating": "BBB-", "outlook": ["Stable", "Positive"], "policy_ref": "Investment Policy – eligibility (verify clause/page)"},
-    {"rule_id": "mcap", "rule": "Post-issue market capitalisation", "threshold": "≥ ₹2,000 Cr", "kind": "min", "metric": "mcap_upper", "min": "2000", "unit": "INR_CR", "policy_ref": "Investment Policy – eligibility (verify clause/page)"},
-    {"rule_id": "profitability", "rule": "Profitability track record", "threshold": "PAT > 0 in last 3 FY (tech-led: 2 FY)", "kind": "min", "metric": "profitable_years", "min": "3", "unit": "COUNT", "policy_ref": "Investment Policy – eligibility (verify clause/page)"},
-    {"rule_id": "free_float", "rule": "Free float of equity shares", "threshold": "≥ 10% of post-issue capital", "kind": "min", "metric": "free_float_offer", "min": "10", "unit": "PCT", "policy_ref": "Investment Policy – eligibility (verify clause/page)"},
-    {"rule_id": "max_allotment", "rule": "Maximum allotment amount", "threshold": "≤ ₹50 Cr", "kind": "max", "metric": "expected_allotment_cr", "max": "50", "unit": "INR_CR", "policy_ref": "Investment Policy – limits (verify clause/page)"},
-    {"rule_id": "max_holding", "rule": "Maximum holding of equity shares", "threshold": "≤ 1% of post-issue capital", "kind": "max", "metric": "expected_holding_pct", "max": "1", "unit": "PCT", "policy_ref": "Investment Policy – limits (verify clause/page)"},
-    {"rule_id": "rbi_defaulter", "rule": "Not on RBI defaulter list", "threshold": "Must not be listed", "kind": "manual", "policy_ref": "Investment Policy – eligibility (verify clause/page)", "reason": "No defaulter-list snapshot in the data package; reviewer must confirm."},
-    {"rule_id": "cme_limit", "rule": "Direct capital market exposure (regulatory)", "threshold": "≤ 20% of paid-up capital & reserves", "kind": "limit", "limit_key": "direct_cme", "policy_ref": "Regulatory limit (verify)"},
-    {"rule_id": "single_scrip", "rule": "Single scrip exposure (internal)", "threshold": "≤ 10% of net worth", "kind": "limit", "limit_key": "single_scrip", "policy_ref": "Internal limit (verify clause/page)"},
-    {"rule_id": "mainboard_total", "rule": "Total mainboard IPO exposure (internal)", "threshold": "≤ 15% of net worth", "kind": "limit", "limit_key": "mainboard_total", "policy_ref": "Internal limit (verify clause/page)"}
+    {
+      "rule_id": "rating",
+      "rule": "Issuer long-term rating",
+      "threshold": "BBB- or better, Stable outlook",
+      "kind": "rating_min",
+      "min_rating": "BBB-",
+      "outlook": [
+        "Stable",
+        "Positive"
+      ],
+      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "match": {
+        "keywords": [
+          "rating",
+          "\\bBBB",
+          "outlook",
+          "credit"
+        ],
+        "threshold": "BBB\\s*[-–]|BBB\\s*minus"
+      }
+    },
+    {
+      "rule_id": "mcap",
+      "rule": "Post-issue market capitalisation",
+      "threshold": "≥ ₹2,000 Cr",
+      "kind": "min",
+      "metric": "mcap_upper",
+      "min": "2000",
+      "unit": "INR_CR",
+      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "match": {
+        "keywords": [
+          "market\\s*cap",
+          "post[\\s-]*issue",
+          "capitali[sz]ation"
+        ],
+        "threshold": "2,?000"
+      }
+    },
+    {
+      "rule_id": "profitability",
+      "rule": "Profitability track record",
+      "threshold": "PAT > 0 in last 3 FY (tech-led: 2 FY)",
+      "kind": "min",
+      "metric": "profitable_years",
+      "min": "3",
+      "unit": "COUNT",
+      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "match": {
+        "keywords": [
+          "profit",
+          "track\\s*record",
+          "years?"
+        ],
+        "threshold": "\\b(?:3|three|2|two)\\s*(?:\\(\\w+\\)\\s*)?(?:consecutive\\s*)?(?:financial\\s*)?years?"
+      }
+    },
+    {
+      "rule_id": "free_float",
+      "rule": "Free float of equity shares",
+      "threshold": "≥ 10% of post-issue capital",
+      "kind": "min",
+      "metric": "free_float_offer",
+      "min": "10",
+      "unit": "PCT",
+      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "match": {
+        "keywords": [
+          "free\\s*float",
+          "public\\s*share",
+          "float"
+        ],
+        "threshold": "\\b10\\s*(?:%|per\\s*cent|percent|o/o)"
+      }
+    },
+    {
+      "rule_id": "max_allotment",
+      "rule": "Maximum allotment amount",
+      "threshold": "≤ ₹50 Cr",
+      "kind": "max",
+      "metric": "expected_allotment_cr",
+      "max": "50",
+      "unit": "INR_CR",
+      "policy_ref": "Investment Policy – limits (verify clause/page)",
+      "match": {
+        "keywords": [
+          "allot",
+          "application",
+          "maximum",
+          "crore|\\bcr\\b"
+        ],
+        "threshold": "\\b50(?:\\.0+)?\\s*(?:/-)?\\s*(?:crore|crs?\\b)"
+      }
+    },
+    {
+      "rule_id": "max_holding",
+      "rule": "Maximum holding of equity shares",
+      "threshold": "≤ 1% of post-issue capital",
+      "kind": "max",
+      "metric": "expected_holding_pct",
+      "max": "1",
+      "unit": "PCT",
+      "policy_ref": "Investment Policy – limits (verify clause/page)",
+      "match": {
+        "keywords": [
+          "holding",
+          "post[\\s-]*issue",
+          "paid[\\s-]*up|capital"
+        ],
+        "threshold": "\\b1\\s*(?:%|per\\s*cent|percent|o/o)"
+      }
+    },
+    {
+      "rule_id": "rbi_defaulter",
+      "rule": "Not on RBI defaulter list",
+      "threshold": "Must not be listed",
+      "kind": "manual",
+      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "reason": "No defaulter-list snapshot in the data package; reviewer must confirm.",
+      "match": {
+        "keywords": [
+          "defaulter",
+          "\\bRBI\\b|Reserve Bank"
+        ],
+        "threshold": "defaulter"
+      }
+    },
+    {
+      "rule_id": "cme_limit",
+      "rule": "Direct capital market exposure (regulatory)",
+      "threshold": "≤ 20% of paid-up capital & reserves",
+      "kind": "limit",
+      "limit_key": "direct_cme",
+      "policy_ref": "Regulatory limit (verify)",
+      "match": {
+        "keywords": [
+          "capital\\s*market",
+          "exposure",
+          "direct"
+        ],
+        "threshold": "\\b20\\s*(?:%|per\\s*cent|percent|o/o)"
+      }
+    },
+    {
+      "rule_id": "single_scrip",
+      "rule": "Single scrip exposure (internal)",
+      "threshold": "≤ 10% of net worth",
+      "kind": "limit",
+      "limit_key": "single_scrip",
+      "policy_ref": "Internal limit (verify clause/page)",
+      "match": {
+        "keywords": [
+          "single",
+          "scrip|issuer|company",
+          "net\\s*worth"
+        ],
+        "threshold": "\\b10\\s*(?:%|per\\s*cent|percent|o/o)"
+      }
+    },
+    {
+      "rule_id": "mainboard_total",
+      "rule": "Total mainboard IPO exposure (internal)",
+      "threshold": "≤ 15% of net worth",
+      "kind": "limit",
+      "limit_key": "mainboard_total",
+      "policy_ref": "Internal limit (verify clause/page)",
+      "match": {
+        "keywords": [
+          "main\\s*board",
+          "IPO",
+          "net\\s*worth"
+        ],
+        "threshold": "\\b15\\s*(?:%|per\\s*cent|percent|o/o)"
+      }
+    }
   ]
 }

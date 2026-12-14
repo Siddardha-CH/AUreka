@@ -6,7 +6,7 @@
   "stage": "Post-anchor",
   "overall_status": "MANUAL_REVIEW",
   "open_exceptions": 3,
-  "updated_at": "2026-12-14T19:04:03.597843+00:00",
+  "updated_at": "2026-12-14T19:13:48.686270+00:00",
   "proposal": {
     "application_cr": "595",
     "oversubscription": "25",
@@ -23,7 +23,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "ff254e0d59e395055f6c7452934770ed99361447e5c5dad5409d63554f7e2142",
-      "ingested_at": "2026-12-14T19:04:02.166499+00:00",
+      "ingested_at": "2026-12-14T19:13:47.261566+00:00",
       "version": "v1"
     },
     {
@@ -36,7 +36,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "5c694c5458856c8be5fbee515f3884ada683a6ebfd198d8ca4ab6bb9079d5140",
-      "ingested_at": "2026-12-14T19:04:02.192464+00:00",
+      "ingested_at": "2026-12-14T19:13:47.286667+00:00",
       "version": "v1"
     },
     {
@@ -49,7 +49,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "57ce4638d8d3215b914e927f715c849280063d582df6fdff5040150c85af1c87",
-      "ingested_at": "2026-12-14T19:04:02.205523+00:00",
+      "ingested_at": "2026-12-14T19:13:47.299925+00:00",
       "version": "v1"
     },
     {
@@ -62,7 +62,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "03092f7020b23b55b243e20cb0fb9aa3f4808f470fb242f29493f36f52b6c60a",
-      "ingested_at": "2026-12-14T19:04:02.214191+00:00",
+      "ingested_at": "2026-12-14T19:13:47.307555+00:00",
       "version": "v1"
     },
     {
@@ -75,7 +75,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "0e7e08568f714329e307ed00a66b6937444ab4d27a01d65b14dc7d19e9a63d71",
-      "ingested_at": "2026-12-14T19:04:02.234419+00:00",
+      "ingested_at": "2026-12-14T19:13:47.328280+00:00",
       "version": "v1"
     },
     {
@@ -95,7 +95,7 @@
         6
       ],
       "sha256": "87d5604293af255836da543dd16e5547f350af99fbbaa07301f58689488e3486",
-      "ingested_at": "2026-12-14T19:04:02.246426+00:00",
+      "ingested_at": "2026-12-14T19:13:47.339697+00:00",
       "version": "v1"
     },
     {
@@ -112,7 +112,7 @@
         448
       ],
       "sha256": "85e1fde8bb467bb48ef2ef63f771bee0992ab0f916e91a63c911a036ec6533bf",
-      "ingested_at": "2026-12-14T19:04:02.262023+00:00",
+      "ingested_at": "2026-12-14T19:13:47.361646+00:00",
       "version": "v1"
     }
   ],
@@ -1865,7 +1865,8 @@
       "inputs": [
         "credit_rating"
       ],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_mcap",
@@ -1878,7 +1879,8 @@
       "inputs": [
         "mcap_upper"
       ],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_profitability",
@@ -1891,7 +1893,8 @@
       "inputs": [
         "profitable_years"
       ],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_free_float",
@@ -1904,7 +1907,8 @@
       "inputs": [
         "free_float_offer"
       ],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_max_allotment",
@@ -1917,7 +1921,8 @@
       "inputs": [
         "expected_allotment_cr"
       ],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_max_holding",
@@ -1930,7 +1935,8 @@
       "inputs": [
         "expected_holding_pct"
       ],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_rbi_defaulter",
@@ -1941,7 +1947,8 @@
       "status": "MANUAL_REVIEW",
       "explanation": "No defaulter-list snapshot in the data package; reviewer must confirm.",
       "inputs": [],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_cme_limit",
@@ -1952,7 +1959,8 @@
       "status": "MANUAL_REVIEW",
       "explanation": "Needs internal limit and current exposure (local CME input). Conclusion blocked.",
       "inputs": [],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_single_scrip",
@@ -1963,7 +1971,8 @@
       "status": "MANUAL_REVIEW",
       "explanation": "Needs internal limit and current exposure (local CME input). Conclusion blocked.",
       "inputs": [],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     },
     {
       "test_id": "t_mainboard_total",
@@ -1974,7 +1983,8 @@
       "status": "MANUAL_REVIEW",
       "explanation": "Needs internal limit and current exposure (local CME input). Conclusion blocked.",
       "inputs": [],
-      "review": "PENDING"
+      "review": "PENDING",
+      "evidence": null
     }
   ],
   "exceptions": [
@@ -2090,7 +2100,7 @@
   "audit": [
     {
       "event_id": "a1",
-      "ts": "2026-12-14T19:04:02.165498+00:00",
+      "ts": "2026-12-14T19:13:47.260585+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "anchor_intimation_letter",
@@ -2098,7 +2108,7 @@
     },
     {
       "event_id": "a2",
-      "ts": "2026-12-14T19:04:02.165498+00:00",
+      "ts": "2026-12-14T19:13:47.260585+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "issue_information_nse_india",
@@ -2106,7 +2116,7 @@
     },
     {
       "event_id": "a3",
-      "ts": "2026-12-14T19:04:02.165498+00:00",
+      "ts": "2026-12-14T19:13:47.260585+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "postanchor_parameters_tonbo",
@@ -2114,7 +2124,7 @@
     },
     {
       "event_id": "a4",
-      "ts": "2026-12-14T19:04:02.165498+00:00",
+      "ts": "2026-12-14T19:13:47.260585+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "rating_rationale",
@@ -2122,7 +2132,7 @@
     },
     {
       "event_id": "a5",
-      "ts": "2026-12-14T19:04:02.165498+00:00",
+      "ts": "2026-12-14T19:13:47.260585+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_fe_12_10_2026",
@@ -2130,7 +2140,7 @@
     },
     {
       "event_id": "a6",
-      "ts": "2026-12-14T19:04:02.165498+00:00",
+      "ts": "2026-12-14T19:13:47.260585+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_jansatta_12_10_2026",
@@ -2138,7 +2148,7 @@
     },
     {
       "event_id": "a7",
-      "ts": "2026-12-14T19:04:02.165498+00:00",
+      "ts": "2026-12-14T19:13:47.260585+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tonbo_imaging_india_limited_rhp",
@@ -2146,7 +2156,7 @@
     },
     {
       "event_id": "a8",
-      "ts": "2026-12-14T19:04:03.597843+00:00",
+      "ts": "2026-12-14T19:13:48.686270+00:00",
       "actor": "system",
       "action": "EXTRACT",
       "target": "case",

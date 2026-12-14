@@ -94,11 +94,16 @@ interface ComplianceTest {
   status: Status; explanation: string;
   inputs: string[];
   review: ReviewState; reviewer?: string; comment?: string;
+  evidence: null | {                        // null in mock mode (policy is RESTRICTED, local only)
+    status: "LOCATED" | "AMBIGUOUS" | "NOT_FOUND";
+    doc_id: string; page: number | null; lines: [number, number] | null;
+    bbox: [number, number, number, number] | null; ocr_conf: number | null;
+  };
 }
 
 interface Exception {
   exception_id: string; severity: "HIGH" | "MEDIUM" | "LOW";
-  kind: "SOURCE_CONFLICT" | "MISSING_FIELD" | "LOW_CONFIDENCE" | "STALE_SOURCE" | "POLICY_BREACH" | "CALCULATION" | "DEFINITION";
+  kind: "SOURCE_CONFLICT" | "MISSING_FIELD" | "LOW_CONFIDENCE" | "STALE_SOURCE" | "POLICY_BREACH" | "CALCULATION" | "DEFINITION" | "POLICY_UNVERIFIED";
   message: string; related: string[]; resolved: boolean;
 }
 

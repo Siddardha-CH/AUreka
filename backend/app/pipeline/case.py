@@ -108,15 +108,38 @@ def _ic_note(f, m) -> list[dict]:
 
 
 def build_case(data_root: Path, application_cr: Decimal | None = None, oversubscription: Decimal | None = None,
-               internal: dict | None = None, include_classes=("PUBLIC",)) -> dict:
+               internal: dict | None = None, include_classes=("PUBLIC",), policy_index: dict | None = None) -> dict:
     t0 = _now()
     all_docs = ingest_folder(data_root)
     docs = {k: d for k, d in all_docs.items() if d.classification in include_classes}
     results = run_extraction(docs)
     calc = compute({r.spec.field_id: r.value for r in results})
     apply_proposal(calc, application_cr, oversubscription)
-    compliance = evaluate(calc, internal)
+    compliance = evaluate(calc, internal, policy_index)
     exceptions = _exceptions(results, calc, docs)
+    if policy_index:
+        for t in compliance:
+            ev = t.get("evidence") or {}
+            if ev.get("status") == "NOT_FOUND":
+                exceptions.append({"exception_id": f"x{len(exceptions) + 1}", "severity": "MEDIUM", "kind": "POLICY_UNVERIFIED",
+                                   "message": f"{t['rule']}: threshold ({t['threshold']}) not found in the policy extract. "
+                                              "Reviewer must confirm the governing clause.", "related": [t["test_id"]], "resolved": False})
+            elif ev.get("status") == "AMBIGUOUS":
+                exceptions.append({"exception_id": f"x{len(exceptions) + 1}", "severity": "LOW", "kind": "POLICY_UNVERIFIED",
+                                   "message": f"{t['rule']}: {t['policy_ref']}. Reviewer to confirm which applies.",
+                                   "related": [t["test_id"]], "resolved": False})
+            if ev.get("ocr_conf") is not None and ev["ocr_conf"] < 0.9:
+                exceptions.append({"exception_id": f"x{len(exceptions) + 1}", "severity": "MEDIUM", "kind": "LOW_CONFIDENCE",
+                                   "message": f"{t['rule']}: policy evidence OCR confidence {ev['ocr_conf']}.",
+                                   "related": [t["test_id"]], "resolved": False})
+        pdoc = policy_index["document"]
+        docs_meta_extra = [{"doc_id": pdoc["doc_id"], "name": pdoc["name"], "doc_type": "POLICY", "source_rank": 4,
+                            "classification": "RESTRICTED", "pages": pdoc["pages"], "ocr": True,
+                            "scanned_pages": list(range(1, pdoc["pages"] + 1)), "sha256": pdoc["sha256"],
+                            "ingested_at": _now(), "version": "v1",
+                            "note": f"OCR locally; mean confidence {policy_index.get('ocr_mean_conf')}"}]
+    else:
+        docs_meta_extra = []
 
     statuses = {c["status"] for c in compliance}
     overall = "FAIL" if "FAIL" in statuses else "MANUAL_REVIEW" if "MANUAL_REVIEW" in statuses else (
@@ -134,7 +157,7 @@ def build_case(data_root: Path, application_cr: Decimal | None = None, oversubsc
         "proposal": {"application_cr": None if application_cr is None else str(application_cr),
                      "oversubscription": None if oversubscription is None else str(oversubscription),
                      "note": "Reviewer inputs"},
-        "documents": [d.meta() for d in docs.values()],
+        "documents": [d.meta() for d in docs.values()] + docs_meta_extra,
         "fields": fields,
         "metrics": [_metric_record(m) for m in calc.metrics.values()],
         "compliance": compliance, "exceptions": exceptions,

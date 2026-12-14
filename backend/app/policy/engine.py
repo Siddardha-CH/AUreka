@@ -25,7 +25,35 @@ def _show(v: Decimal | None, unit: str) -> str:
 def _rec(rule, actual, status, explanation, inputs):
     return {"test_id": f"t_{rule['rule_id']}", "rule": rule["rule"], "policy_ref": rule["policy_ref"],
             "threshold": rule["threshold"], "actual": actual, "status": status,
-            "explanation": explanation, "inputs": inputs, "review": "PENDING"}
+            "explanation": explanation, "inputs": inputs, "review": "PENDING", "evidence": None}
+
+
+def evidence_status(m: dict | None) -> str:
+    if not m or not m.get("page"):
+        return "NOT_FOUND"
+    return "AMBIGUOUS" if m.get("candidates") else "LOCATED"
+
+
+def _apply_evidence(rec: dict, m: dict | None, doc_id: str | None) -> dict:
+    """Attach policy evidence. A threshold not found in the policy blocks the conclusion (package rule)."""
+    st = evidence_status(m)
+    if st == "NOT_FOUND":
+        rec["policy_ref"] = "Not located in the policy extract"
+        if rec["status"] in ("PASS", "FAIL", "CONDITIONAL"):
+            rec["explanation"] = (f"Computed result would be {rec['status']}, but the threshold was not found in the "
+                                  f"policy extract, so the conclusion is blocked. " + rec["explanation"])
+            rec["status"] = "MANUAL_REVIEW"
+    else:
+        where = f"Policy extract p.{m['page']}, lines {m['lines'][0]}–{m['lines'][1]}"
+        # Only multi-level numbers (e.g. 8.6): a bare "1" in a table-shaped extract is usually a row number.
+        if m.get("clause") and "." in m["clause"]:
+            where += f" (under {m['clause']})"
+        if st == "AMBIGUOUS":
+            where += f"; similar text also on {', '.join(m['candidates'])}"
+        rec["policy_ref"] = where
+    rec["evidence"] = {"status": st, "doc_id": doc_id, "page": (m or {}).get("page"), "lines": (m or {}).get("lines"),
+                       "bbox": (m or {}).get("bbox"), "ocr_conf": (m or {}).get("conf")}
+    return rec
 
 
 def parse_rating(text: str) -> tuple[str | None, str | None]:
@@ -34,7 +62,16 @@ def parse_rating(text: str) -> tuple[str | None, str | None]:
     return (m.group(1) + m.group(2), m.group(3).capitalize()) if m else (None, None)
 
 
-def evaluate(calc: Calc, internal: dict | None) -> list[dict]:
+def evaluate(calc: Calc, internal: dict | None, policy_index: dict | None = None) -> list[dict]:
+    out = _evaluate(calc, internal)
+    if policy_index:
+        doc_id = policy_index["document"]["doc_id"]
+        for rec in out:
+            _apply_evidence(rec, policy_index["matches"].get(rec["test_id"][2:]), doc_id)
+    return out
+
+
+def _evaluate(calc: Calc, internal: dict | None) -> list[dict]:
     out = []
     for r in load_rules()["rules"]:
         kind = r["kind"]

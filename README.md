@@ -45,6 +45,18 @@ Tests: `python -m pytest -q` (pipeline tests skip automatically if `data/uc2` is
 
 Internal inputs (bank limits, current exposure) go in `data/internal_inputs.json` (git-ignored), never in the repo.
 
+### Policy (scanned, RESTRICTED): local OCR
+
+```bash
+cd backend
+python -m scripts.index_policy     # ~3 min first run, cached in data/ocr_cache afterwards
+```
+
+OCR runs on this machine (RapidOCR/ONNX, no network). It writes `data/policy_index.json` (git-ignored) and prints
+metadata only. Each rule gets `LOCATED` (page + line range), `AMBIGUOUS` (several pages) or `NOT_FOUND`.
+`NOT_FOUND` blocks the check (MANUAL_REVIEW), per the package rule that uncertain policy inputs block a conclusion.
+OCR accuracy, measured on RHP pages that have a text layer: 95–97% characters, 104/104 numbers.
+
 ## Front-end (Isha)
 
 Scaffold inside `frontend/` (e.g. `npm create vite@latest . -- --template react-ts`),

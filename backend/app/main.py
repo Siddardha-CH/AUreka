@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MOCK_DIR = ROOT / "contracts" / "mock"
 DATA_DIR = Path(os.environ.get("OFFERLEDGER_DATA", ROOT / "data" / "uc2"))
 INTERNAL_INPUTS = ROOT / "data" / "internal_inputs.json"
+POLICY_INDEX = ROOT / "data" / "policy_index.json"   # built locally by scripts/index_policy.py
 USE_PIPELINE = os.environ.get("OFFERLEDGER_MODE", "auto") != "mock" and DATA_DIR.exists()
 
 app = FastAPI(title="OfferLedger API", version="0.1.0")
@@ -37,8 +38,9 @@ PROPOSAL = {"application_cr": Decimal("595"), "oversubscription": Decimal("25")}
 
 def _build() -> dict:
     from .pipeline.case import build_case, load_internal
+    from .policy.clauses import load_index
     return build_case(DATA_DIR, PROPOSAL["application_cr"], PROPOSAL["oversubscription"],
-                      internal=load_internal(INTERNAL_INPUTS))
+                      internal=load_internal(INTERNAL_INPUTS), policy_index=load_index(POLICY_INDEX))
 
 
 def _load() -> None:

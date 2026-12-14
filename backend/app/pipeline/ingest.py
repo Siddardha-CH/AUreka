@@ -40,6 +40,7 @@ class Page:
     scanned: bool
     width: float
     height: float
+    ocr_conf: float | None = None   # set when the text came from OCR
 
 
 @dataclass
