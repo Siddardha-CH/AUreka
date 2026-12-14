@@ -6,7 +6,7 @@
   "stage": "Post-anchor",
   "overall_status": "MANUAL_REVIEW",
   "open_exceptions": 3,
-  "updated_at": "2026-12-14T19:37:09.139521+00:00",
+  "updated_at": "2026-12-14T19:47:47.913162+00:00",
   "proposal": {
     "application_cr": "595",
     "oversubscription": "25",
@@ -23,7 +23,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "ff254e0d59e395055f6c7452934770ed99361447e5c5dad5409d63554f7e2142",
-      "ingested_at": "2026-12-14T19:37:07.738739+00:00",
+      "ingested_at": "2026-12-14T19:47:46.501721+00:00",
       "version": "v1"
     },
     {
@@ -36,7 +36,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "5c694c5458856c8be5fbee515f3884ada683a6ebfd198d8ca4ab6bb9079d5140",
-      "ingested_at": "2026-12-14T19:37:07.764387+00:00",
+      "ingested_at": "2026-12-14T19:47:46.525520+00:00",
       "version": "v1"
     },
     {
@@ -49,7 +49,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "57ce4638d8d3215b914e927f715c849280063d582df6fdff5040150c85af1c87",
-      "ingested_at": "2026-12-14T19:37:07.776357+00:00",
+      "ingested_at": "2026-12-14T19:47:46.538222+00:00",
       "version": "v1"
     },
     {
@@ -62,7 +62,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "03092f7020b23b55b243e20cb0fb9aa3f4808f470fb242f29493f36f52b6c60a",
-      "ingested_at": "2026-12-14T19:37:07.783867+00:00",
+      "ingested_at": "2026-12-14T19:47:46.545328+00:00",
       "version": "v1"
     },
     {
@@ -75,7 +75,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "0e7e08568f714329e307ed00a66b6937444ab4d27a01d65b14dc7d19e9a63d71",
-      "ingested_at": "2026-12-14T19:37:07.804424+00:00",
+      "ingested_at": "2026-12-14T19:47:46.567312+00:00",
       "version": "v1"
     },
     {
@@ -95,7 +95,7 @@
         6
       ],
       "sha256": "87d5604293af255836da543dd16e5547f350af99fbbaa07301f58689488e3486",
-      "ingested_at": "2026-12-14T19:37:07.814983+00:00",
+      "ingested_at": "2026-12-14T19:47:46.577440+00:00",
       "version": "v1"
     },
     {
@@ -112,7 +112,7 @@
         448
       ],
       "sha256": "85e1fde8bb467bb48ef2ef63f771bee0992ab0f916e91a63c911a036ec6533bf",
-      "ingested_at": "2026-12-14T19:37:07.831051+00:00",
+      "ingested_at": "2026-12-14T19:47:46.592519+00:00",
       "version": "v1"
     }
   ],
@@ -129,13 +129,13 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 1,
-          "snippet": "Book Built Offer TONBO IMAGING INDIA LIMITED CORPORATE IDENTITY",
+          "snippet": "Book Built Offer TONBO IMAGING INDIA LIMITED CORPORATE IDENTITY NUMBER: U26700KA2003PLC033043 REGISTERED",
           "raw": "TONBO IMAGING INDIA LIMITED"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Company Name Tonbo Imaging India Limited Issue size",
+          "snippet": "Company Name Tonbo Imaging India Limited Issue size Initial Public Offer comprising of Offer for Sal",
           "raw": "Tonbo Imaging India Limited"
         }
       ],
@@ -155,13 +155,13 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 1,
-          "snippet": "CORPORATE IDENTITY NUMBER: U26700KA2003PLC033043",
+          "snippet": "CORPORATE IDENTITY NUMBER: U26700KA2003PLC033043 REGISTERED OFFICE CORPORATE OFFICE CONTACT PERSON TELEPHONE",
           "raw": "U26700KA2003PLC033043"
         },
         {
           "doc_id": "anchor_intimation_letter",
           "page": 1,
-          "snippet": "CIN: U26700KA2003PLC033043",
+          "snippet": "CIN: U26700KA2003PLC033043 www.tonboimaging.com Tonbo Imaging India Limited, (Formerly",
           "raw": "U26700KA2003PLC033043"
         }
       ],
@@ -181,13 +181,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 1,
-          "snippet": "Symbol TONBO",
+          "snippet": "Symbol TONBO Issue Period 15-Oct-2026 to 19-Oct-2026 Cut-off time for UP",
           "raw": "TONBO"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Security symbol TONBO",
+          "snippet": "Security symbol TONBO Series EQ Company Name Tonbo Imaging India Limited Issue si",
           "raw": "TONBO"
         }
       ],
@@ -207,7 +207,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 1,
-          "snippet": "OUR PROMOTERS: ANKIT KUMAR, ARVIND KONDANGI LAKSHMIKUMAR AND CECILIA D’SOUZA DETAILS OF THE OFFER",
+          "snippet": "OUR PROMOTERS: ANKIT KUMAR, ARVIND KONDANGI LAKSHMIKUMAR AND CECILIA D’SOUZA DETAILS OF THE OFFER TO PUBLIC TYPE FRESH ISSUE SIZE OFFER",
           "raw": "ANKIT KUMAR, ARVIND KONDANGI LAKSHMIKUMAR AND CECILIA D’SOUZA"
         }
       ],
@@ -227,19 +227,19 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 2,
-          "snippet": "face value of the Equity Shares is ₹2",
+          "snippet": "face value of the Equity Shares is ₹2 each. The Floor Price, Cap Price and the Offer Price as det",
           "raw": "2"
         },
         {
           "doc_id": "issue_information_nse_india",
           "page": 2,
-          "snippet": "Face Value Rs. 2 per Equity Share",
+          "snippet": "Face Value Rs. 2 per Equity Share Tick Size Re. 1 Bid Lot 21 Equity Shares a",
           "raw": "2"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Face Value Rs. 2 per Equity Share",
+          "snippet": "Face Value Rs. 2 per Equity Share Price Range Rs. 665 to Rs. 700 per Equity",
           "raw": "2"
         }
       ],
@@ -259,13 +259,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 2,
-          "snippet": "Price Range Rs. 665 to Rs. 700",
+          "snippet": "Price Range Rs. 665 to Rs. 700 per Equity Share Discount Rs. 65 per equity shar",
           "raw": "665"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Price Range Rs. 665 to Rs. 700",
+          "snippet": "Price Range Rs. 665 to Rs. 700 per Equity Share Discount Rs. 65 per Equity Shar",
           "raw": "665"
         }
       ],
@@ -285,19 +285,19 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 2,
-          "snippet": "Price Range Rs. 665 to Rs. 700",
+          "snippet": "Price Range Rs. 665 to Rs. 700 per Equity Share Discount Rs. 65 per equity share to Eligib",
           "raw": "700"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Price Range Rs. 665 to Rs. 700",
+          "snippet": "Price Range Rs. 665 to Rs. 700 per Equity Share Discount Rs. 65 per Equity Share offered t",
           "raw": "700"
         },
         {
           "doc_id": "anchor_intimation_letter",
           "page": 1,
-          "snippet": "Anchor Investor Allocation Price of ₹700.00",
+          "snippet": "Anchor Investor Allocation Price of ₹700.00/- per Equity Share (including share premium of ₹ 698.00/",
           "raw": "700"
         }
       ],
@@ -317,13 +317,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 2,
-          "snippet": "Bid Lot 21 Equity Shares",
+          "snippet": "Bid Lot 21 Equity Shares and in multiples thereof Minimum Order Quanti",
           "raw": "21"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Lot size 21 Equity shares",
+          "snippet": "Lot size 21 Equity shares and in multiples thereof Minimum Order Size 2",
           "raw": "21"
         }
       ],
@@ -343,7 +343,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 1,
-          "snippet": "Offer for Sale Not applicable",
+          "snippet": "Offer for Sale Not applicable Up to 12,174,046 Equity Shares of face value of ₹2 each agg",
           "raw": "Not applicable"
         }
       ],
@@ -363,19 +363,19 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 1,
-          "snippet": "Up to 12,174,046 Equity Shares of face value of ₹2 each aggregating",
+          "snippet": "Up to 12,174,046 Equity Shares of face value of ₹2 each aggregating to ₹[●]",
           "raw": "12,174,046"
         },
         {
           "doc_id": "issue_information_nse_india",
           "page": 1,
-          "snippet": "Offer for Sale of up to 12,174,046 Equity Shares",
+          "snippet": "Offer for Sale of up to 12,174,046 Equity Shares (including Employee Reservation Portion of up",
           "raw": "12,174,046"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Offer for Sale of up to 12,174,046 Equity Shares",
+          "snippet": "Offer for Sale of up to 12,174,046 Equity Shares (including Employee Reservation Portion of up",
           "raw": "12,174,046"
         }
       ],
@@ -395,13 +395,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 1,
-          "snippet": "Employee Reservation Portion of up to 14,000",
+          "snippet": "Employee Reservation Portion of up to 14,000 Equity Shares and Anchor Home Market Watch Issue Informat",
           "raw": "14,000"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Employee Reservation Portion of up to 14,000",
+          "snippet": "Employee Reservation Portion of up to 14,000 Equity Shares and Anchor reservation portion of 36,48,013 E",
           "raw": "14,000"
         }
       ],
@@ -421,13 +421,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 2,
-          "snippet": "Discount Rs. 65 per equity share",
+          "snippet": "Discount Rs. 65 per equity share to Eligible Employees Face Value Rs. 2 per",
           "raw": "65"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Discount Rs. 65 per Equity Share",
+          "snippet": "Discount Rs. 65 per Equity Share offered to Eligible Employees Lot size 21",
           "raw": "65"
         }
       ],
@@ -447,13 +447,13 @@
         {
           "doc_id": "anchor_intimation_letter",
           "page": 1,
-          "snippet": "allocation of 36,48,013 Equity Shares in aggregate",
+          "snippet": "allocation of 36,48,013 Equity Shares in aggregate, to Anchor Investors at the Anch",
           "raw": "36,48,013"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Anchor reservation portion of 36,48,013",
+          "snippet": "Anchor reservation portion of 36,48,013 Equity Shares) Face Value Rs. 2 per Equity Share Price Rang",
           "raw": "36,48,013"
         }
       ],
@@ -473,13 +473,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 1,
-          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026",
+          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026 Cut-off time for UPI Mandate Confirmation \"1",
           "raw": "15-Oct-2026"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026",
+          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026 Bidding Timings 10.00 A.M. to 5.00 P.M. QIB",
           "raw": "15-Oct-2026"
         }
       ],
@@ -499,13 +499,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 1,
-          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026",
+          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026 Cut-off time for UPI Mandate Confirmation \"19-Oct-2026 (upt",
           "raw": "19-Oct-2026"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026",
+          "snippet": "Issue Period 15-Oct-2026 to 19-Oct-2026 Bidding Timings 10.00 A.M. to 5.00 P.M. QIB and NIB Closure",
           "raw": "19-Oct-2026"
         }
       ],
@@ -525,13 +525,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 2,
-          "snippet": "Book Running Lead Managers JM Financial Limited and IIFL Capital Services Limited Sponsor Bank",
+          "snippet": "Book Running Lead Managers JM Financial Limited and IIFL Capital Services Limited Sponsor Bank Axis Bank Limited and HDFC Bank Limited Catego",
           "raw": "JM Financial Limited and IIFL Capital Services Limited"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Book Running Lead Managers JM Financial Limited and IIFL Capital Services Limited Sponsor Bank",
+          "snippet": "Book Running Lead Managers JM Financial Limited and IIFL Capital Services Limited Sponsor Bank Axis Bank Limited and HDFC Bank Limited Regist",
           "raw": "JM Financial Limited and IIFL Capital Services Limited"
         }
       ],
@@ -551,13 +551,13 @@
         {
           "doc_id": "issue_information_nse_india",
           "page": 3,
-          "snippet": "Name of the Registrar KFin Technologies Limited",
+          "snippet": "Name of the Registrar KFin Technologies Limited Address of the Registrar \"301, The Centrium, 3rd Floor, 57,",
           "raw": "KFin Technologies Limited"
         },
         {
           "doc_id": "postanchor_parameters_tonbo",
           "page": 1,
-          "snippet": "Registrar to Issue KFin Technologies Limited",
+          "snippet": "Registrar to Issue KFin Technologies Limited Important Web Links E-forms link: https://bidcollection.nse",
           "raw": "KFin Technologies Limited"
         }
       ],
@@ -577,7 +577,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 111,
-          "snippet": "PAID-UP SHARE CAPITAL BEFORE THE OFFER 1. 57,282,100 Equity Shares",
+          "snippet": "PAID-UP SHARE CAPITAL BEFORE THE OFFER 1. 57,282,100 Equity Shares of face value of ₹2 each 114,564,200.00 - Tot",
           "raw": "57,282,100"
         }
       ],
@@ -597,7 +597,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 111,
-          "snippet": "PAID-UP SHARE CAPITAL AFTER THE OFFER* 1. 57,282,100 Equity Shares",
+          "snippet": "PAID-UP SHARE CAPITAL AFTER THE OFFER* 1. 57,282,100 Equity Shares of face value of ₹2 each 114,564,200.00 - F)",
           "raw": "57,282,100"
         }
       ],
@@ -617,7 +617,7 @@
         {
           "doc_id": "rating_rationale",
           "page": 1,
-          "snippet": "Long Term Rating Crisil BBB+/Stable",
+          "snippet": "Long Term Rating Crisil BBB+/Stable (Assigned) RBI Short Term Rating Crisil A2 (Assigned) RBI N",
           "raw": "Crisil BBB+/Stable"
         }
       ],
@@ -637,7 +637,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 3",
           "raw": "360.08"
         }
       ],
@@ -657,7 +657,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Tota",
           "raw": "3,626.48"
         }
       ],
@@ -677,7 +677,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income",
           "raw": "4,690.80"
         }
       ],
@@ -697,7 +697,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,",
           "raw": "4,281.89"
         }
       ],
@@ -717,7 +717,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "riod ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,3",
           "raw": "13.16"
         }
       ],
@@ -737,7 +737,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "nded June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96",
           "raw": "72.91"
         }
       ],
@@ -757,7 +757,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "une 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expens",
           "raw": "53.10"
         }
       ],
@@ -777,7 +777,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": ", 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cos",
           "raw": "37.07"
         }
       ],
@@ -797,7 +797,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost of Materials Consu",
           "raw": "373.24"
         }
       ],
@@ -817,7 +817,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost of Materials Consumed 834.6",
           "raw": "3,699.39"
         }
       ],
@@ -837,7 +837,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost of Materials Consumed 834.62 1,655.5",
           "raw": "4,743.90"
         }
       ],
@@ -857,7 +857,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "5 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost of Materials Consumed 834.62 1,655.54 2,153.0",
           "raw": "4,318.96"
         }
       ],
@@ -877,7 +877,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "hanges in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses",
           "raw": "36.36"
         }
       ],
@@ -897,7 +897,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 3",
           "raw": "106.16"
         }
       ],
@@ -917,7 +917,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "entories of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 2",
           "raw": "177.42"
         }
       ],
@@ -937,7 +937,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "s of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91",
           "raw": "76.81"
         }
       ],
@@ -957,7 +957,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 82",
           "raw": "83.91"
         }
       ],
@@ -977,7 +977,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 828.80 To",
           "raw": "313.35"
         }
       ],
@@ -997,7 +997,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "e Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 828.80 Total exp",
           "raw": "265.91"
         }
       ],
@@ -1017,7 +1017,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "its Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 828.80 Total expenses 6",
           "raw": "133.95"
         }
       ],
@@ -1037,7 +1037,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "22 309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41 Profit / (Loss) before exceptional and extraordinary items and tax (237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05 Rest",
           "raw": "(237.48)"
         }
       ],
@@ -1057,7 +1057,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41 Profit / (Loss) before exceptional and extraordinary items and tax (237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05 Restated Pr",
           "raw": "699.59"
         }
       ],
@@ -1077,7 +1077,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41 Profit / (Loss) before exceptional and extraordinary items and tax (237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05 Restated Profit befo",
           "raw": "1,000.41"
         }
       ],
@@ -1097,7 +1097,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "otal expenses 610.72 2,999.80 3,743.49 3,369.41 Profit / (Loss) before exceptional and extraordinary items and tax (237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05 Restated Profit before tax",
           "raw": "949.55"
         }
       ],
@@ -1117,7 +1117,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "e Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive Income (i) Items t",
           "raw": "(177.37)"
         }
       ],
@@ -1137,7 +1137,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "tax - 170.62 218.50 211.50 MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive Income (i) Items that wil",
           "raw": "508.80"
         }
       ],
@@ -1157,7 +1157,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "170.62 218.50 211.50 MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive Income (i) Items that will not b",
           "raw": "727.57"
         }
       ],
@@ -1177,7 +1177,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "218.50 211.50 MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive Income (i) Items that will not be recla",
           "raw": "685.43"
         }
       ],
@@ -1197,7 +1197,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63",
           "raw": "(3.20)"
         }
       ],
@@ -1217,7 +1217,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "arnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63",
           "raw": "8.88"
         }
       ],
@@ -1237,7 +1237,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "gs per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63",
           "raw": "12.70"
         }
       ],
@@ -1257,7 +1257,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 94,
-          "snippet": "Summary of restated consolidated statement of profit and loss (in ₹ million, unless otherwise stated) Particulars For the period ended June 30, 2026 For the year ended March 31, 2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.8",
+          "snippet": "share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63",
           "raw": "13.63"
         }
       ],
@@ -1277,7 +1277,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 92,
-          "snippet": "Summary of restated consolidated statement of assets and liabilities (in ₹ million) Particulars As at June 30, 2026 As at March 31, 2026 2025 2024 ASSETS Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of U",
+          "snippet": "attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87 -Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current liabilit",
           "raw": "5,385.37"
         }
       ],
@@ -1297,7 +1297,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 92,
-          "snippet": "Summary of restated consolidated statement of assets and liabilities (in ₹ million) Particulars As at June 30, 2026 As at March 31, 2026 2025 2024 ASSETS Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of U",
+          "snippet": "able to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87 -Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current liabilities -Fina",
           "raw": "5,531.59"
         }
       ],
@@ -1317,7 +1317,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 92,
-          "snippet": "Summary of restated consolidated statement of assets and liabilities (in ₹ million) Particulars As at June 30, 2026 As at March 31, 2026 2025 2024 ASSETS Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of U",
+          "snippet": "wners of the Company 5,270.81 5,417.03 4,894.05 1,689.87 -Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current liabilities -Financial Lia",
           "raw": "4,901.38"
         }
       ],
@@ -1337,7 +1337,7 @@
         {
           "doc_id": "tonbo_imaging_india_limited_rhp",
           "page": 92,
-          "snippet": "Summary of restated consolidated statement of assets and liabilities (in ₹ million) Particulars As at June 30, 2026 As at March 31, 2026 2025 2024 ASSETS Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of U",
+          "snippet": "the Company 5,270.81 5,417.03 4,894.05 1,689.87 -Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current liabilities -Financial Liabilities",
           "raw": "2,301.30"
         }
       ],
@@ -2100,7 +2100,7 @@
   "audit": [
     {
       "event_id": "a1",
-      "ts": "2026-12-14T19:37:07.737738+00:00",
+      "ts": "2026-12-14T19:47:46.500686+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "anchor_intimation_letter",
@@ -2108,7 +2108,7 @@
     },
     {
       "event_id": "a2",
-      "ts": "2026-12-14T19:37:07.737738+00:00",
+      "ts": "2026-12-14T19:47:46.500686+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "issue_information_nse_india",
@@ -2116,7 +2116,7 @@
     },
     {
       "event_id": "a3",
-      "ts": "2026-12-14T19:37:07.737738+00:00",
+      "ts": "2026-12-14T19:47:46.500686+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "postanchor_parameters_tonbo",
@@ -2124,7 +2124,7 @@
     },
     {
       "event_id": "a4",
-      "ts": "2026-12-14T19:37:07.737738+00:00",
+      "ts": "2026-12-14T19:47:46.500686+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "rating_rationale",
@@ -2132,7 +2132,7 @@
     },
     {
       "event_id": "a5",
-      "ts": "2026-12-14T19:37:07.737738+00:00",
+      "ts": "2026-12-14T19:47:46.500686+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_fe_12_10_2026",
@@ -2140,7 +2140,7 @@
     },
     {
       "event_id": "a6",
-      "ts": "2026-12-14T19:37:07.737738+00:00",
+      "ts": "2026-12-14T19:47:46.500686+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_jansatta_12_10_2026",
@@ -2148,7 +2148,7 @@
     },
     {
       "event_id": "a7",
-      "ts": "2026-12-14T19:37:07.737738+00:00",
+      "ts": "2026-12-14T19:47:46.500686+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tonbo_imaging_india_limited_rhp",
@@ -2156,7 +2156,7 @@
     },
     {
       "event_id": "a8",
-      "ts": "2026-12-14T19:37:09.108743+00:00",
+      "ts": "2026-12-14T19:47:47.882633+00:00",
       "actor": "system",
       "action": "EXTRACT",
       "target": "case",
@@ -2183,11 +2183,11 @@
             "page": 251
           },
           {
-            "text": "The image below depicts the various functions of our product portfolio: Our expertise spans design capabilities across electro optics and infrared systems (“EO/IR”) and embedded vision systems serving both – Indian and global companies.",
+            "text": "As per the F&S Report, over the period of April 2024 to March 2026, our Company is the largest manufacturer, in terms of sales value, of thermal imaging systems to government and defence agencies in India.",
             "page": 251
           },
           {
-            "text": "As per the F&S Report, over the period of April 2024 to March 2026, our Company is the largest manufacturer, in terms of sales value, of thermal imaging systems to government and defence agencies in India.",
+            "text": "In addition, our Company’s market share of thermal imaging exports from India was 94% in terms of units, positioning it as the largest exporter of thermal imaging systems from India by units shipped between FY24 and FY26.",
             "page": 251
           }
         ]

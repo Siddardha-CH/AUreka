@@ -28,6 +28,10 @@ says which (`mode: "pipeline" | "mock"`).
 | POST | `/cases/{case_id}/proposal` | `{overall_status, compliance}` | body: `{application_cr, oversubscription, reviewer}` (pipeline mode only) |
 | GET | `/cases/{case_id}/export/working.xlsx` | file | IPO Working: live formulas + engine parity checks |
 | GET | `/cases/{case_id}/export/ic-note.docx` | file | Draft IC Note in the bank's structure, with citations |
+| GET | `/cases/{case_id}/export/ic-pack.zip` | file | Note + working + exception/compliance/audit/field CSVs + SHA-256 manifest |
+| GET | `/documents/{doc_id}/pages/{n}.png?q=&box=` | image | Source page with the cited text highlighted (pipeline mode) |
+| POST | `/lab/run` | `LabResult` | Robustness lab: 12 adversarial scenarios (pipeline mode) |
+| GET | `/evaluation` | `Evaluation` | Latest self-evaluation (counts and rates) |
 
 ## Types
 

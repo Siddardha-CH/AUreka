@@ -5,6 +5,29 @@ Auditable IPO Note & Policy Compliance Workbench for AU Bank DCM
 
 **AI reads, Python calculates, a human decides.**
 
+## What it does
+
+- **Reads the offer documents** (RHP, NSE filings, anchor letter, rating rationale; scanned pages via local OCR) and extracts
+  56 values, each with the document, page and exact source text. Where sources overlap it cross-checks them and raises a
+  conflict instead of choosing silently.
+- **Calculates in exact decimals** (38 metrics: issue size, market cap, P/E, margins, ROE, allotment, holding), each with
+  its formula and inputs, so any number can be traced to its source pages.
+- **Checks the Investment Policy and limits**, with the clause located in the scanned policy by local OCR. Missing or
+  uncertain inputs block a conclusion (MANUAL_REVIEW); prior-note inputs are CONDITIONAL until Treasury confirms.
+- **Writes the outputs**: IPO Working (.xlsx, live formulas checked against the engine), draft IC Note (.docx, every figure
+  cited), and a one-click IC pack with a SHA-256 manifest.
+- **Proves itself**: reconciliation against the bank's validated working (it found 4 defects in the sample), a 12-scenario
+  robustness lab, and a self-evaluation against every judging criterion ([docs/EVALUATION.md](docs/EVALUATION.md)).
+- **Reviewer workbench**: evidence viewer (click any value, see the highlighted source page), lineage trees, what-if bid
+  sliders, accept/edit/reject with mandatory reasons, full audit trail. The system never writes the recommendation.
+
+## Quick start
+
+```bash
+docker compose up --build        # http://localhost:8000 (demo data; mount ./data for the real pipeline)
+```
+or on Windows for development: `./run.ps1` (API on :8000, workbench on :5173).
+
 ## Docs
 
 - [Technical Note](docs/TECHNICAL_NOTE.md): architecture, controls, declared models/libraries, how to run
@@ -17,7 +40,7 @@ Auditable IPO Note & Policy Compliance Workbench for AU Bank DCM
 | Folder | Owner | What |
 |---|---|---|
 | `backend/` | Siddardha | FastAPI: PDF parsing, OCR, cited extraction, Decimal calculations, policy engine, Excel/Word export, audit log |
-| `frontend/` | Isha | React + TypeScript + Vite + Tailwind workbench |
+| `frontend/` | Isha (review), Siddardha | React + TypeScript + Vite + Tailwind workbench |
 | `contracts/` | both | API contract (`api.md`) and shared mock data (`mock/`). Change it together. |
 | `data/` | local only | UC2 data package. Git-ignored. |
 

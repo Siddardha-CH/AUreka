@@ -121,7 +121,8 @@ def _evaluate(calc: Calc, internal: dict | None) -> list[dict]:
                     f"Limit ₹{fmt(limit_amt)} Cr, current ₹{fmt(current)} Cr, headroom after ₹{fmt(avail - app)} Cr.")
             if notes:
                 expl += " Conditional: " + "; ".join(notes) + "."
-            rec = _rec(r, f"Bid ₹{fmt(app)} Cr vs available ₹{fmt(avail)} Cr", status, expl, ["proposed_application_cr"])
+            rec = _rec(r, f"Bid ₹{app.quantize(Decimal('0.01')):,} Cr vs available ₹{avail.quantize(Decimal('0.01')):,} Cr", status, expl,
+                       ["proposed_application_cr"])
             rec["limit_inputs"] = {k: lim.get(k) for k in ("limit_cr", "current_cr", "pct", "base", "base_cr", "sources", "weak_source")}
             out.append(rec)
     return out

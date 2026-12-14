@@ -107,7 +107,9 @@ def _search(doc: Document, src: Source) -> Candidate | None:
         if value is None:
             continue
         return Candidate(value=value, raw=raw, doc_id=doc.doc_id, doc_type=doc.doc_type,
-                         rank=doc.source_rank, page=page.number, snippet=m.group(0)[:240])
+                         rank=doc.source_rank, page=page.number,
+                         # centre the quote on the value itself (a table title can be far above the row)
+                         snippet=text[max(m.start(src.group) - 140, m.start(0)): m.end(src.group) + 60].strip())
     return None
 
 

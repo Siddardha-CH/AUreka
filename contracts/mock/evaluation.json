@@ -23,7 +23,7 @@
    "P/E at lower band"
   ],
   "disagreements": [],
-  "excel_parity": "21/21 formulas match the Decimal engine after Excel recalculation; 0 error cells"
+  "excel_parity": "21/21 formulas match the Decimal engine after Excel recalculation, 0 error cells (reproduce: scripts/verify_excel.ps1)"
  },
  "traceability": {
   "fields_with_page_citation": 100.0,
@@ -53,11 +53,11 @@
  },
  "productivity": {
   "timings_s": {
-   "ingest (8 PDFs, 609 pages)": 1.1,
-   "extract + calculate + policy + reconcile + summary": 0.41,
+   "ingest (8 PDFs, 609 pages)": 1.28,
+   "extract + calculate + policy + reconcile + summary": 0.56,
    "generate Excel + Word": 0.21
   },
-  "end_to_end_s": 1.72,
+  "end_to_end_s": 2.05,
   "manual_baseline_assumption": "4–6 analyst hours per IPO note (assumption; to be confirmed with DCM)",
   "time_reduction_vs_4h": ">99.9%"
  },

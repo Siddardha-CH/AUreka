@@ -1,0 +1,7 @@
+services:
+  offerledger:
+    build: .
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data:ro        # optional: real pipeline on the local UC2 package (never baked into the image)
+      - ./outputs:/app/outputs

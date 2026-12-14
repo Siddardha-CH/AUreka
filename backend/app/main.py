@@ -307,3 +307,10 @@ def review_field(case_id: str, field_id: str, body: ReviewAction):
 def review_test(case_id: str, test_id: str, body: ReviewAction):
     case = _case(case_id)
     return _review(case, _find(case["compliance"], "test_id", test_id), test_id, body, has_value=False)
+
+
+# Serve the built workbench (frontend/dist) from the same origin in production. Mounted last so /api wins.
+_DIST = ROOT / "frontend" / "dist"
+if _DIST.exists():
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory=_DIST, html=True), name="workbench")

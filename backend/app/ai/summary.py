@@ -72,7 +72,8 @@ def extractive(sections: list[dict], per_section: int = 4) -> list[dict]:
             text = s["text"][pno]
             for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z“\"])", text):
                 sent = re.sub(r"^(?:Overview|OUR [A-Z ]+?)\s+(?=[A-Z][a-z])", "", sent.strip())
-                if 80 <= len(sent) <= 420 and "see “" not in sent and "on page" not in sent and not sent.isupper():
+                refers_to_layout = re.search(r"\b(image|chart|table|graph|diagram|figure)s? (below|above)|following (table|chart|image)|set out below", sent, re.I)
+                if 80 <= len(sent) <= 420 and "see “" not in sent and "on page" not in sent and not sent.isupper() and not refers_to_layout:
                     sents.append({"text": sent, "page": pno})
                 if len(sents) >= per_section:
                     break
