@@ -1,0 +1,24 @@
+{
+  "_note": "Cell map for the AU DCM 'IPO Summary' working template (labels and addresses only, no values).",
+  "sheet": "IPO Summary",
+  "cells": [
+    {"key": "price_band_lower", "cell": "B18", "label": "Lower band"},
+    {"key": "price_band_upper", "cell": "B19", "label": "Upper band"},
+    {"key": "lot_size", "cell": "B24", "label": "Lot size"},
+    {"key": "face_value", "cell": "B23", "label": "Face value"},
+    {"key": "ofs_shares", "cell": "C7", "label": "OFS shares"},
+    {"key": "anchor_shares", "cell": "B31", "label": "Anchor @ upper band (shares)"},
+    {"key": "employee_reservation_shares", "cell": "B36", "label": "Employee reservation"},
+    {"key": "employee_discount", "cell": "E19", "label": "Employee discount"},
+    {"key": "pre_issue_shares", "cell": "B39", "label": "Pre-issue equity shares"},
+    {"key": "post_issue_shares", "cell": "B40", "label": "Post-issue equity shares"},
+    {"key": "issue_size_net", "cell": "B5", "label": "Issue size (Cr)"},
+    {"key": "mcap_upper", "cell": "B41", "label": "Post-issue market cap (Cr)"},
+    {"key": "pe_upper", "cell": "B21", "label": "P/E at upper band", "method_note": "template annualises PAT ÷ pre-issue shares; RHP reports diluted EPS 8.88"},
+    {"key": "pe_lower", "cell": "B22", "label": "P/E at lower band", "method_note": "same EPS basis difference as above"},
+    {"key": "pat_fy26", "cell": "F12", "label": "PAT FY26 (Cr)"},
+    {"key": "free_float_offer", "cell": "C56", "label": "Free float", "scale": 100},
+    {"key": "stop_loss_per_share", "cell": "D22", "label": "Stop-loss per share"},
+    {"key": "total_equity_fy26", "cell": "G21", "label": "Net worth used for price-to-book"}
+  ]
+}

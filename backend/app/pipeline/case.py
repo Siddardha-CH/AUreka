@@ -108,9 +108,10 @@ def _ic_note(f, m) -> list[dict]:
 
 
 def build_case(data_root: Path, application_cr: Decimal | None = None, oversubscription: Decimal | None = None,
-               internal: dict | None = None, include_classes=("PUBLIC",), policy_index: dict | None = None) -> dict:
+               internal: dict | None = None, include_classes=("PUBLIC",), policy_index: dict | None = None,
+               reconcile_refs: bool = False, docs: dict | None = None, use_ai: bool | None = None) -> dict:
     t0 = _now()
-    all_docs = ingest_folder(data_root)
+    all_docs = docs if docs is not None else ingest_folder(data_root)
     docs = {k: d for k, d in all_docs.items() if d.classification in include_classes}
     results = run_extraction(docs)
     calc = compute({r.spec.field_id: r.value for r in results})
@@ -157,6 +158,19 @@ def build_case(data_root: Path, application_cr: Decimal | None = None, oversubsc
     audit.append({"event_id": f"a{len(audit) + 1}", "ts": _now(), "actor": "system", "action": "EXTRACT",
                   "target": "case", "note": f"{sum(r.value is not None for r in results)}/{len(results)} fields found"})
     fval = {r.spec.field_id: r.value for r in results}
+    from ..ai.summary import build_summary
+    summary = build_summary(docs, use_ai=use_ai)   # docs here are PUBLIC-only (include_classes)
+    recon = None
+    if reconcile_refs:   # local only: reference files are confidential
+        from ..reconcile.reconcile import reconcile
+        values = {k: v for k, v in fval.items()} | {k: m.value for k, m in calc.metrics.items()}
+        recon = reconcile(data_root, values)
+        if recon:
+            for it in recon["items"]:
+                if it["verdict"] == "MISMATCH":
+                    exceptions.append({"exception_id": f"x{len(exceptions) + 1}", "severity": "MEDIUM", "kind": "RECONCILIATION",
+                                       "message": f"{it['item']}: engine {it['ours']} vs reference {it['theirs']} ({it['source']}). "
+                                                  "Reviewer to confirm which basis applies.", "related": [it["key"]], "resolved": False})
     return {
         "case_id": "tonbo", "issuer": str(fval.get("issuer_name") or "Unknown issuer").title(),
         "issue_type": "Mainboard IPO (Offer for Sale)", "stage": "Post-anchor",
@@ -170,6 +184,8 @@ def build_case(data_root: Path, application_cr: Decimal | None = None, oversubsc
         "compliance": compliance, "exceptions": exceptions,
         "ic_note": _ic_note(fval, {k: v.value for k, v in calc.metrics.items()}),
         "audit": audit,
+        "reconciliation": recon,
+        "executive_summary": summary,
     }
 
 

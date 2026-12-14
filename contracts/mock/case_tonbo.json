@@ -6,7 +6,7 @@
   "stage": "Post-anchor",
   "overall_status": "MANUAL_REVIEW",
   "open_exceptions": 3,
-  "updated_at": "2026-12-14T19:13:48.686270+00:00",
+  "updated_at": "2026-12-14T19:37:09.139521+00:00",
   "proposal": {
     "application_cr": "595",
     "oversubscription": "25",
@@ -23,7 +23,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "ff254e0d59e395055f6c7452934770ed99361447e5c5dad5409d63554f7e2142",
-      "ingested_at": "2026-12-14T19:13:47.261566+00:00",
+      "ingested_at": "2026-12-14T19:37:07.738739+00:00",
       "version": "v1"
     },
     {
@@ -36,7 +36,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "5c694c5458856c8be5fbee515f3884ada683a6ebfd198d8ca4ab6bb9079d5140",
-      "ingested_at": "2026-12-14T19:13:47.286667+00:00",
+      "ingested_at": "2026-12-14T19:37:07.764387+00:00",
       "version": "v1"
     },
     {
@@ -49,7 +49,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "57ce4638d8d3215b914e927f715c849280063d582df6fdff5040150c85af1c87",
-      "ingested_at": "2026-12-14T19:13:47.299925+00:00",
+      "ingested_at": "2026-12-14T19:37:07.776357+00:00",
       "version": "v1"
     },
     {
@@ -62,7 +62,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "03092f7020b23b55b243e20cb0fb9aa3f4808f470fb242f29493f36f52b6c60a",
-      "ingested_at": "2026-12-14T19:13:47.307555+00:00",
+      "ingested_at": "2026-12-14T19:37:07.783867+00:00",
       "version": "v1"
     },
     {
@@ -75,7 +75,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "0e7e08568f714329e307ed00a66b6937444ab4d27a01d65b14dc7d19e9a63d71",
-      "ingested_at": "2026-12-14T19:13:47.328280+00:00",
+      "ingested_at": "2026-12-14T19:37:07.804424+00:00",
       "version": "v1"
     },
     {
@@ -95,7 +95,7 @@
         6
       ],
       "sha256": "87d5604293af255836da543dd16e5547f350af99fbbaa07301f58689488e3486",
-      "ingested_at": "2026-12-14T19:13:47.339697+00:00",
+      "ingested_at": "2026-12-14T19:37:07.814983+00:00",
       "version": "v1"
     },
     {
@@ -112,7 +112,7 @@
         448
       ],
       "sha256": "85e1fde8bb467bb48ef2ef63f771bee0992ab0f916e91a63c911a036ec6533bf",
-      "ingested_at": "2026-12-14T19:13:47.361646+00:00",
+      "ingested_at": "2026-12-14T19:37:07.831051+00:00",
       "version": "v1"
     }
   ],
@@ -2100,7 +2100,7 @@
   "audit": [
     {
       "event_id": "a1",
-      "ts": "2026-12-14T19:13:47.260585+00:00",
+      "ts": "2026-12-14T19:37:07.737738+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "anchor_intimation_letter",
@@ -2108,7 +2108,7 @@
     },
     {
       "event_id": "a2",
-      "ts": "2026-12-14T19:13:47.260585+00:00",
+      "ts": "2026-12-14T19:37:07.737738+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "issue_information_nse_india",
@@ -2116,7 +2116,7 @@
     },
     {
       "event_id": "a3",
-      "ts": "2026-12-14T19:13:47.260585+00:00",
+      "ts": "2026-12-14T19:37:07.737738+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "postanchor_parameters_tonbo",
@@ -2124,7 +2124,7 @@
     },
     {
       "event_id": "a4",
-      "ts": "2026-12-14T19:13:47.260585+00:00",
+      "ts": "2026-12-14T19:37:07.737738+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "rating_rationale",
@@ -2132,7 +2132,7 @@
     },
     {
       "event_id": "a5",
-      "ts": "2026-12-14T19:13:47.260585+00:00",
+      "ts": "2026-12-14T19:37:07.737738+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_fe_12_10_2026",
@@ -2140,7 +2140,7 @@
     },
     {
       "event_id": "a6",
-      "ts": "2026-12-14T19:13:47.260585+00:00",
+      "ts": "2026-12-14T19:37:07.737738+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_jansatta_12_10_2026",
@@ -2148,7 +2148,7 @@
     },
     {
       "event_id": "a7",
-      "ts": "2026-12-14T19:13:47.260585+00:00",
+      "ts": "2026-12-14T19:37:07.737738+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tonbo_imaging_india_limited_rhp",
@@ -2156,11 +2156,128 @@
     },
     {
       "event_id": "a8",
-      "ts": "2026-12-14T19:13:48.686270+00:00",
+      "ts": "2026-12-14T19:37:09.108743+00:00",
       "actor": "system",
       "action": "EXTRACT",
       "target": "case",
       "note": "56/56 fields found"
     }
-  ]
+  ],
+  "reconciliation": null,
+  "executive_summary": {
+    "mode": "extractive",
+    "model": null,
+    "note": "Verbatim RHP sentences (no AI).",
+    "doc_id": "tonbo_imaging_india_limited_rhp",
+    "sections": [
+      {
+        "id": "business",
+        "title": "Business overview",
+        "sentences": [
+          {
+            "text": "We design, develop and manufacture sensing, processing, communication and guidance systems for surveillance, reconnaissance, targeting, and control.",
+            "page": 251
+          },
+          {
+            "text": "We have developed a diversified product portfolio including thermal imaging cores, weapon sights, hand-held thermal imaging binoculars, targeting systems, missile seekers, fire control systems, missile guidance systems amongst others to enable autonomy on the battlefield.",
+            "page": 251
+          },
+          {
+            "text": "The image below depicts the various functions of our product portfolio: Our expertise spans design capabilities across electro optics and infrared systems (“EO/IR”) and embedded vision systems serving both – Indian and global companies.",
+            "page": 251
+          },
+          {
+            "text": "As per the F&S Report, over the period of April 2024 to March 2026, our Company is the largest manufacturer, in terms of sales value, of thermal imaging systems to government and defence agencies in India.",
+            "page": 251
+          }
+        ]
+      },
+      {
+        "id": "strengths",
+        "title": "Competitive strengths",
+        "sentences": [
+          {
+            "text": "Leading defence technology solutions provider with pioneering proprietary technologies Our Company is one of the few companies in India with no dependence on external technology partners as it owns 100% of its intellectual property since Fiscal 2024, pursuant to assignment agreements dated March 11, 2024 through which our Company purchased intellectual property from CEAQ Singapore.",
+            "page": 258
+          },
+          {
+            "text": "The proprietary technology ranges from optics to embedded software and electronics including critical subsystems for sighting systems, including proprietary video engines, AI-accelerated image processing, and sub-5 µrad multi-axis gimbal stabilization, as per the F&S Report.",
+            "page": 258
+          },
+          {
+            "text": "Ownership of the intellectual properties we use, ensures full control over our technology roadmap and product evolution.",
+            "page": 258
+          },
+          {
+            "text": "As per the F&S Report, by applying computational imaging, AI, and sensor fusion, we build systems that are lighter, smarter, and significantly more cost-effective than conventional alternatives.",
+            "page": 258
+          }
+        ]
+      },
+      {
+        "id": "strategies",
+        "title": "Key business strategies",
+        "sentences": [
+          {
+            "text": "Continued investment in R&D to achieve defence modernization through development of new products We believe that our focus on R&D has been critical to the growth of our business. and has improved our ability to address customer requirements effectively.",
+            "page": 263
+          },
+          {
+            "text": "As a result, we are continuously investing in technology, equipment and skilled employees to develop products that improve our customers’ experience.",
+            "page": 263
+          },
+          {
+            "text": "Further, we believe that our focus on strategic areas such as product design, distribution and innovation will drive sustainable growth and maintain a strong pace of design-led product development.",
+            "page": 263
+          },
+          {
+            "text": "This will also provide us the opportunity to consolidate our position with our customers and increase the share of their supply needs that we fulfil.",
+            "page": 263
+          }
+        ]
+      },
+      {
+        "id": "promoters",
+        "title": "Promoters",
+        "sentences": [
+          {
+            "text": "The Promoters of our Company are as follows: (a) Ankit Kumar; (b) Arvind Kondangi Lakshmikumar; and (c) Cecilia D’Souza.",
+            "page": 323
+          },
+          {
+            "text": "As on the date of this Red Herring Prospectus, our Promoters hold in aggregate 9,982,600 Equity Shares of face value ₹2 each, which constitutes 17.43% of the issued, subscribed and paid-up Equity Share capital of our Company.",
+            "page": 323
+          },
+          {
+            "text": "Details of our Promoters Ankit Kumar Ankit Kumar, born on July 13, 1982, aged 44 years, is the Executive Director and Chief Business Revenue Officer of our Company.",
+            "page": 323
+          },
+          {
+            "text": "His permanent residence is at #124, Concorde Cuppertino, Neeladri Road, Opp Wipro Gate No.16, Electronic City Phase 1, Bangalore South, Electronics City, Bengaluru 560 100, Karnataka, India.",
+            "page": 323
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "source_pages": {
+      "business": [
+        251,
+        252
+      ],
+      "strengths": [
+        257,
+        258,
+        259
+      ],
+      "strategies": [
+        263,
+        264
+      ],
+      "promoters": [
+        323,
+        324
+      ]
+    }
+  }
 }

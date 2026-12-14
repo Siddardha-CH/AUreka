@@ -171,9 +171,24 @@ def build_ic_note(case: dict, note_date: date | None = None) -> bytes:
     _table(doc, ["Particulars", "Details", "Source"], issue_rows, widths=[3.8, 8.4, 3.8])
 
     _h(doc, "Executive summary")
-    _note(doc, "[Reviewer to complete] Business overview, promoter background, competitive strengths and key "
-               "risks. Source: RHP sections 'Our Business', 'Our Promoters' and 'Risk Factors'. An AI-drafted summary "
-               "(public documents only) can be inserted here for review.")
+    es = case.get("executive_summary") or {}
+    if es.get("sections"):
+        _note(doc, ("AI draft" if es.get("mode") == "ai" else "Extract") + f": {es.get('note', '')} "
+                   "Reviewer to validate before submission.")
+        for sec in es["sections"]:
+            if not sec["sentences"]:
+                continue
+            p = doc.add_paragraph()
+            r = p.add_run(sec["title"])
+            r.bold, r.font.color.rgb = True, INK
+            for sent in sec["sentences"]:
+                bp = doc.add_paragraph(style="List Bullet")
+                bp.add_run(sent["text"] + " ")
+                c = bp.add_run(f"[RHP p.{sent['page']}]")
+                c.font.size, c.font.color.rgb = Pt(8), GREY
+    else:
+        _note(doc, "[Reviewer to complete] Business overview, promoters, strengths and strategy "
+                   "(RHP: 'Our Business', 'Our Promoters').")
 
     _h(doc, "Key financial numbers (₹ crore, restated consolidated)")
     per = [("q1", "Q1 FY27*"), ("fy26", "FY26"), ("fy25", "FY25"), ("fy24", "FY24")]

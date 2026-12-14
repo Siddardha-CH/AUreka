@@ -40,7 +40,8 @@ def _build() -> dict:
     from .pipeline.case import build_case, load_internal
     from .policy.clauses import load_index
     return build_case(DATA_DIR, PROPOSAL["application_cr"], PROPOSAL["oversubscription"],
-                      internal=load_internal(INTERNAL_INPUTS), policy_index=load_index(POLICY_INDEX))
+                      internal=load_internal(INTERNAL_INPUTS), policy_index=load_index(POLICY_INDEX),
+                      reconcile_refs=True)
 
 
 def _load() -> None:
@@ -173,6 +174,48 @@ def export_working(case_id: str):
 def export_ic_note(case_id: str):
     from .export.word import build_ic_note
     return _export(case_id, "ic_note", build_ic_note, DOCX, "IC_Note_DRAFT.docx")
+
+
+_DOCS: dict = {}
+
+
+def _documents() -> dict:
+    if not _DOCS and USE_PIPELINE:
+        from .pipeline.ingest import ingest_folder
+        _DOCS.update(ingest_folder(DATA_DIR))
+    return _DOCS
+
+
+@app.get("/api/documents/{doc_id}/pages/{page}.png")
+def page_image(doc_id: str, page: int, q: Optional[str] = None, box: Optional[str] = None, dpi: int = 110):
+    """Render a source page with the cited text highlighted (q = text to find, box = x0,y0,x1,y1 in PDF points).
+
+    Pipeline mode only: in mock mode the PDFs are not present, so the UI shows the cited snippet instead.
+    """
+    import pymupdf
+    doc = _documents().get(doc_id)
+    if doc is None:
+        raise HTTPException(404, "document not available (mock mode or unknown id)")
+    if not 1 <= page <= doc.page_count:
+        raise HTTPException(404, "page out of range")
+    dpi = max(60, min(dpi, 200))
+    with pymupdf.open(doc.path) as pdf:
+        pg = pdf[page - 1]
+        rects = []
+        if q:
+            for needle in {q.strip(), q.strip().replace(",", "")}:
+                if needle:
+                    rects += pg.search_for(needle[:120])
+        if box:
+            try:
+                x0, y0, x1, y1 = (float(v) for v in box.split(","))
+                rects.append(pymupdf.Rect(x0, y0, x1, y1))
+            except ValueError:
+                raise HTTPException(422, "box must be x0,y0,x1,y1")
+        for r in rects:
+            pg.draw_rect(r + (-2, -2, 2, 2), color=(0.96, 0.62, 0.04), fill=(1, 0.82, 0.2), fill_opacity=0.35, width=1.5)
+        png = pg.get_pixmap(dpi=dpi).tobytes("png")
+    return Response(png, media_type="image/png", headers={"X-Highlights": str(len(rects)), "Cache-Control": "no-store"})
 
 
 @app.get("/api/cases/{case_id}/{section}")

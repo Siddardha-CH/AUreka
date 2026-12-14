@@ -38,6 +38,7 @@ class Source:
     group: int = 1
     convert: Callable[[str], Decimal | str | None] | None = None
     pages: tuple[int, int] | None = None   # optional 1-based inclusive page window
+    ocr_pattern: str | None = None           # tolerant variant used only on OCR'd pages
 
 
 @dataclass
@@ -85,12 +86,20 @@ def million_to_crore(s: str) -> Decimal | None:
     return None if v is None else v / MILLION_TO_CRORE
 
 
+def loosen(label_regex: str) -> str:
+    """OCR drops spaces in bold text and the ₹ glyph: make both optional in a LABEL pattern (never numbers)."""
+    s = label_regex.replace(r"\s+", " ").replace("₹", "₹?")
+    return re.sub(r" +", r"\\s*", s)
+
+
 def _search(doc: Document, src: Source) -> Candidate | None:
     rx = re.compile(src.pattern, re.I | re.S)
+    rx_ocr = re.compile(src.ocr_pattern, re.I | re.S) if src.ocr_pattern else None
     lo, hi = src.pages or (1, doc.page_count)
     for page in doc.pages[lo - 1: hi]:
         text = norm(page.text)
-        m = rx.search(text)
+        use = rx_ocr if (rx_ocr is not None and page.ocr_conf is not None) else rx
+        m = use.search(text)
         if not m:
             continue
         raw = m.group(src.group)
@@ -140,10 +149,11 @@ def row_specs(fid: str, label: str, row_regex: str, title_regex: str, unit: str 
     specs = []
     for i, period in enumerate(PERIODS):
         pat = title_regex + r".*?" + row_regex + r"\s+" + ROW4
+        ocr_pat = loosen(title_regex) + r".*?" + loosen(row_regex) + r"\s+" + ROW4
         specs.append(FieldSpec(
             field_id=f"{fid}_{period.split()[0].lower()}", label=f"{label} {period}",
             section="Financials", unit=unit, period=period, critical=critical and i == 1,
-            sources=[Source("RHP", pat, group=i + 1, convert=convert)],
+            sources=[Source("RHP", pat, group=i + 1, convert=convert, ocr_pattern=ocr_pat)],
         ))
     return specs
 
