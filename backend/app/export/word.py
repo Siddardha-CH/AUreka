@@ -41,7 +41,10 @@ def indian(n) -> str:
 def name_case(s: str) -> str:
     """'CECILIA D’SOUZA AND ANKIT KUMAR' -> 'Cecilia D’Souza and Ankit Kumar'."""
     import re
-    out = " ".join(w if w.lower() == "and" and (w := w.lower()) else w[:1].upper() + w[1:].lower() for w in s.split())
+    words = []
+    for w in s.split():
+        words.append("and" if w.lower() == "and" else w[:1].upper() + w[1:].lower())
+    out = " ".join(words)
     return re.sub(r"([’'])([a-z])", lambda m: m.group(1) + m.group(2).upper(), out)
 
 
