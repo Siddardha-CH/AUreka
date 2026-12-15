@@ -11,6 +11,8 @@ export function Compliance({ c, live, reviewer, refresh }: { c: Case; live: bool
   return (
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="space-y-3">
+        {!live && <div className="rounded-xl border border-saffron/40 bg-saffron/10 px-4 py-3 text-sm"><b>Demo mode:</b> the restricted policy extract and internal limits are not loaded,
+          so thresholds come from the rule source only. In live mode a check whose threshold is not located in the policy moves to manual review.</div>}
         {c.compliance.map((t) => <TestCard key={t.test_id} t={t} c={c} live={live} reviewer={reviewer} refresh={refresh}
           open={open === t.test_id} toggle={() => setOpen(open === t.test_id ? null : t.test_id)} />)}
       </div>
@@ -54,6 +56,7 @@ function TestCard({ t, c, live, reviewer, refresh, open, toggle }: { t: Test; c:
           <p className="text-ink/80">{t.explanation}</p>
           <div className="flex items-center gap-2 text-xs"><FileSearch size={14} className="text-muted" /><span className="text-muted">Policy reference:</span><span className="font-medium">{t.policy_ref}</span>
             {ev?.ocr_conf != null && <Badge tone="violet">OCR {Math.round(ev.ocr_conf * 100)}%</Badge>}</div>
+          {t.basis && <div className="text-xs"><span className="text-muted">Where this rule comes from:</span> <span className="font-medium">{t.basis}</span>{t.basis_type && <span className="text-muted"> · {t.basis_type}</span>}</div>}
           {t.limit_inputs?.sources && (
             <div className="rounded-lg bg-white p-2 text-xs">
               {Object.entries(t.limit_inputs.sources).map(([k, s]) => <div key={k}><b>{k}</b>: {s}</div>)}
@@ -97,7 +100,7 @@ function WhatIf({ c, live, reviewer, refresh }: { c: Case; live: boolean; review
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         <Mini label="Expected allotment" value={fmt(String(allot), "INR_CR")} warn={allot > 50} />
         <Mini label="Shares (whole lots)" value={shares.toLocaleString("en-IN")} />
-        <Mini label="Holding" value={`${holding.toFixed(2)}%`} warn={holding > 1} />
+        <Mini label="Holding" value={`${holding.toFixed(2)}%`} warn={holding >= 1} />
       </div>
       <p className="mt-2 text-[11px] text-muted">Preview uses the same formulas as the engine. Apply to recompute every check on the server and log it in the audit trail.</p>
       {err && <div className="mt-1 text-xs text-coral">{err}</div>}

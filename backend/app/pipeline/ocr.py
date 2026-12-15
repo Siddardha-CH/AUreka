@@ -68,8 +68,11 @@ def ocr_page(doc: Document, page_number: int, cache_root: Path = CACHE_ROOT) -> 
                              bbox=[round(min(xs) * scale, 1), round(min(ys) * scale, 1),
                                    round(max(xs) * scale, 1), round(max(ys) * scale, 1)]))
     lines = reading_order(lines)
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(json.dumps([asdict(l) for l in lines], ensure_ascii=False), encoding="utf-8")
+    try:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps([asdict(l) for l in lines], ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass    # read-only data mount (Docker): the cache is an optimisation, never a requirement
     return lines
 
 

@@ -240,8 +240,10 @@ def build_ic_note(case: dict, note_date: date | None = None) -> bytes:
     ])
 
     _h(doc, "Investment Policy guidelines and limits")
-    _table(doc, ["Particulars", "Policy guideline", "Actual", "Status"],
-           [(t["rule"], t["threshold"], t["actual"], t["status"]) for t in case["compliance"]], status_col=3)
+    _table(doc, ["Particulars", "Policy guideline", "Actual", "Status", "Source"],
+           [(t["rule"], t["threshold"], t["actual"], t["status"],
+             f"Rule: {t.get('basis') or 'not stated'}. Evidence: {t['policy_ref']}") for t in case["compliance"]],
+           widths=[3.2, 3, 3.4, 2.4, 4.2], status_col=3)
     fails = [t["rule"] for t in case["compliance"] if t["status"] == "FAIL"]
     pending = [t["rule"] for t in case["compliance"] if t["status"] == "MANUAL_REVIEW"]
     p = doc.add_paragraph()

@@ -49,6 +49,8 @@ Auditable IPO Note & Policy Compliance Workbench for AU Bank DCM (AUreka 2026, U
 | Wrong units | Unit must be detected in the table header (₹ million → ₹ crore); unexpected unit → field missing, never guessed |
 | Rounding drift | Values unrounded end to end; rounding at display only |
 | Uncertain policy input | Threshold not located in the policy extract, or missing limit input → `MANUAL_REVIEW`; prior-note inputs → `CONDITIONAL` |
+| Personal data | Home addresses, birth details and personal ID numbers are removed from RHP text before extraction, AI drafting or export |
+| Wrong policy section | SME criteria are never evidence for a mainboard issue; a rule whose threshold is not located blocks and points to the related passage |
 | AI hallucination | AI never produces numbers used in calculations; narrative sentences must cite a provided page and every number must appear on it |
 | Confidential data leakage | RESTRICTED/CONFIDENTIAL files are read only on the local machine; their text, figures and policy locations are git-ignored (`data/`) and never sent to a model; the public mock is built from PUBLIC documents only and leak-checked |
 | Tampering / version doubt | SHA-256 of every source in the case, the Excel Sources sheet, the Word annexure and the IC Pack manifest |

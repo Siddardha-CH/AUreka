@@ -228,14 +228,14 @@ def build_working(case: dict) -> bytes:
     # ------------------------------------------------------------------ Compliance
     cs = wb.create_sheet("Compliance")
     _title(cs, "Investment Policy & limit checks", "Statuses: PASS / FAIL / CONDITIONAL / MANUAL_REVIEW. Missing inputs block a conclusion.")
-    _header(cs, 4, ["Rule", "Threshold", "Actual", "Status", "Explanation", "Policy reference", "Review"])
+    _header(cs, 4, ["Rule", "Threshold", "Actual", "Status", "Explanation", "Policy reference", "Rule source", "Review"])
     for i, t in enumerate(case["compliance"], 5):
-        for j, v in enumerate([t["rule"], t["threshold"], t["actual"], t["status"], t["explanation"], t["policy_ref"], t["review"]], 1):
+        for j, v in enumerate([t["rule"], t["threshold"], t["actual"], t["status"], t["explanation"], t["policy_ref"], t.get("basis"), t["review"]], 1):
             c = cs.cell(row=i, column=j, value=v)
             c.alignment = Alignment(wrap_text=True, vertical="top")
         cs.cell(row=i, column=4).fill = PatternFill("solid", fgColor=STATUS_FILL.get(t["status"], "FFFFFF"))
         cs.cell(row=i, column=4).font = Font(bold=True)
-    _widths(cs, [36, 30, 28, 16, 50, 34, 10])
+    _widths(cs, [36, 30, 28, 16, 50, 34, 34, 10])
 
     # ------------------------------------------------------------------ Exceptions
     es = wb.create_sheet("Exceptions")

@@ -36,8 +36,11 @@ export function Lab({ ev, live }: { ev: Evaluation | null; live: boolean }) {
           <div className="text-2xl font-bold">{passed}/{rows.length} adversarial scenarios handled</div>
           <div className="text-sm text-white/70">The data document's adversarial cases, run as live mutations of the real Tonbo documents. Files on disk are never changed.</div>
         </div>
-        <Btn tone="saffron" onClick={run} disabled={busy || !live} title={live ? "" : "needs the local data package"}><Play size={14} />{busy ? "Attacking…" : "Run live"}</Btn>
+        <Btn tone="saffron" onClick={run} disabled={busy || !live} title={live ? "" : "Put the UC2 package in data/uc2 and restart the API"}><Play size={14} />{busy ? "Attacking…" : "Run live"}</Btn>
       </div>
+      {!live && <div className="rounded-xl border border-saffron/40 bg-saffron/10 px-4 py-3 text-sm">
+        <b>Demo mode: showing the last recorded run.</b> "Run live" attacks the real documents, which are not in the public repo. To enable it, unzip the UC2 package
+        into <code>data/uc2</code> and restart the API. The badge in the header then reads "live pipeline".</div>}
       {err && <div className="text-sm text-coral">{err}</div>}
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {rows.map((r) => (

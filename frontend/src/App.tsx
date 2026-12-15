@@ -67,8 +67,23 @@ export default function App() {
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
     const arg = view === "calc" ? focus : view === "evidence" && field ? field.field_id : "";
-    history.replaceState(null, "", `#/${view}${arg ? "/" + encodeURIComponent(arg) : ""}`);
+    const next = `#/${view}${arg ? "/" + encodeURIComponent(arg) : ""}`;
+    if (location.hash === next) return;
+    const sameView = !location.hash || location.hash.replace(/^#\/?/, "").split("/")[0] === view;
+    history[sameView ? "replaceState" : "pushState"](null, "", next);   // a new view is a Back step, a new selection is not
   }, [view, focus, field]);
+  useEffect(() => {
+    const onHash = () => {                              // Back/Forward and pasted links
+      const [v, a] = location.hash.replace(/^#\/?/, "").split("/");
+      if (!NAV.some((n) => n.id === v)) return;
+      const arg = a ? decodeURIComponent(a) : "";
+      if (v === "calc" && arg) setFocus(arg);
+      setField(v === "evidence" && arg ? c?.fields.find((x) => x.field_id === arg) ?? null : null);
+      setView(v);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [c]);
 
   const go = (v: string) => {
     if (v.startsWith("lineage:")) { setFocus(v.slice(8)); setView("calc"); } else setView(v);
@@ -138,7 +153,7 @@ export default function App() {
           </div>
         </header>
 
-        {warn && <div className="border-b border-saffron/40 bg-saffron/10 px-6 py-1.5 text-xs text-amber-800">Serving demo data: {warn}</div>}
+        {warn && <div className="border-b border-saffron/40 bg-saffron/10 px-6 py-1.5 text-xs text-amber-800">{live ? "Attention" : "Serving demo data"}: {warn}</div>}
         <div className="flex min-h-0 flex-1">
           <main className="scroll-thin min-w-0 flex-1 overflow-y-auto p-6">
             {view === "cockpit" && <Cockpit c={c} ev={ev} go={go} />}

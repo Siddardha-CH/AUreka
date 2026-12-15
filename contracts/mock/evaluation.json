@@ -28,22 +28,22 @@
  "traceability": {
   "fields_with_page_citation": 100.0,
   "metrics_with_formula_and_resolvable_inputs": 100.0,
-  "policy_checks_with_located_evidence": "4/10",
+  "policy_checks_with_located_evidence": "5/12",
   "policy_evidence": {
-   "LOCATED": 4,
-   "AMBIGUOUS": 3,
+   "LOCATED": 5,
+   "AMBIGUOUS": 4,
    "NOT_FOUND": 3
   }
  },
  "policy": {
-  "checks": 10,
+  "checks": 12,
   "concluded": 7,
-  "blocked_for_review": 3,
+  "blocked_for_review": 5,
   "by_status": {
    "PASS": 4,
    "FAIL": 0,
    "CONDITIONAL": 3,
-   "MANUAL_REVIEW": 3
+   "MANUAL_REVIEW": 5
   }
  },
  "completeness": {
@@ -53,13 +53,52 @@
  },
  "productivity": {
   "timings_s": {
-   "ingest (8 PDFs, 609 pages)": 1.13,
-   "extract + calculate + policy + reconcile + summary": 0.41,
-   "generate Excel + Word": 0.2
+   "ingest (8 PDFs, 609 pages)": 3.48,
+   "extract + calculate + policy + reconcile + summary": 1.33,
+   "generate Excel + Word": 0.7
   },
-  "end_to_end_s": 1.75,
-  "manual_baseline_assumption": "4–6 analyst hours per IPO note (assumption; to be confirmed with DCM)",
-  "time_reduction_vs_4h": ">99.9%"
+  "end_to_end_s": 5.51,
+  "baseline_hours": [
+   4,
+   6
+  ],
+  "baseline_status": "assumption, pending validation by a DCM analyst",
+  "target_reduction_pct": 60,
+  "max_assisted_minutes": [
+   96,
+   144
+  ],
+  "assisted_status": "not yet timed: needs one analyst-run review"
+ },
+ "usability": {
+  "passed": 6,
+  "total": 6,
+  "checks": [
+   {
+    "name": "correct a value and recalculate",
+    "passed": true
+   },
+   {
+    "name": "reason required for a correction",
+    "passed": true
+   },
+   {
+    "name": "approve",
+    "passed": true
+   },
+   {
+    "name": "reject",
+    "passed": true
+   },
+   {
+    "name": "regenerate the IC note",
+    "passed": true
+   },
+   {
+    "name": "inspect history with before/after, user, reason, time",
+    "passed": true
+   }
+  ]
  },
  "robustness": {
   "passed": 12,
@@ -119,6 +158,6 @@
   "char_similarity": "0.950–0.974",
   "numbers": "104/104"
  },
- "exceptions_raised": 13,
+ "exceptions_raised": 14,
  "reference_defects_found": 4
 }

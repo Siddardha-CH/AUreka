@@ -25,7 +25,8 @@ def _show(v: Decimal | None, unit: str) -> str:
 def _rec(rule, actual, status, explanation, inputs):
     return {"test_id": f"t_{rule['rule_id']}", "rule": rule["rule"], "policy_ref": rule["policy_ref"],
             "threshold": rule["threshold"], "actual": actual, "status": status,
-            "explanation": explanation, "inputs": inputs, "review": "PENDING", "evidence": None}
+            "explanation": explanation, "inputs": inputs, "review": "PENDING", "evidence": None,
+            "basis": rule.get("basis"), "basis_type": rule.get("basis_type")}
 
 
 def evidence_status(m: dict | None) -> str:
@@ -39,6 +40,10 @@ def _apply_evidence(rec: dict, m: dict | None, doc_id: str | None) -> dict:
     st = evidence_status(m)
     if st == "NOT_FOUND":
         rec["policy_ref"] = "Not located in the policy extract"
+        rel = (m or {}).get("related")
+        if rel:
+            rec["policy_ref"] += (f"; related wording on p.{rel['page']}, line {rel['line']}"
+                                  + (" (passage mentions SME issues: reviewer to confirm it applies)" if rel["sme_section"] else ""))
         if rec["status"] in ("PASS", "FAIL", "CONDITIONAL"):
             rec["explanation"] = (f"Computed result would be {rec['status']}, but the threshold was not found in the "
                                   f"policy extract, so the conclusion is blocked. " + rec["explanation"])
@@ -68,6 +73,9 @@ def evaluate(calc: Calc, internal: dict | None, policy_index: dict | None = None
         doc_id = policy_index["document"]["doc_id"]
         for rec in out:
             _apply_evidence(rec, policy_index["matches"].get(rec["test_id"][2:]), doc_id)
+    else:
+        for rec in out:
+            rec["policy_ref"] = "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only"
     return out
 
 
@@ -91,10 +99,35 @@ def _evaluate(calc: Calc, internal: dict | None) -> list[dict]:
                 out.append(_rec(r, "—", "MANUAL_REVIEW", "Input missing: automated conclusion blocked.", [r["metric"]]))
                 continue
             limit = Decimal(r[kind])
-            ok = v >= limit if kind == "min" else v <= limit
+            ok = v >= limit if kind == "min" else (v < limit if r.get("strict") else v <= limit)
             head = (v - limit) if kind == "min" else (limit - v)
             out.append(_rec(r, _show(v, r["unit"]), "PASS" if ok else "FAIL",
                             f"{'Headroom' if ok else 'Breach by'} {_show(abs(head), r['unit'])}.", [r["metric"]]))
+        elif kind == "concentration":
+            # Cumulative rule: this allotment PLUS what the bank already holds in the same industry/group.
+            v, limit = calc.get(r["metric"]), Decimal(r["max"])
+            held = (internal or {}).get("industry_group_held_cr")
+            if v is None:
+                out.append(_rec(r, "—", "MANUAL_REVIEW", "Input missing: automated conclusion blocked.", [r["metric"]]))
+            elif v > limit:
+                out.append(_rec(r, _show(v, r["unit"]), "FAIL", f"This allotment alone breaches the cap by {_show(v - limit, r['unit'])}.", [r["metric"]]))
+            elif held is None:
+                out.append(_rec(r, f"{_show(v, r['unit'])} + existing holdings", "MANUAL_REVIEW",
+                                f"This allotment alone uses {_show(v, r['unit'])}, leaving {_show(limit - v, r['unit'])} for existing holdings in the "
+                                "same industry/group. Existing holdings are not in the data package: Treasury must confirm them.", [r["metric"]]))
+            else:
+                total = v + Decimal(held)
+                ok = total <= limit
+                out.append(_rec(r, _show(total, r["unit"]), "PASS" if ok else "FAIL",
+                                f"Existing {_show(Decimal(held), r['unit'])} + this allotment {_show(v, r['unit'])}. "
+                                f"{'Headroom' if ok else 'Breach by'} {_show(abs(limit - total), r['unit'])}.", [r["metric"]]))
+        elif kind == "stop_loss":
+            sl, price = calc.get(r["metric"]), calc.get("price_band_upper")
+            if sl is None or price is None:
+                out.append(_rec(r, "—", "MANUAL_REVIEW", "Input missing: automated conclusion blocked.", [r["metric"]]))
+            else:
+                out.append(_rec(r, f"₹{fmt(sl)} per share; exit level ₹{fmt(price - sl)}", "PASS",
+                                "Stop-loss level is set for an acquisition at the upper band. It is a monitoring control after allotment.", [r["metric"]]))
         elif kind == "manual":
             out.append(_rec(r, "Not verified", "MANUAL_REVIEW", r["reason"], []))
         elif kind == "limit":

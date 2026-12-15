@@ -33,6 +33,7 @@ class RuleMatch:
     conf: float | None
     candidates: list[str] = field(default_factory=list)   # other pages with near-equal evidence
     lines: list[int] = field(default_factory=list)        # matched OCR line range on that page (1-based)
+    related: dict | None = None      # same topic but NOT evidence (threshold absent, or the SME section): a reading hint
 
 
 def build_clauses(pages: dict[int, list[tuple[str, float]]]) -> list[Clause]:
@@ -92,16 +93,43 @@ def _nearest_heading(pages, pno: int, line_idx: int) -> str | None:
     return None
 
 
-def match_rule_windows(rule: dict, pages: dict[int, list[tuple[str, float]]]) -> RuleMatch:
+SME = re.compile(r"\bSME\b", re.I)
+
+
+def _related(rule: dict, pages, sme_from: dict[int, int]) -> dict | None:
+    """First line on the rule's main topic, so a reviewer knows where to look when there is no evidence."""
+    kw = (rule.get("match") or {}).get("keywords") or []
+    if not kw:
+        return None
+    topic = re.compile(kw[0], re.I)
+    for pno in sorted(pages):
+        for i, (t, _) in enumerate(pages[pno]):
+            if topic.search(t):
+                return {"page": pno, "line": i + 1, "sme_section": i >= sme_from.get(pno, 10 ** 6)}
+    return None
+
+
+def match_rule_windows(rule: dict, pages: dict[int, list[tuple[str, float]]], sme_issue: bool = False) -> RuleMatch:
     spec = rule.get("match") or {}
     kws = [re.compile(k, re.I) for k in spec.get("keywords", [])]
     thr = re.compile(spec["threshold"], re.I) if spec.get("threshold") else None
-    scored = []
+    exclude = re.compile(spec["exclude"], re.I) if spec.get("exclude") else None
+    require = re.compile(spec["require"], re.I) if spec.get("require") else None
+    # The extract has separate SME criteria. They are not evidence for a mainboard issue.
+    sme_from = {} if sme_issue else {p: next((i for i, (t, _) in enumerate(ls) if SME.search(t)), 10 ** 6)
+                                     for p, ls in pages.items()}
+    scored, sme_hit = [], None
     for pno in sorted(pages):
         lines = pages[pno]
         for i in range(max(1, len(lines) - WINDOW + 1)):
             win = lines[i:i + WINDOW]
             text = " ".join(t for t, _ in win)
+            if (exclude and exclude.search(text)) or (require and not require.search(text)):
+                continue
+            if i + WINDOW > sme_from.get(pno, 10 ** 6):
+                if not sme_hit and thr and thr.search(text) and any(k.search(text) for k in kws):
+                    sme_hit = {"page": pno, "line": i + 1, "sme_section": True}
+                continue
             kw = sum(1 for k in kws if k.search(text))
             has_thr = bool(thr and thr.search(text))
             # A window only counts as evidence if the threshold itself is in it.
@@ -110,7 +138,9 @@ def match_rule_windows(rule: dict, pages: dict[int, list[tuple[str, float]]]) ->
                 scored.append((score, pno, i, has_thr, sum(c for _, c in win) / len(win)))
     scored.sort(key=lambda x: (-x[0], x[1], x[2]))
     if not scored or scored[0][0] < 4:      # threshold + at least one keyword
-        return RuleMatch(rule["rule_id"], None, None, scored[0][0] if scored else 0, False, None)
+        m = RuleMatch(rule["rule_id"], None, None, scored[0][0] if scored else 0, False, None)
+        m.related = sme_hit or _related(rule, pages, sme_from)
+        return m
     score, pno, i, has_thr, conf = scored[0]
     others = sorted({f"p.{x[1]}" for x in scored[1:] if x[0] >= score - 1 and x[1] != pno})[:3]
     m = RuleMatch(rule["rule_id"], _nearest_heading(pages, pno, i), pno, score, has_thr, round(conf, 3), others)

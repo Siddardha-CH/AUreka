@@ -1,5 +1,5 @@
 {
-  "_note": "Thresholds as published in the UC2 problem statement. Clause references must be confirmed against the local (scanned) policy extract; internal limit amounts are loaded at runtime from data/internal_inputs.json, never committed.",
+  "_note": "Thresholds and where each comes from ('basis'). Page evidence is located at runtime in the local, scanned policy extract. Internal limit amounts are loaded from data/internal_inputs.json, never committed.",
   "policy_version": "UC2 problem statement, Oct 2026",
   "rules": [
     {
@@ -21,7 +21,9 @@
           "credit"
         ],
         "threshold": "BBB\\s*[-–]|BBB\\s*minus"
-      }
+      },
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion"
     },
     {
       "rule_id": "mcap",
@@ -39,7 +41,9 @@
           "capitali[sz]ation"
         ],
         "threshold": "2,?000"
-      }
+      },
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion"
     },
     {
       "rule_id": "profitability",
@@ -56,12 +60,14 @@
           "track\\s*record",
           "years?"
         ],
-        "threshold": "\\b(?:3|three|2|two)\\s*(?:\\(\\w+\\)\\s*)?(?:consecutive\\s*)?(?:financial\\s*)?years?"
-      }
+        "threshold": "(?<![\\d.])(?:3|three|2|two)\\W*(?:\\(\\w+\\)\\W*)?(?:(?:consecutive|preceding|immediately|financial|fiscal|completed)\\W*)*years?"
+      },
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion"
     },
     {
       "rule_id": "free_float",
-      "rule": "Free float of equity shares",
+      "rule": "Free float (shares offered, post-issue)",
       "threshold": "≥ 10% of post-issue capital",
       "kind": "min",
       "metric": "free_float_offer",
@@ -74,12 +80,74 @@
           "public\\s*share",
           "float"
         ],
-        "threshold": "\\b10\\s*(?:%|per\\s*cent|percent|o/o)"
-      }
+        "threshold": "(?<![\\d.,])10(?:\\.0+)?\\s*(?:%|per\\s*cent|percent|o/o)"
+      },
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance); also Bank's sample IC note, 'Investment Policy guidelines' table",
+      "basis_type": "Internal policy criterion (not the SCRR Rule 19(2)(b) public-offer rule)"
+    },
+    {
+      "rule_id": "max_holding",
+      "rule": "Maximum holding of equity shares",
+      "threshold": "< 1% of post-issue capital",
+      "kind": "max",
+      "metric": "expected_holding_pct",
+      "max": "1",
+      "unit": "PCT",
+      "policy_ref": "Investment Policy – limits (verify clause/page)",
+      "match": {
+        "keywords": [
+          "holding",
+          "post[\\s-]*issue",
+          "paid[\\s-]*up|capital"
+        ],
+        "threshold": "(?<![\\d.,])1(?:\\.0+)?\\s*(?:%|per\\s*cent|percent|o/o)"
+      },
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion",
+      "strict": true
+    },
+    {
+      "rule_id": "group_concentration",
+      "rule": "Industry / group allotment concentration",
+      "threshold": "≤ ₹50 Cr",
+      "kind": "concentration",
+      "metric": "expected_allotment_cr",
+      "max": "50",
+      "unit": "INR_CR",
+      "policy_ref": "Investment Policy – limits (verify clause/page)",
+      "match": {
+        "keywords": [
+          "industr|group",
+          "concentrat",
+          "allot"
+        ],
+        "threshold": "(?<![\\d.,])50(?:\\.0+)?\\s*(?:/-)?\\s*(?:crore|crs?\\b)"
+      },
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion, cumulative across the industry/group"
+    },
+    {
+      "rule_id": "stop_loss",
+      "rule": "Stop-loss from acquisition price",
+      "threshold": "5% below acquisition price",
+      "kind": "stop_loss",
+      "metric": "stop_loss_per_share",
+      "unit": "INR",
+      "policy_ref": "Investment Policy – monitoring (verify clause/page)",
+      "match": {
+        "keywords": [
+          "stop[\\s-]*loss",
+          "acqui|cost|price|purchase"
+        ],
+        "threshold": "(?<![\\d.,])5(?:\\.0+)?\\s*(?:%|per\\s*cent|percent|o/o)",
+        "require": "stop[\\s-]*loss"
+      },
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy control, applies after allotment"
     },
     {
       "rule_id": "max_allotment",
-      "rule": "Maximum allotment amount",
+      "rule": "Maximum allotment in this issue",
       "threshold": "≤ ₹50 Cr",
       "kind": "max",
       "metric": "expected_allotment_cr",
@@ -93,26 +161,11 @@
           "maximum",
           "crore|\\bcr\\b"
         ],
-        "threshold": "\\b50(?:\\.0+)?\\s*(?:/-)?\\s*(?:crore|crs?\\b)"
-      }
-    },
-    {
-      "rule_id": "max_holding",
-      "rule": "Maximum holding of equity shares",
-      "threshold": "≤ 1% of post-issue capital",
-      "kind": "max",
-      "metric": "expected_holding_pct",
-      "max": "1",
-      "unit": "PCT",
-      "policy_ref": "Investment Policy – limits (verify clause/page)",
-      "match": {
-        "keywords": [
-          "holding",
-          "post[\\s-]*issue",
-          "paid[\\s-]*up|capital"
-        ],
-        "threshold": "\\b1\\s*(?:%|per\\s*cent|percent|o/o)"
-      }
+        "threshold": "(?<![\\d.,])50(?:\\.0+)?\\s*(?:/-)?\\s*(?:crore|crs?\\b)",
+        "exclude": "industr|group|concentrat"
+      },
+      "basis": "Bank's sample IC note, 'Investment Policy guidelines' table",
+      "basis_type": "Internal per-issue cap; separate from the ₹50 Cr industry/group concentration rule"
     },
     {
       "rule_id": "rbi_defaulter",
@@ -120,14 +173,17 @@
       "threshold": "Must not be listed",
       "kind": "manual",
       "policy_ref": "Investment Policy – eligibility (verify clause/page)",
-      "reason": "No defaulter-list snapshot in the data package; reviewer must confirm.",
+      "reason": "No defaulter-list snapshot is in the data package, so the system cannot conclude. The reviewer must check the current list and confirm.",
       "match": {
         "keywords": [
-          "defaulter",
-          "\\bRBI\\b|Reserve Bank"
+          "default(?:er|ed)",
+          "\\blist",
+          "borrow|\\bRBI\\b|Reserve Bank"
         ],
-        "threshold": "defaulter"
-      }
+        "threshold": "default(?:er|ed)"
+      },
+      "basis": "Bank's sample IC note, 'Investment Policy guidelines' table",
+      "basis_type": "Internal eligibility screen; no RBI direction is cited in the package"
     },
     {
       "rule_id": "cme_limit",
@@ -142,8 +198,10 @@
           "exposure",
           "direct"
         ],
-        "threshold": "\\b20\\s*(?:%|per\\s*cent|percent|o/o)"
-      }
+        "threshold": "(?<![\\d.,])20(?:\\.0+)?\\s*(?:%|per\\s*cent|percent|o/o)"
+      },
+      "basis": "Bank's sample IC note, 'Regulatory Limit' table",
+      "basis_type": "Regulatory limit as stated by the bank"
     },
     {
       "rule_id": "single_scrip",
@@ -158,8 +216,10 @@
           "scrip|issuer|company",
           "net\\s*worth"
         ],
-        "threshold": "\\b10\\s*(?:%|per\\s*cent|percent|o/o)"
-      }
+        "threshold": "(?<![\\d.,])10(?:\\.0+)?\\s*(?:%|per\\s*cent|percent|o/o)"
+      },
+      "basis": "Bank's sample IC note, 'Internal Limits: Mainboard' table",
+      "basis_type": "Internal limit"
     },
     {
       "rule_id": "mainboard_total",
@@ -174,8 +234,10 @@
           "IPO",
           "net\\s*worth"
         ],
-        "threshold": "\\b15\\s*(?:%|per\\s*cent|percent|o/o)"
-      }
+        "threshold": "(?<![\\d.,])15(?:\\.0+)?\\s*(?:%|per\\s*cent|percent|o/o)"
+      },
+      "basis": "Bank's sample IC note, 'Internal Limits: Mainboard' table",
+      "basis_type": "Internal limit"
     }
   ]
 }

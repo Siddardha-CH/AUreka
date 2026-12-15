@@ -9,6 +9,8 @@ REQUIRED_NOTE_SECTIONS = ["Issue details", "Executive summary", "Key financial n
                           "Proposal", "Investment Policy guidelines and limits", "Exceptions", "Recommendation",
                           "Approvals", "Annexure: sources and citations"]
 CORRECT = {"MATCH", "ROUNDING", "TRUNCATION"}
+BASELINE_HOURS = (4, 6)        # ASSUMPTION, not a measurement: manual first draft of one IPO note
+TARGET_REDUCTION = 60          # UC2 acceptance indicator
 
 
 def _pct(a, b):
@@ -16,7 +18,7 @@ def _pct(a, b):
 
 
 def evaluate(case: dict, timings: dict, lab: dict | None = None, ocr_bench: dict | None = None,
-             note_headings: list[str] | None = None) -> dict:
+             note_headings: list[str] | None = None, usability: dict | None = None) -> dict:
     fields, metrics, tests = case["fields"], case["metrics"], case["compliance"]
     field_ids = {f["field_id"] for f in fields}
     recon = (case.get("reconciliation") or {}).get("items", [])
@@ -70,8 +72,12 @@ def evaluate(case: dict, timings: dict, lab: dict | None = None, ocr_bench: dict
                          "rate": _pct(len(sections_present), len(REQUIRED_NOTE_SECTIONS)),
                          "executive_summary_mode": (case.get("executive_summary") or {}).get("mode")},
         "productivity": {"timings_s": {k: round(v, 2) for k, v in timings.items()}, "end_to_end_s": round(total_s, 2),
-                         "manual_baseline_assumption": "4–6 analyst hours per IPO note (assumption; to be confirmed with DCM)",
-                         "time_reduction_vs_4h": ">99.9%" if total_s < 14 else _pct(4 * 3600 - total_s, 4 * 3600)},
+                         "baseline_hours": list(BASELINE_HOURS), "baseline_status": "assumption, pending validation by a DCM analyst",
+                         "target_reduction_pct": TARGET_REDUCTION,
+                         # Human time still needed is what decides productivity: verify values, resolve exceptions, write, approve.
+                         "max_assisted_minutes": [int(h * 60 * (100 - TARGET_REDUCTION) / 100) for h in BASELINE_HOURS],
+                         "assisted_status": "not yet timed: needs one analyst-run review"},
+        "usability": usability,
         "robustness": None if not lab else {"passed": lab["passed"], "total": lab["total"],
                                             "scenarios": [{"id": r["id"], "passed": r["passed"]} for r in lab["results"]]},
         "ocr": ocr_bench,
@@ -96,8 +102,11 @@ def to_markdown(ev: dict, generated: str) -> str:
         f"policy evidence: {t['policy_evidence']['LOCATED']} located, {t['policy_evidence']['AMBIGUOUS']} ambiguous, {t['policy_evidence']['NOT_FOUND']} not in extract | 100% |",
         f"| Policy compliance (15%) | {p['concluded']}/{p['checks']} checks concluded, {p['blocked_for_review']} blocked for reviewer by design; {p['by_status']} | rule-correct |",
         f"| Output completeness (10%) | IC note sections {c['note_sections']} ({c['rate']}%); summary mode: {c['executive_summary_mode']} | ≥90% |",
-        f"| Productivity (10%) | machine time end to end {pr['end_to_end_s']} s vs {pr['manual_baseline_assumption']} → {pr['time_reduction_vs_4h']} time reduction (reviewer validation time not included) | ≥60% |",
-        f"| Usability & auditability (10%) | evidence viewer, lineage, what-if, audit trail of every action, SHA-256 per source | — |",
+        f"| Productivity (10%) | Machine time, measured: {pr['end_to_end_s']} s. Human-assisted time (verify, resolve exceptions, write, approve): {pr['assisted_status']}. "
+        f"Manual baseline {pr['baseline_hours'][0]}–{pr['baseline_hours'][1]} h is an {pr['baseline_status']}. The target is met if the assisted review takes at most "
+        f"{pr['max_assisted_minutes'][0]}–{pr['max_assisted_minutes'][1]} minutes | ≥60% reduction |",
+        f"| Usability & auditability (10%) | " + (f"{ev['usability']['passed']}/{ev['usability']['total']} reviewer actions verified through the API: "
+        + ", ".join(x["name"] for x in ev["usability"]["checks"]) if ev.get("usability") else "not run") + " | correct, approve, regenerate, inspect history |",
         "",
     ]
     if ev.get("robustness"):
@@ -113,8 +122,8 @@ def to_markdown(ev: dict, generated: str) -> str:
              "## Known limitations", "",
              "- One development case (Tonbo). Accuracy is measured against the bank's sample working/note, which itself "
              "contains defects; truncation differences are counted as agreement at the reference's precision.",
-             "- Three policy thresholds (free float, ₹50 Cr maximum allotment, RBI defaulter list) are not present in the "
-             "supplied policy extract; those checks are blocked for reviewer confirmation.",
+             "- Checks in MANUAL_REVIEW lack either a located policy threshold or an input (existing industry/group holdings, "
+             "a defaulter-list snapshot). They are blocked for a reviewer, never passed by default.",
              "- The CME slide is redacted: limit bases and current exposure come from the prior note (rank 6) and are "
              "marked CONDITIONAL until Treasury confirms.",
              "- Manual baseline time is an assumption until timed with the DCM team.",

@@ -15,7 +15,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "ff254e0d59e395055f6c7452934770ed99361447e5c5dad5409d63554f7e2142",
-      "ingested_at": "2026-12-14T20:25:45.494672+00:00",
+      "ingested_at": "2026-12-15T10:28:39.646845+00:00",
       "version": "v1"
     },
     {
@@ -28,7 +28,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "5c694c5458856c8be5fbee515f3884ada683a6ebfd198d8ca4ab6bb9079d5140",
-      "ingested_at": "2026-12-14T20:25:45.527940+00:00",
+      "ingested_at": "2026-12-15T10:28:39.679834+00:00",
       "version": "v1"
     },
     {
@@ -41,7 +41,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "57ce4638d8d3215b914e927f715c849280063d582df6fdff5040150c85af1c87",
-      "ingested_at": "2026-12-14T20:25:45.543471+00:00",
+      "ingested_at": "2026-12-15T10:28:39.696390+00:00",
       "version": "v1"
     },
     {
@@ -54,7 +54,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "03092f7020b23b55b243e20cb0fb9aa3f4808f470fb242f29493f36f52b6c60a",
-      "ingested_at": "2026-12-14T20:25:45.552111+00:00",
+      "ingested_at": "2026-12-15T10:28:39.705912+00:00",
       "version": "v1"
     },
     {
@@ -67,7 +67,7 @@
       "ocr": false,
       "scanned_pages": [],
       "sha256": "0e7e08568f714329e307ed00a66b6937444ab4d27a01d65b14dc7d19e9a63d71",
-      "ingested_at": "2026-12-14T20:25:45.574284+00:00",
+      "ingested_at": "2026-12-15T10:28:39.734947+00:00",
       "version": "v1"
     },
     {
@@ -87,7 +87,7 @@
         6
       ],
       "sha256": "87d5604293af255836da543dd16e5547f350af99fbbaa07301f58689488e3486",
-      "ingested_at": "2026-12-14T20:25:45.585408+00:00",
+      "ingested_at": "2026-12-15T10:28:39.747836+00:00",
       "version": "v1"
     },
     {
@@ -104,13 +104,13 @@
         448
       ],
       "sha256": "85e1fde8bb467bb48ef2ef63f771bee0992ab0f916e91a63c911a036ec6533bf",
-      "ingested_at": "2026-12-14T20:25:45.600858+00:00",
+      "ingested_at": "2026-12-15T10:28:39.766920+00:00",
       "version": "v1"
     }
   ],
   "overall_status": "MANUAL_REVIEW",
   "open_exceptions": 3,
-  "updated_at": "2026-12-14T20:25:46.955872+00:00",
+  "updated_at": "2026-12-15T10:28:41.228647+00:00",
   "proposal": {
     "application_cr": "595",
     "oversubscription": "25",
@@ -1857,7 +1857,7 @@
     {
       "test_id": "t_rating",
       "rule": "Issuer long-term rating",
-      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "BBB- or better, Stable outlook",
       "actual": "Crisil BBB+/Stable",
       "status": "PASS",
@@ -1866,12 +1866,14 @@
         "credit_rating"
       ],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion"
     },
     {
       "test_id": "t_mcap",
       "rule": "Post-issue market capitalisation",
-      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "≥ ₹2,000 Cr",
       "actual": "₹4,009.75 Cr",
       "status": "PASS",
@@ -1880,12 +1882,14 @@
         "mcap_upper"
       ],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion"
     },
     {
       "test_id": "t_profitability",
       "rule": "Profitability track record",
-      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "PAT > 0 in last 3 FY (tech-led: 2 FY)",
       "actual": "3",
       "status": "PASS",
@@ -1894,12 +1898,14 @@
         "profitable_years"
       ],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion"
     },
     {
       "test_id": "t_free_float",
-      "rule": "Free float of equity shares",
-      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "rule": "Free float (shares offered, post-issue)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "≥ 10% of post-issue capital",
       "actual": "21.25%",
       "status": "PASS",
@@ -1908,12 +1914,62 @@
         "free_float_offer"
       ],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance); also Bank's sample IC note, 'Investment Policy guidelines' table",
+      "basis_type": "Internal policy criterion (not the SCRR Rule 19(2)(b) public-offer rule)"
+    },
+    {
+      "test_id": "t_max_holding",
+      "rule": "Maximum holding of equity shares",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
+      "threshold": "< 1% of post-issue capital",
+      "actual": "0.59%",
+      "status": "PASS",
+      "explanation": "Headroom 0.41%.",
+      "inputs": [
+        "expected_holding_pct"
+      ],
+      "review": "PENDING",
+      "evidence": null,
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion"
+    },
+    {
+      "test_id": "t_group_concentration",
+      "rule": "Industry / group allotment concentration",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
+      "threshold": "≤ ₹50 Cr",
+      "actual": "₹23.80 Cr + existing holdings",
+      "status": "MANUAL_REVIEW",
+      "explanation": "This allotment alone uses ₹23.80 Cr, leaving ₹26.20 Cr for existing holdings in the same industry/group. Existing holdings are not in the data package: Treasury must confirm them.",
+      "inputs": [
+        "expected_allotment_cr"
+      ],
+      "review": "PENDING",
+      "evidence": null,
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy criterion, cumulative across the industry/group"
+    },
+    {
+      "test_id": "t_stop_loss",
+      "rule": "Stop-loss from acquisition price",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
+      "threshold": "5% below acquisition price",
+      "actual": "₹35.00 per share; exit level ₹665.00",
+      "status": "PASS",
+      "explanation": "Stop-loss level is set for an acquisition at the upper band. It is a monitoring control after allotment.",
+      "inputs": [
+        "stop_loss_per_share"
+      ],
+      "review": "PENDING",
+      "evidence": null,
+      "basis": "UC2 Problem Statement §7, stage 5 (Compliance)",
+      "basis_type": "Internal policy control, applies after allotment"
     },
     {
       "test_id": "t_max_allotment",
-      "rule": "Maximum allotment amount",
-      "policy_ref": "Investment Policy – limits (verify clause/page)",
+      "rule": "Maximum allotment in this issue",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "≤ ₹50 Cr",
       "actual": "₹23.80 Cr",
       "status": "PASS",
@@ -1922,69 +1978,65 @@
         "expected_allotment_cr"
       ],
       "review": "PENDING",
-      "evidence": null
-    },
-    {
-      "test_id": "t_max_holding",
-      "rule": "Maximum holding of equity shares",
-      "policy_ref": "Investment Policy – limits (verify clause/page)",
-      "threshold": "≤ 1% of post-issue capital",
-      "actual": "0.59%",
-      "status": "PASS",
-      "explanation": "Headroom 0.41%.",
-      "inputs": [
-        "expected_holding_pct"
-      ],
-      "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "Bank's sample IC note, 'Investment Policy guidelines' table",
+      "basis_type": "Internal per-issue cap; separate from the ₹50 Cr industry/group concentration rule"
     },
     {
       "test_id": "t_rbi_defaulter",
       "rule": "Not on RBI defaulter list",
-      "policy_ref": "Investment Policy – eligibility (verify clause/page)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "Must not be listed",
       "actual": "Not verified",
       "status": "MANUAL_REVIEW",
-      "explanation": "No defaulter-list snapshot in the data package; reviewer must confirm.",
+      "explanation": "No defaulter-list snapshot is in the data package, so the system cannot conclude. The reviewer must check the current list and confirm.",
       "inputs": [],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "Bank's sample IC note, 'Investment Policy guidelines' table",
+      "basis_type": "Internal eligibility screen; no RBI direction is cited in the package"
     },
     {
       "test_id": "t_cme_limit",
       "rule": "Direct capital market exposure (regulatory)",
-      "policy_ref": "Regulatory limit (verify)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "≤ 20% of paid-up capital & reserves",
       "actual": "—",
       "status": "MANUAL_REVIEW",
       "explanation": "Needs internal limit and current exposure (local CME input). Conclusion blocked.",
       "inputs": [],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "Bank's sample IC note, 'Regulatory Limit' table",
+      "basis_type": "Regulatory limit as stated by the bank"
     },
     {
       "test_id": "t_single_scrip",
       "rule": "Single scrip exposure (internal)",
-      "policy_ref": "Internal limit (verify clause/page)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "≤ 10% of net worth",
       "actual": "—",
       "status": "MANUAL_REVIEW",
       "explanation": "Needs internal limit and current exposure (local CME input). Conclusion blocked.",
       "inputs": [],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "Bank's sample IC note, 'Internal Limits: Mainboard' table",
+      "basis_type": "Internal limit"
     },
     {
       "test_id": "t_mainboard_total",
       "rule": "Total mainboard IPO exposure (internal)",
-      "policy_ref": "Internal limit (verify clause/page)",
+      "policy_ref": "Policy extract not loaded (restricted, never in the demo): threshold taken from the rule source only",
       "threshold": "≤ 15% of net worth",
       "actual": "—",
       "status": "MANUAL_REVIEW",
       "explanation": "Needs internal limit and current exposure (local CME input). Conclusion blocked.",
       "inputs": [],
       "review": "PENDING",
-      "evidence": null
+      "evidence": null,
+      "basis": "Bank's sample IC note, 'Internal Limits: Mainboard' table",
+      "basis_type": "Internal limit"
     }
   ],
   "exceptions": [
@@ -2100,7 +2152,7 @@
   "audit": [
     {
       "event_id": "s1",
-      "ts": "2026-12-14T20:25:45.493152+00:00",
+      "ts": "2026-12-15T10:28:39.643573+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "anchor_intimation_letter",
@@ -2108,7 +2160,7 @@
     },
     {
       "event_id": "s2",
-      "ts": "2026-12-14T20:25:45.493152+00:00",
+      "ts": "2026-12-15T10:28:39.643573+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "issue_information_nse_india",
@@ -2116,7 +2168,7 @@
     },
     {
       "event_id": "s3",
-      "ts": "2026-12-14T20:25:45.493152+00:00",
+      "ts": "2026-12-15T10:28:39.643573+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "postanchor_parameters_tonbo",
@@ -2124,7 +2176,7 @@
     },
     {
       "event_id": "s4",
-      "ts": "2026-12-14T20:25:45.493152+00:00",
+      "ts": "2026-12-15T10:28:39.643573+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "rating_rationale",
@@ -2132,7 +2184,7 @@
     },
     {
       "event_id": "s5",
-      "ts": "2026-12-14T20:25:45.493152+00:00",
+      "ts": "2026-12-15T10:28:39.643573+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_fe_12_10_2026",
@@ -2140,7 +2192,7 @@
     },
     {
       "event_id": "s6",
-      "ts": "2026-12-14T20:25:45.493152+00:00",
+      "ts": "2026-12-15T10:28:39.643573+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tiil_price_band_ad_jansatta_12_10_2026",
@@ -2148,7 +2200,7 @@
     },
     {
       "event_id": "s7",
-      "ts": "2026-12-14T20:25:45.493152+00:00",
+      "ts": "2026-12-15T10:28:39.643573+00:00",
       "actor": "system",
       "action": "INGEST",
       "target": "tonbo_imaging_india_limited_rhp",
@@ -2156,7 +2208,7 @@
     },
     {
       "event_id": "s8",
-      "ts": "2026-12-14T20:25:46.916127+00:00",
+      "ts": "2026-12-15T10:28:41.191278+00:00",
       "actor": "system",
       "action": "EXTRACT",
       "target": "case",
@@ -2167,7 +2219,7 @@
   "executive_summary": {
     "mode": "extractive",
     "model": null,
-    "note": "Verbatim RHP sentences (no AI).",
+    "note": "Verbatim RHP sentences (no AI); home addresses and birth details omitted.",
     "doc_id": "tonbo_imaging_india_limited_rhp",
     "sections": [
       {
@@ -2249,11 +2301,11 @@
             "page": 323
           },
           {
-            "text": "Details of our Promoters Ankit Kumar Ankit Kumar, born on July 13, 1982, aged 44 years, is the Executive Director and Chief Business Revenue Officer of our Company.",
+            "text": "Details of our Promoters Ankit Kumar Ankit Kumar is the Executive Director and Chief Business Revenue Officer of our Company.",
             "page": 323
           },
           {
-            "text": "His permanent residence is at #124, Concorde Cuppertino, Neeladri Road, Opp Wipro Gate No.16, Electronic City Phase 1, Bangalore South, Electronics City, Bengaluru 560 100, Karnataka, India.",
+            "text": "Arvind Kondangi Lakshmikumar Arvind Kondangi Lakshmikumar is the Managing Director and Chief Executive Officer of our Company.",
             "page": 323
           }
         ]

@@ -87,20 +87,20 @@ metadata only. Each rule gets `LOCATED` (page + line range), `AMBIGUOUS` (severa
 `NOT_FOUND` blocks the check (MANUAL_REVIEW), per the package rule that uncertain policy inputs block a conclusion.
 OCR accuracy, measured on RHP pages that have a text layer: 95–97% characters, 104/104 numbers.
 
-## Front-end (Isha)
+## Rule sources
 
-Scaffold inside `frontend/` (e.g. `npm create vite@latest . -- --template react-ts`),
-then either call `http://localhost:8000/api/...` or import the JSON in `contracts/mock/` directly.
+Every policy rule in `backend/app/policy/rules.json` states its `basis`. The UC2 Problem Statement (section 7, stage 5) gives rating,
+market cap, profitability, 10% free float, holding below 1%, the ₹50 Cr industry/group concentration cap and the 5% stop-loss.
+The bank's sample IC note gives the separate ₹50 Cr per-issue allotment cap, the RBI defaulter screen and the exposure limits.
+A rule whose threshold or input cannot be confirmed stays in MANUAL_REVIEW.
 
-## Timeline (prototype phase, ends Dec 20 11:59 PM IST)
+## Demo mode and live mode
 
-- Dec 13–14: setup, API contract, PDF parsing + OCR
-- Dec 15–16: cited extraction, calculation engine, 7 policy checks
-- Dec 17: IPO Working (Excel) + IC Note (Word), audit trail
-- Dec 18: connect front-end to real API, Tonbo end-to-end run
-- Dec 19–20: timed benchmark, demo video, README, submit
+Without `data/uc2`, the app serves public demo data for Tonbo: "Run live" in the Robustness lab and the reconciliation are off.
+For live mode: unzip the UC2 package into `data/uc2`, run `python -m scripts.index_policy` and
+`python -m scripts.build_internal_inputs` in `backend/`, then restart. The header badge changes to "live pipeline".
 
 ## Data rule
 
-The mock data is **synthetic**. Do not commit real UC2 files, and do not paste RESTRICTED
-documents into any AI tool.
+`contracts/mock/` is generated from the PUBLIC Tonbo documents only. Do not commit real UC2 files, and do not paste RESTRICTED
+documents into any AI tool. Promoters' home addresses and birth details are removed before any output is written.

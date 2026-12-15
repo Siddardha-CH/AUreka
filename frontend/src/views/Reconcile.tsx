@@ -12,6 +12,7 @@ const TONE: Record<string, string> = { MATCH: "teal", ROUNDING: "blue", TRUNCATI
 export function Reconcile({ c }: { c: Case }) {
   const r = c.reconciliation;
   if (!r) return <Empty>Reconciliation runs locally against the bank's validated working and prior note (confidential), so it is not part of the public demo data.</Empty>;
+  if (r.error || !r.items.length) return <Empty>{r.error ? `Reconciliation could not run: ${r.error}.` : "No validated working or prior note was found to compare with."} The rest of the case is unaffected.</Empty>;
   return (
     <div className="space-y-5">
       <div className="grid gap-3 md:grid-cols-5">

@@ -120,6 +120,9 @@ def _load() -> None:
                 STATE["internal"] = load_internal(INTERNAL_INPUTS)
                 STATE["base"] = extract_base(DATA_DIR, policy_index=STATE["policy_index"])
                 STATE["mode"] = "pipeline"
+                if STATE["policy_index"] is None:
+                    STATE["error"] = ("policy extract not indexed: thresholds are not yet verified against the policy. "
+                                      "Run 'python -m scripts.index_policy' in backend/ and restart")
             except Exception as e:   # never fail to start: fall back to the public demo data and say why
                 STATE.update(policy_index=None, internal=None, error=f"pipeline unavailable: {type(e).__name__}: {e}"[:300])
         if STATE["mode"] == "mock":
@@ -260,7 +263,7 @@ def export_pack(case_id: str):
         "IPO_Working.xlsx": build_working(case),
         "IC_Note_DRAFT.docx": build_ic_note(case),
         "exception_report.csv": table(case["exceptions"], ["exception_id", "severity", "kind", "message", "related", "resolved"]),
-        "compliance_tests.csv": table(case["compliance"], ["test_id", "rule", "threshold", "actual", "status", "explanation", "policy_ref", "review"]),
+        "compliance_tests.csv": table(case["compliance"], ["test_id", "rule", "threshold", "actual", "status", "explanation", "policy_ref", "basis", "basis_type", "review"]),
         "audit_trail.csv": table(case["audit"], ["event_id", "ts", "actor", "action", "target", "before", "after", "note"]),
         "extracted_fields.csv": table([{**f, "source": f"{f['citations'][0]['doc_id']} p.{f['citations'][0]['page']}" if f["citations"] else ""}
                                        for f in case["fields"]], ["field_id", "label", "period", "value", "unit", "source", "confidence", "conflict", "review"]),

@@ -28,6 +28,21 @@ SECTIONS = [  # (id, title, heading regex (case-sensitive, as printed), pages to
 ]
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
+# An IC note needs promoters' names and roles, not where they live or when they were born.
+PERSONAL = [
+    re.compile(r"\b(?:His|Her|Their)\s+(?:(?:permanent|current|present|residential)\s+)*(?:residence|address)\b.*?(?<!No)\.(?=\s+[A-Z]|\s*$)", re.S),
+    re.compile(r",?\s*born on [A-Z][a-z]+ \d{1,2}, \d{4},?"),
+    re.compile(r",?\s*aged (?:about )?\d{1,3} years,?"),
+    re.compile(r"\b(?:PAN|DIN|passport|Aadhaar|driving licen[cs]e)\b(?:\s+(?:card|number|no\.?))*\s*(?:is|:)\s*[\w-]+", re.I),
+]
+
+
+def mask_personal(text: str) -> str:
+    """Remove residential addresses, birth details and personal ID numbers (data minimisation)."""
+    for rx in PERSONAL:
+        text = rx.sub(" ", text)
+    return re.sub(r"\s{2,}", " ", text)
+
 
 def locate_sections(rhp) -> list[dict]:
     out = []
@@ -44,7 +59,7 @@ def locate_sections(rhp) -> list[dict]:
             if p.number == hit.number:                              # start at the heading, not the page top
                 m = re.search(rx.lstrip("^").replace(r"\d{1,3}\s+", ""), t)
                 t = t[m.start():] if m else t
-            text[p.number] = t
+            text[p.number] = mask_personal(t)   # before extraction AND before any model sees it
         out.append({"id": sid, "title": title, "pages": [p.number for p in pages], "text": text})
     return out
 
@@ -152,10 +167,10 @@ def build_summary(docs: dict, use_ai: bool | None = None, client=None) -> dict:
     sections = locate_sections(rhp)
     pages_text = {p: t for s in sections for p, t in s["text"].items()}
     use_ai = _has_credentials() if use_ai is None else use_ai
-    mode, model, note, drafted = "extractive", None, "Verbatim RHP sentences (no AI).", None
+    mode, model, note, drafted = "extractive", None, "Verbatim RHP sentences (no AI); home addresses and birth details omitted.", None
 
     if use_ai:
-        key = hashlib.sha256((rhp.sha256 + MODEL + SYSTEM).encode()).hexdigest()[:16]
+        key = hashlib.sha256((rhp.sha256 + MODEL + SYSTEM + "masked-v1").encode()).hexdigest()[:16]
         cache = CACHE / f"summary_{key}.json"
         try:
             if client is None and cache.exists():
