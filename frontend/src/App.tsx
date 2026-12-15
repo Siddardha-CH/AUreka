@@ -35,8 +35,11 @@ export default function App() {
   const [warn, setWarn] = useState<string | null>(null);
   const seq = useRef(0);
   const [err, setErr] = useState("");
-  const [view, setView] = useState("cockpit");
-  const [focus, setFocus] = useState("pe_upper");
+  // Deep links: #/evidence/pat_fy26, #/calc/pe_upper, #/compliance … so a reviewer can share exactly what they see.
+  const initial = (() => { const [v, a] = location.hash.replace(/^#\/?/, "").split("/"); return { v: NAV.some((n) => n.id === v) ? v : "cockpit", a: a ? decodeURIComponent(a) : "" }; })();
+  const [view, setView] = useState(initial.v);
+  const [focus, setFocus] = useState(initial.v === "calc" && initial.a ? initial.a : "pe_upper");
+  const pendingField = useRef(initial.v === "evidence" ? initial.a : "");
   const [field, setField] = useState<Field | null>(null);
   const [reviewerRaw, setReviewerRaw] = useState(() => localStorage.getItem("ol_reviewer") || "reviewer_01");
   const reviewerOk = /^[\w .@'-]{1,64}$/u.test(reviewerRaw.trim());
@@ -54,11 +57,18 @@ export default function App() {
       const [h, cs] = await Promise.all([api.health(), api.case("tonbo")]);
       if (mine !== seq.current) return;
       setMode(h.mode); setWarn(h.error ?? null); setC(cs); setErr("");
-      setField((f) => (f ? cs.fields.find((x) => x.field_id === f.field_id) ?? null : null));
+      setField((f) => {
+        if (pendingField.current) { const id = pendingField.current; pendingField.current = ""; return cs.fields.find((x) => x.field_id === id) ?? null; }
+        return f ? cs.fields.find((x) => x.field_id === f.field_id) ?? null : null;
+      });
     } catch (e) { setErr((e as Error).message); }
     api.evaluation().then(setEv).catch(() => setEv(null));
   }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const arg = view === "calc" ? focus : view === "evidence" && field ? field.field_id : "";
+    history.replaceState(null, "", `#/${view}${arg ? "/" + encodeURIComponent(arg) : ""}`);
+  }, [view, focus, field]);
 
   const go = (v: string) => {
     if (v.startsWith("lineage:")) { setFocus(v.slice(8)); setView("calc"); } else setView(v);
@@ -66,7 +76,7 @@ export default function App() {
   const related = (id: string) => {
     if (!c) return;
     const f = c.fields.find((x) => x.field_id === id);
-    if (f) { setField(f); return; }
+    if (f) { setView("evidence"); setField(f); return; }
     if (c.metrics.some((m) => m.metric_id === id)) { go(`lineage:${id}`); return; }
     if (c.compliance.some((t) => t.test_id === id)) { setView("compliance"); return; }
     if (c.reconciliation) setView("reconcile");
