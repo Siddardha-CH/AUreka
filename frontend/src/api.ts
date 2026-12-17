@@ -20,6 +20,7 @@ export const api = {
       .then(j<Field | Test>),
   proposal: (id: string, body: { application_cr: string; oversubscription: string; reviewer: string }) =>
     fetch(`${BASE}/cases/${id}/proposal`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(j<unknown>),
+  resetDemo: () => fetch(`${BASE}/demo/reset`, { method: "POST" }).then(j<{ ok: boolean }>),
   runLab: () => fetch(`${BASE}/lab/run`, { method: "POST" }).then(j<LabResult>),
   pageUrl: (docId: string, page: number, opts: { q?: string; ctx?: string; box?: number[] | null } = {}) => {
     const p = new URLSearchParams();

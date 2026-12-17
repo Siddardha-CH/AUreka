@@ -6,6 +6,7 @@ pipeline. Otherwise the committed mock in contracts/mock is served, so the front
 import json
 import os
 import threading
+import time
 from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,6 +42,10 @@ DEFAULT_PROPOSAL = {"application_cr": Decimal("595"), "oversubscription": Decima
 ACTOR = r"^[\w .@'-]{1,64}$"
 MAX_APPLICATION_CR = Decimal("100000")
 MAX_OVERSUBSCRIPTION = Decimal("1000")
+# Shared public demo only (unset locally): after this many idle minutes the next visitor gets a fresh case.
+IDLE_RESET_MIN = float(os.environ.get("OFFERLEDGER_IDLE_RESET_MIN", "0") or 0)
+DEMO_AUDIT_CAP = 500
+_last_seen = time.monotonic()
 
 
 def _now() -> str:
@@ -51,6 +56,8 @@ def _audit(actor: str, action: str, target: str, before=None, after=None, note=N
     STATE["seq"] += 1
     STATE["audit"].append({"event_id": f"u{STATE['seq']}", "ts": _now(), "actor": actor, "action": action,
                            "target": target, "before": before, "after": after, "note": note})
+    if IDLE_RESET_MIN and STATE["mode"] == "mock":
+        del STATE["audit"][:-DEMO_AUDIT_CAP]     # keep a public demo from growing without limit
 
 
 def _render() -> dict:
@@ -134,6 +141,19 @@ def _load() -> None:
 
 _load()
 
+
+@app.middleware("http")
+async def reset_idle_demo(request, call_next):
+    """On a shared demo, one visitor's edits must not greet the next one."""
+    global _last_seen
+    if IDLE_RESET_MIN and request.url.path.startswith("/api/cases"):
+        now = time.monotonic()
+        idle, _last_seen = now - _last_seen, now
+        if idle > IDLE_RESET_MIN * 60 and STATE.get("mode") == "mock":
+            _load()
+    return await call_next(request)
+
+
 SUMMARY_KEYS = ["case_id", "issuer", "issue_type", "stage", "overall_status", "open_exceptions", "updated_at"]
 SECTIONS = {"documents", "fields", "metrics", "compliance", "exceptions", "ic_note", "audit"}
 
@@ -176,7 +196,18 @@ def _finite(raw: str, name: str) -> Decimal:
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "mode": STATE["mode"], "error": STATE.get("error")}
+    with LOCK:                               # a reset clears and rebuilds STATE
+        return {"ok": True, "mode": STATE["mode"], "error": STATE.get("error")}
+
+
+@app.post("/api/demo/reset")
+def reset_demo():
+    """Discard all reviewer edits. Demo data only: a live case keeps its audit trail."""
+    with LOCK:
+        if STATE["mode"] != "mock":
+            raise HTTPException(409, "reset is only available on demo data")
+        _load()
+    return {"ok": True}
 
 
 @app.post("/api/cases/{case_id}/proposal")

@@ -1,0 +1,14 @@
+# Public demo on Render (Blueprint). Serves the committed PUBLIC demo data only: never add the UC2 package here.
+services:
+  - type: web
+    name: offerledger
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /api/health
+    envVars:
+      - key: OFFERLEDGER_MODE
+        value: mock
+      - key: OFFERLEDGER_IDLE_RESET_MIN   # shared demo: drop visitors' edits after this much idle time
+        value: "30"

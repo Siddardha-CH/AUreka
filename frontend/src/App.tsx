@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, BookOpenCheck, Calculator, ClipboardCheck, Download, FileSearch, FlaskConical, Gauge, GitCompareArrows, History, LayoutDashboard, ShieldCheck } from "lucide-react";
+import { AlertTriangle, BookOpenCheck, Calculator, ClipboardCheck, Download, FileSearch, FlaskConical, Gauge, GitCompareArrows, History, LayoutDashboard, RotateCcw, ShieldCheck } from "lucide-react";
 import { api } from "./api";
 import type { Case, Evaluation, Field } from "./types";
 import { Btn, StatusPill } from "./components/ui";
@@ -143,6 +143,10 @@ export default function App() {
             className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${live ? "bg-teal/10 text-teal" : "bg-gray-100 text-muted"}`}>
             {live ? "● live pipeline" : "○ demo data"}
           </span>
+          {mode === "mock" && (
+            <button title="Discard all edits made on this shared demo" onClick={() => api.resetDemo().then(load).catch((e: Error) => setWarn(e.message))}
+              className="flex items-center gap-1 rounded-md border border-line px-2 py-1 text-xs text-muted hover:text-ink"><RotateCcw size={12} />Reset demo</button>
+          )}
           <div className="ml-auto flex items-center gap-2">
             <label className="flex items-center gap-1.5 text-xs text-muted" title="Reviewer ID recorded on every action"><ClipboardCheck size={14} />
               <input aria-label="Reviewer ID" value={reviewerRaw} maxLength={64} onChange={(e) => setReviewerRaw(e.target.value)}

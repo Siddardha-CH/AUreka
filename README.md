@@ -100,6 +100,12 @@ Without `data/uc2`, the app serves public demo data for Tonbo: "Run live" in the
 For live mode: unzip the UC2 package into `data/uc2`, run `python -m scripts.index_policy` and
 `python -m scripts.build_internal_inputs` in `backend/`, then restart. The header badge changes to "live pipeline".
 
+## Public demo (Render)
+
+`render.yaml` deploys the Docker image in demo mode: Render dashboard → New → Blueprint → this repository. It serves public data only.
+Visitors share one case, so "Reset demo" discards all edits, and the case also resets after 30 idle minutes.
+Free instances sleep when idle: open the link a minute or two before showing it.
+
 ## Data rule
 
 `contracts/mock/` is generated from the PUBLIC Tonbo documents only. Do not commit real UC2 files, and do not paste RESTRICTED
