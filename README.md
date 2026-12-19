@@ -100,6 +100,11 @@ Without `data/uc2`, the app serves public demo data for Tonbo: "Run live" in the
 For live mode: unzip the UC2 package into `data/uc2`, run `python -m scripts.index_policy` and
 `python -m scripts.build_internal_inputs` in `backend/`, then restart. The header badge changes to "live pipeline".
 
+## Timing a real review
+
+The cockpit's "Human review, timed" row measures the reviewer's own time: from the first review action to the last export after it.
+It is also recorded in the IC pack manifest. One analyst-run review gives the measured figure for the productivity criterion.
+
 ## Public demo (Render)
 
 `render.yaml` deploys the Docker image in demo mode: Render dashboard → New → Blueprint → this repository. It serves public data only.

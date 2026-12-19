@@ -75,6 +75,9 @@ export function Cockpit({ c, ev, go }: { c: Case; ev: Evaluation | null; go: (v:
             <Row icon={<CheckCircle2 size={15} className="text-blue" />} label="Reviewed by a human" value={`${reviewed}/${c.fields.length} values`} />
             <Meter value={reviewed} total={c.fields.length} tone="blue" />
             <Row icon={<Clock size={15} className="text-saffron" />} label="Machine time, end to end" value={ev ? `${ev.productivity.end_to_end_s} s` : "—"} onClick={() => go("evaluation")} />
+            <Row icon={<Clock size={15} className="text-teal" />} label="Human review, timed"
+              value={c.review_clock ? `${c.review_clock.minutes} min · ${c.review_clock.actions} action${c.review_clock.actions === 1 ? "" : "s"}${c.review_clock.exported ? " · exported" : ""}` : "starts at first review"}
+              onClick={() => go("audit")} />
             {c.reconciliation && <Row icon={<AlertTriangle size={15} className="text-coral" />} label="Defects found in bank's sample" value={`${c.reconciliation.defects.length}`} onClick={() => go("reconcile")} />}
           </div>
         </Card>

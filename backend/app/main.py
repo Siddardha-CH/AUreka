@@ -60,6 +60,19 @@ def _audit(actor: str, action: str, target: str, before=None, after=None, note=N
         del STATE["audit"][:-DEMO_AUDIT_CAP]     # keep a public demo from growing without limit
 
 
+def _review_clock() -> dict | None:
+    """Measured human time: from the first reviewer action to the last export after it (or the latest action)."""
+    acts = [a for a in STATE["audit"] if a["actor"] != "system"]
+    if not acts:
+        return None
+    start = acts[0]["ts"]
+    exports = [a for a in STATE["audit"] if a["action"] == "EXPORT" and a["ts"] >= start]
+    end = (exports[-1] if exports else acts[-1])["ts"]
+    secs = (datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()
+    return {"started_at": start, "ended_at": end, "minutes": round(secs / 60, 1), "actions": len(acts),
+            "exported": bool(exports)}
+
+
 def _render() -> dict:
     from .pipeline.case import derive
     from .pipeline.numbers import fmt
@@ -85,6 +98,7 @@ def _render() -> dict:
     case["open_exceptions"] = sum(not e["resolved"] for e in case["exceptions"])
     case["audit"] = case["audit"] + STATE["audit"]
     case["mode"] = STATE["mode"]
+    case["review_clock"] = _review_clock()
     return case
 
 
@@ -305,6 +319,7 @@ def export_pack(case_id: str):
     if ev.exists():
         files["Evaluation_Report.md"] = ev.read_bytes()
     manifest = {"case_id": case_id, "issuer": case["issuer"], "overall_status": case["overall_status"],
+                "review_clock": case.get("review_clock"),
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "sources": [{"name": d["name"], "sha256": d.get("sha256")} for d in case["documents"]],
                 "files": {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}}

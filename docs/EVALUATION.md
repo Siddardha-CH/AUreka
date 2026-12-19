@@ -1,6 +1,6 @@
 # OfferLedger: Evaluation Report (Tonbo Imaging development case)
 
-_Generated 2026-12-15 10:32 UTC by `scripts/evaluate.py`. Counts and rates only; no confidential values._
+_Generated 2026-12-19 16:49 UTC by `scripts/evaluate.py`. Counts and rates only; no confidential values._
 
 | Criterion (weight) | Result | Target |
 |---|---|---|
@@ -9,7 +9,7 @@ _Generated 2026-12-15 10:32 UTC by `scripts/evaluate.py`. Counts and rates only;
 | Source traceability (15%) | 100.0% of values cite document + page; 100.0% of metrics expose formula + inputs; policy evidence: 5 located, 4 ambiguous, 3 not in extract | 100% |
 | Policy compliance (15%) | 7/12 checks concluded, 5 blocked for reviewer by design; {'PASS': 4, 'FAIL': 0, 'CONDITIONAL': 3, 'MANUAL_REVIEW': 5} | rule-correct |
 | Output completeness (10%) | IC note sections 10/10 (100.0%); summary mode: extractive | ≥90% |
-| Productivity (10%) | Machine time, measured: 5.51 s. Human-assisted time (verify, resolve exceptions, write, approve): not yet timed: needs one analyst-run review. Manual baseline 4–6 h is an assumption, pending validation by a DCM analyst. The target is met if the assisted review takes at most 96–144 minutes | ≥60% reduction |
+| Productivity (10%) | Machine time, measured: 5.42 s. Human-assisted time (verify, resolve exceptions, write, approve): not yet timed: needs one analyst-run review. Manual baseline 4–6 h is an assumption, pending validation by a DCM analyst. The target is met if the assisted review takes at most 96–144 minutes | ≥60% reduction |
 | Usability & auditability (10%) | 6/6 reviewer actions verified through the API: correct a value and recalculate, reason required for a correction, approve, reject, regenerate the IC note, inspect history with before/after, user, reason, time | correct, approve, regenerate, inspect history |
 
 ## Robustness lab: 12/12 adversarial scenarios handled
@@ -37,9 +37,9 @@ Character similarity 0.950–0.974, numbers recovered 104/104.
 
 | Stage | s |
 |---|---|
-| ingest (8 PDFs, 609 pages) | 3.48 |
-| extract + calculate + policy + reconcile + summary | 1.33 |
-| generate Excel + Word | 0.7 |
+| ingest (8 PDFs, 609 pages) | 3.41 |
+| extract + calculate + policy + reconcile + summary | 1.29 |
+| generate Excel + Word | 0.73 |
 
 ## Known limitations
 

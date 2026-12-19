@@ -50,3 +50,15 @@ def test_public_audit_is_capped(monkeypatch):
     for _ in range(4):
         _edit()
     assert len(main.STATE["audit"]) == 2
+
+
+def test_review_clock_measures_first_action_to_export():
+    assert client.get("/api/cases/tonbo").json()["review_clock"] is None
+    client.get("/api/cases/tonbo/export/working.xlsx")      # a system export before any review does not start it
+    assert client.get("/api/cases/tonbo").json()["review_clock"] is None
+    _edit()
+    rc = client.get("/api/cases/tonbo").json()["review_clock"]
+    assert rc["actions"] == 1 and rc["exported"] is False and rc["minutes"] == 0
+    client.get("/api/cases/tonbo/export/ic-pack.zip")
+    rc = client.get("/api/cases/tonbo").json()["review_clock"]
+    assert rc["exported"] is True and rc["ended_at"] >= rc["started_at"]

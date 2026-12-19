@@ -26,6 +26,7 @@ export interface Case {
   case_id: string; issuer: string; issue_type: string; stage: string; overall_status: Status; open_exceptions: number; updated_at: string;
   proposal?: { application_cr: string | null; oversubscription: string | null };
   documents: Doc[]; fields: Field[]; metrics: Metric[]; compliance: Test[]; exceptions: Exc[]; ic_note: NoteSection[]; audit: Audit[];
+  review_clock?: { started_at: string; ended_at: string; minutes: number; actions: number; exported: boolean } | null;
   reconciliation?: Recon | null; executive_summary?: Summary | null;
 }
 export interface Evaluation {
