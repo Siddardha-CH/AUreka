@@ -7,7 +7,8 @@ name: Keep demo awake
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Off the busy :00 minute, which GitHub often delays or skips.
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
 
 permissions: {}
