@@ -108,34 +108,34 @@ export default function App() {
 
   return (
     <div className="flex h-screen overflow-hidden">
-      <aside className="flex w-60 shrink-0 flex-col bg-ink text-white">
-        <div className="flex items-center gap-2 px-5 py-5">
+      <aside className="flex w-60 shrink-0 flex-col bg-ink bg-[radial-gradient(400px_300px_at_0%_0%,rgba(245,158,11,.10),transparent_70%),radial-gradient(300px_400px_at_100%_100%,rgba(47,111,219,.12),transparent_70%)] text-white">
+        <div className="flex items-center gap-2.5 px-5 py-6">
           <img src="/favicon.svg" className="h-8 w-8" />
-          <div><div className="text-lg font-bold leading-none">OfferLedger</div><div className="mt-1 text-[10px] uppercase tracking-[.18em] text-white/50">AU Bank · DCM</div></div>
+          <div><div className="text-lg font-semibold leading-none tracking-tight">OfferLedger</div><div className="mt-1 text-[10px] uppercase tracking-[.18em] text-white/50">AU Bank · DCM</div></div>
         </div>
         <nav className="flex-1 space-y-0.5 px-3">
           {NAV.map((n) => {
             const count = n.id === "exceptions" ? c.exceptions.length : n.id === "compliance" ? c.compliance.filter((t) => t.status === "MANUAL_REVIEW").length : 0;
             return (
               <button key={n.id} onClick={() => setView(n.id)}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition ${view === n.id ? "bg-white/10 font-semibold text-white" : "text-white/65 hover:bg-white/5 hover:text-white"}`}>
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] transition duration-150 ${view === n.id ? "bg-white/[.09] font-semibold text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.06)]" : "text-white/60 hover:bg-white/[.05] hover:text-white"}`}>
                 <n.icon size={16} className={view === n.id ? "text-saffron" : ""} />
                 <span className="flex-1 text-left">{n.label}</span>
-                {count > 0 && <span className="rounded-full bg-white/10 px-1.5 text-[11px]">{count}</span>}
+                {count > 0 && <span className="num rounded-full bg-white/10 px-1.5 text-[11px] text-white/80">{count}</span>}
               </button>
             );
           })}
         </nav>
-        <div className="m-3 rounded-lg bg-white/5 p-3 text-[11px] leading-relaxed text-white/60">
+        <div className="m-3 rounded-xl border border-white/[.06] bg-white/[.04] p-3.5 text-[11px] leading-relaxed text-white/55">
           <div className="mb-1 font-semibold text-saffron">AI reads · Python calculates · a human decides</div>
           The system never writes the recommendation.
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center gap-3 border-b border-line bg-white px-6 py-3">
+        <header className="flex flex-wrap items-center gap-3 border-b border-line/80 bg-white/80 px-6 py-3 backdrop-blur-md">
           <div className="min-w-0">
-            <div className="truncate font-bold">{c.issuer}</div>
+            <div className="truncate font-semibold tracking-tight">{c.issuer}</div>
             <div className="text-xs text-muted">{c.documents.length} source documents · {c.fields.length} values · {c.metrics.length} calculations</div>
           </div>
           <StatusPill status={c.overall_status} />
@@ -159,7 +159,7 @@ export default function App() {
 
         {warn && <div className="border-b border-saffron/40 bg-saffron/10 px-6 py-1.5 text-xs text-amber-800">{live ? "Attention" : "Serving demo data"}: {warn}</div>}
         <div className="flex min-h-0 flex-1">
-          <main className="scroll-thin min-w-0 flex-1 overflow-y-auto p-6">
+          <main key={view} className="scroll-thin fade-in min-w-0 flex-1 overflow-y-auto p-6 lg:p-8">
             {view === "cockpit" && <Cockpit c={c} ev={ev} go={go} />}
             {view === "evidence" && <Evidence c={c} onOpen={setField} selected={field?.field_id} />}
             {view === "calc" && <Calculations c={c} focus={focus} setFocus={setFocus} onField={setField} />}
@@ -172,7 +172,7 @@ export default function App() {
             {view === "evaluation" && <EvaluationView ev={ev} />}
           </main>
           {field && (
-            <aside className="w-[460px] shrink-0 border-l border-line bg-white shadow-[-8px_0_24px_rgba(14,26,43,.06)]">
+            <aside className="pop w-[460px] shrink-0 border-l border-line bg-white shadow-[-16px_0_40px_-12px_rgba(11,22,40,.12)]">
               <EvidencePanel field={field} c={c} live={live} reviewer={reviewer} onChanged={load} onClose={() => setField(null)} />
             </aside>
           )}

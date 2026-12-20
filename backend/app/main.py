@@ -165,7 +165,10 @@ async def reset_idle_demo(request, call_next):
         idle, _last_seen = now - _last_seen, now
         if idle > IDLE_RESET_MIN * 60 and STATE.get("mode") == "mock":
             _load()
-    return await call_next(request)
+    response = await call_next(request)
+    if not request.url.path.startswith(("/api/", "/assets/")):
+        response.headers["Cache-Control"] = "no-cache"      # the page itself: always pick up a new deploy
+    return response
 
 
 SUMMARY_KEYS = ["case_id", "issuer", "issue_type", "stage", "overall_status", "open_exceptions", "updated_at"]

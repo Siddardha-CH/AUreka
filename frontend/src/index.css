@@ -1,22 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e1a2b;
-  --color-ink-2: #1c2b40;
-  --color-paper: #f6f7f9;
+  --color-ink: #0b1628;
+  --color-ink-2: #17253b;
+  --color-paper: #f4f6f9;
   --color-saffron: #f59e0b;
   --color-teal: #0f9d8a;
   --color-coral: #e5484d;
   --color-blue: #2f6fdb;
   --color-violet: #7c5cd6;
   --color-muted: #6b7280;
-  --color-line: #e5e7eb;
-  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-line: #e6e9ef;
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 }
 
-.num { font-variant-numeric: tabular-nums; }
+body {
+  font-feature-settings: "cv11", "ss01", "ss03";
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(47, 111, 219, .06), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(245, 158, 11, .05), transparent 60%),
+    var(--color-paper);
+}
+h1, h2, h3 { letter-spacing: -0.012em; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgba(245, 158, 11, .25); }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
-.scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #d5dbe4; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+.scroll-thin::-webkit-scrollbar-thumb:hover { background-color: #b8c1ce; }
 @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.pop { animation: pop .18s ease-out; }
+.pop { animation: pop .22s cubic-bezier(.2,.8,.2,1); }
+.fade-in { animation: pop .28s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .pop, .fade-in { animation: none; } }

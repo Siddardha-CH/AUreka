@@ -62,3 +62,11 @@ def test_review_clock_measures_first_action_to_export():
     client.get("/api/cases/tonbo/export/ic-pack.zip")
     rc = client.get("/api/cases/tonbo").json()["review_clock"]
     assert rc["exported"] is True and rc["ended_at"] >= rc["started_at"]
+
+
+def test_page_is_revalidated_but_api_is_not_forced():
+    from pathlib import Path
+    if not (Path(main.ROOT) / "frontend" / "dist").exists():
+        return
+    assert client.get("/").headers.get("cache-control") == "no-cache"
+    assert client.get("/api/health").headers.get("cache-control") is None
